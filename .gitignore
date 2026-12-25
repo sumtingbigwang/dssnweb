@@ -1,0 +1,4 @@
+_pgbackup/
+_pginfo/
+.DS_Store
+.claude/
