@@ -2,58 +2,64 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Brotherhood at the Delta Sigma Chapter of Sigma Nu at Carnegie Mellon University.">
-        <meta name="author" content="">
-        <title>Brotherhood · Delta Sigma Sigma Nu · CMU</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-        <link href="css/theme.css" rel="stylesheet" type="text/css">
-        <link href="css/style.css" rel="stylesheet">
+        <title>Brotherhood &middot; Delta Sigma of Sigma Nu</title>
+        <meta name="description" content="What it actually looks like to live here.">
+        <meta name="theme-color" content="#000000">
+        <link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="css/page.css">
     </head>
     <body>
-        <header class="site-header">
-            <div class="container nav">
-                <a href="index.html" class="brand"> <span class="brand-mark">&Sigma;N</span> <span class="brand-text"><span class="brand-accent">Delta Sigma <i>of</i> Sigma Nu</span></span> </a>
-                <nav class="nav-links">
-                    <a href="history.html">History</a>
-                    <a href="leadership.html">Leadership</a>
-                    <a href="brotherhood.html">Brotherhood</a>
-                    <a href="philanthropy.html">Philanthropy</a>
-                    <a href="career.html">Career</a>
-                    <a href="esp-racing.html">ESP Racing</a>
-                    <a href="alumni.html">Alumni</a>
-                    <a href="join.html">Join</a>
-                </nav>
-            </div>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <header class="top">
+            <a class="mark" href="index.html">Delta Sigma of Sigma Nu</a>
+            <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+            <nav id="menu" aria-label="Main">
+                <a href="values.html">Values</a>
+                <a href="traditions.html">Traditions</a>
+                <a href="leadership.html">Leadership</a>
+                <a href="scholarship.html">Scholarship</a>
+                <a href="career.html">Career</a>
+                <a href="donate.html">Donate</a>
+                <a class="button nav-cta" href="rush.html">Rush</a>
+            </nav>
         </header>
-        <main>
-            <section class="history-section" id="brotherhood">
-                <div class="container">
-                    <p class="section-eyebrow">Brotherhood</p>
-                    <h2 class="section-title">A house built on each other.</h2>
-                    <p class="section-subtitle">What it means to be a brother at Delta Sigma.</p>
-                    <div style="max-width: 70ch; margin-top: 32px;">
-                        <p style="color: var(--text-dim);">Brotherhood at Delta Sigma means more than living under one roof. It means being known, challenged, and supported by the same group of men through every year at Carnegie Mellon and long after graduation.</p>
-                        <p style="color: var(--text-dim);">From late-night study sessions to Sunsplash and Alcove, from formals to service projects, our brothers show up for each other &#8212; on campus and off.</p>
-                        <p style="color: var(--text-dim);">We come from every school, major, and background at Carnegie Mellon, united by the same values of Love, Honor, and Truth.</p>
-                    </div>
-                </div>
+
+        <main id="main">
+            <section class="intro">
+                <p class="kicker">Values</p>
+                <h1>A house built on each other</h1>
+                <p class="standfirst">What it actually looks like to live here.</p>
+            </section>
+            <nav class="subnav" aria-label="values">
+                <a href="values.html">Our Creed</a>
+                <a href="brotherhood.html" aria-current="page">Brotherhood</a>
+                <a href="service.html">Service</a>
+                <a href="history.html">History</a>
+            </nav>
+
+            <section class="prose">
+                <p class="lead">Small enough that everyone knows your name.</p>
+                <p>Placeholder: day-to-day life at 1085 Morewood.</p>
+            </section>
+
+            <section class="cards">
+                <article><div class="holder stone"><span>Chapter tradition</span></div><h3>Casignu Royale</h3><p>Placeholder: what it is and when it runs.</p></article>
+                <article><div class="holder umber"><span>Chapter tradition</span></div><h3>Work Weekend</h3><p>Placeholder: what it is and when it runs.</p></article>
+                <article><div class="holder gold"><span>Chapter tradition</span></div><h3>Formals</h3><p>Placeholder: what it is and when it runs.</p></article>
+            </section>
+
+            <section class="todo">
+                <b>Placeholder</b>
+                <p>The first two tradition names are taken from captions in the home page loading screen and need checking.</p>
             </section>
         </main>
-        <footer class="site-footer">
-            <div class="container footer-top">
-                <div>
-                    <p class="footer-brand">Sigma Nu &middot; DELTA SIGMA CHAPTER &middot; 1085 MOREWOOD AVE, PITTSBURGH, PA</p>
-                    <p class="footer-motto">Love &middot; Honor &middot; Truth</p>
-                    <a href="mailto:sigmanucmu@gmail.com" style="font-size: 15px;">sigmanucmu@gmail.com</a><br>
-                    <p></p>
-                </div>
-                <div class="footer-contact">
-</div>
-            </div>
+
+        <footer>
+            <p><b>Delta Sigma of Sigma Nu</b><br>1085 Morewood Ave, Pittsburgh, PA</p>
+            <p><a href="mailto:sigmanucmu@gmail.com">sigmanucmu@gmail.com</a></p>
+            <p>Delta Sigma of Sigma Nu, Inc. is a 501(c)(3) nonprofit organization.</p>
         </footer>
+        <script src="js/home.js"></script>
     </body>
 </html>

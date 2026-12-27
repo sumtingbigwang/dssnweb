@@ -1,0 +1,140 @@
+/* Landing page only. Shared chrome — fonts, tokens, header, footer — is in
+   base.css, which every page loads first. */
+@import "base.css";
+
+/* ---------- loading screen ---------- */
+.loader { display: none; }
+.loading .loader { display: block; position: fixed; inset: 0; z-index: 100; background: var(--black); color: var(--white); overflow: hidden; }
+.loading, .loading body { overflow: hidden; }
+.pile { position: absolute; inset: 0 0 clamp(104px, 13vw, 200px); overflow: hidden; }
+.pile > .holder { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); aspect-ratio: var(--r); visibility: hidden; box-shadow: 0 0 0 4px var(--black); }
+.pile > .holder.on { visibility: visible; animation: pop .26s cubic-bezier(.2, .9, .3, 1); }
+@keyframes pop { from { transform: scale(.9); } }
+
+.opener { position: absolute; inset: 0 0 auto; height: 100svh; visibility: hidden; overflow: hidden; background: var(--gold); clip-path: inset(6% 31% 28%); }
+.opener.on { visibility: visible; }
+/* The pile dims when the knight arrives */
+.pile { transition: filter .3s; }
+.final .pile { filter: brightness(.3); }
+.opening .opener { clip-path: inset(0); transition: clip-path .95s var(--ease); }
+
+.loader-bar { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: auto 1fr auto; align-items: end; column-gap: clamp(14px, 2vw, 28px); padding: 18px var(--gutter) 28px; background: var(--black); transition: opacity .25s; }
+.loader-year { font: 800 clamp(72px, 10vw, 156px)/.8 var(--display); letter-spacing: -.03em; color: var(--white); }
+.loader-word { font-size: clamp(17px, 1.6vw, 22px); font-weight: 600; line-height: 1; }
+.loader-skip { min-height: 44px; margin-bottom: -14px; padding: 0 4px; border: 0; background: none; color: inherit; font: 600 17px var(--body); text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.loader-track { position: absolute; inset: auto 0 0; height: 8px; background: #2b2b2b; }
+.loader-track i { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+.opening .loader-bar { opacity: 0; }
+
+/* ---------- hero ----------
+   --p runs from 0 (the knight alone on gold) to 1 (full landscape). */
+:root { --p: 1; --zoom-start: 1.22; --side: calc((1 - var(--p)) * 50%); }
+.scrolls { --p: 0; }
+.scrolls .hero { height: 260svh; }
+.hero { position: relative; background: var(--black); color: var(--white); }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.hero-media { position: absolute; inset: 0; background: var(--gold); }
+/* The landscape opens out of the middle of the gold. The mask does the
+   opening as well as the softening — the stops track --side, so the feather
+   rides the two moving edges instead of sitting at the edges of the element,
+   where the old clip-path would simply have cut it off. The feather shrinks to
+   nothing as --p reaches 1, so the finished picture has clean, square edges. */
+.land { position: absolute; inset: 0; background: var(--black);
+    /* Zero at both ends, widest mid-reveal: closed, there must be no feather
+       at all or its ramp leaks a strip of landscape through the gold; open, a
+       feather would leave a permanent soft edge. p*(1-p) is 0 at p=0 and p=1.
+       It also stays narrower than the opening itself, which keeps the four
+       gradient stops in ascending order — out of order, CSS clamps them and
+       the mask tears. */
+    --feather: calc(var(--p) * (1 - var(--p)) * 28%);
+    --mask: linear-gradient(to right,
+        transparent calc(var(--side) - var(--feather)),
+        #000 calc(var(--side) + var(--feather)),
+        #000 calc(100% - var(--side) - var(--feather)),
+        transparent calc(100% - var(--side) + var(--feather)));
+    -webkit-mask-image: var(--mask); mask-image: var(--mask); }
+.panorama, .character { position: absolute; left: 50%; top: 0; height: 100%; width: auto; aspect-ratio: 16 / 9; min-width: 100%; object-fit: cover; max-width: none; transform: translateX(-50%) scale(calc(1 + (1 - var(--p)) * (var(--zoom-start) - 1))); transform-origin: 50% 0; }
+/* Screens wider than the picture's shape */
+@media (min-aspect-ratio: 4/1) { .panorama, .character { height: 25vw; } }
+
+/* Both layers are pinned to one 16:9 box above. The panorama is a 4:1 plate,
+   so without that it would show a wider view than the cutout and the knight
+   would change size as the landscape opens. Cropped to the centre the two
+   match frame for frame — the cutout sits exactly on top of the same knight
+   inside the photograph.
+
+   Which is why the cutout can simply fade out as the landscape arrives: by
+   then the photograph's own knight is behind it, pixel for pixel, so there is
+   nothing to see except the matte edges disappearing. */
+.character { opacity: clamp(0, (.88 - var(--p)) * 4, 1); }
+
+/* Exposure, pulled down so the hollow headline reads against the sky. */
+.panorama, .character { filter: brightness(.88) saturate(1.03); }
+.hero-media::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .72) 55%, rgb(0 0 0 / .9)); }
+.stage h1 { --size: min(calc((50vw - 17svh - var(--gutter)) / 2.55), 34svh); position: absolute; inset: 0; font-size: var(--size); font-weight: 900; line-height: 1; letter-spacing: -.045em; white-space: nowrap; pointer-events: none; }
+/* The words arrive over the last part of the scroll */
+.stage h1 span { --w: clamp(0, (var(--p) - .74) * 4.5, 1); position: absolute; top: 41%; opacity: var(--w); text-shadow: 0 0 60px rgb(0 0 0 / .55); }
+.word-left { right: calc(50% + 17svh); transform: translateX(calc((1 - var(--w)) * 60px)); }
+.word-right { left: calc(50% + 17svh); transform: translateX(calc((1 - var(--w)) * -60px)); }
+.hero-foot { position: absolute; inset: auto var(--gutter) clamp(26px, 3.4vw, 46px); display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 40px; }
+.hero-foot p { max-width: min(17em, 18vw); min-width: 190px; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.35; }
+.top, .stage h1, .hero-foot { transition: opacity .6s .1s; }
+.loading .top, .loading .stage h1, .loading .hero-foot { opacity: 0; }
+
+/* Tall screens: the picture pulls back into a band, with the words underneath */
+@media (max-aspect-ratio: 1/1) {
+    :root { --zoom-start: 1.5; }
+    .scrolls .hero { height: 220svh; }
+    .panorama, .character { top: 72px; height: min(62svh, 136vw); }
+    .hero-media::after { inset: calc(72px + min(62svh, 136vw) * .7) 0 0; background: linear-gradient(transparent, var(--black) calc(min(62svh, 136vw) * .3)); }
+    .opener { clip-path: inset(16% 16% 38%); }
+    .stage h1 { position: absolute; inset: auto var(--gutter) auto; bottom: clamp(190px, 25svh, 250px); font-size: 15.9vw; }
+    .stage h1 span { position: static; display: inline-block; transform: none; }
+    .hero-foot { flex-direction: column; align-items: flex-start; }
+    .hero-foot p { max-width: 24em; font-size: 18px; }
+}
+
+/* ---------- about: the gold field ---------- */
+.about { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(32px, 5vw, 80px) 24px; padding: clamp(72px, 10vw, 160px) var(--gutter) 0; background: linear-gradient(var(--gold) 0 calc(100% - 110px), var(--white) 0); }
+.about h2 { grid-column: 1 / 12; font-size: clamp(34px, 7vw, 116px); }
+.about-text { grid-column: 1 / 6; display: grid; align-content: start; gap: 1.1em; font-size: clamp(18px, 1.4vw, 21px); }
+.about-photo { grid-column: 7 / -1; margin-right: calc(var(--gutter) * -1); aspect-ratio: 3 / 2; }
+
+/* ---------- years ---------- */
+.years { padding: clamp(72px, 9vw, 140px) var(--gutter); background: var(--white); }
+.years ol { display: grid; grid-template-columns: 4fr 5fr 6fr; align-items: end; gap: 24px clamp(20px, 3vw, 48px); margin: clamp(36px, 5vw, 72px) 0 clamp(36px, 4vw, 60px); }
+.years li { display: grid; gap: 12px; grid-template-rows: auto auto 5em; }
+.years .holder { aspect-ratio: 4 / 3; }
+.years h3 { margin-top: 8px; font-size: clamp(44px, 5.6vw, 92px); font-weight: 900; }
+.years p { max-width: 36ch; }
+
+/* ---------- known by name ---------- */
+.known { display: grid; grid-template-columns: 5fr 6fr; background: var(--black); color: var(--white); }
+.known-photo { min-height: 560px; }
+.known-text { padding: clamp(64px, 8vw, 130px) var(--gutter) clamp(64px, 8vw, 130px) clamp(20px, 5vw, 88px); }
+.known h2 { font-size: clamp(34px, 4.3vw, 68px); }
+.known-text > p { margin-top: 24px; max-width: 48ch; }
+.known ul { margin-top: clamp(32px, 4vw, 56px); border-bottom: 1px solid #555; }
+.known li a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; padding: 18px 0; border-top: 1px solid #555; text-decoration: none; }
+.known li b { font: 700 clamp(22px, 2vw, 30px)/1.2 var(--display); }
+.known li span { color: #c9c9c9; font-size: 16px; }
+.known li a:hover b { color: var(--gold); }
+
+/* ---------- join ---------- */
+.join { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 36px 64px; padding: clamp(80px, 11vw, 180px) var(--gutter) clamp(48px, 5vw, 80px); background: var(--gold); }
+.join h2 { flex: 1 1 60%; font-size: clamp(40px, 10vw, 170px); font-weight: 900; line-height: 1.02; letter-spacing: -.04em; }
+.join p { max-width: 28ch; margin-bottom: 22px; font-size: clamp(18px, 1.5vw, 22px); }
+.join .button { background: var(--black); color: var(--white); }
+.join .button:hover { background: var(--white); color: var(--black); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 760px) {
+    .pile > .holder { width: calc(var(--w) * 1.9%); left: calc(var(--x) * 1% - var(--w) * .45%); }
+    .about h2, .about-text, .about-photo { grid-column: 1 / -1; }
+    .about-photo { margin-left: 0; }
+    .years ol { grid-template-columns: 1fr; gap: 52px; }
+    .years li { grid-template-rows: none; }
+    .known { grid-template-columns: 1fr; }
+    .known-photo { min-height: 0; aspect-ratio: 4 / 3; }
+    .known-text { padding-left: var(--gutter); }
+}

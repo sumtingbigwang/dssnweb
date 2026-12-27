@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Shared by every page: fonts, tokens, reset, header, footer, and the few
+   primitives used site-wide. Page-specific rules live in home.css or page.css.
+   ========================================================================== */
+
+@font-face { font-family: "Besley"; src: url("../fonts/besley.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url("../fonts/libre-franklin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+    --black: #000;
+    --white: #fff;
+    --gold: #c8a046;
+    --umber: #6d5420;
+    --stone: #cfccc5;
+    --night: #26221a;
+    --rule: #555;
+    --dim: #c9c9c9;
+    --gutter: clamp(20px, 4vw, 64px);
+    --section-y: clamp(72px, 9vw, 140px);
+    --display: "Besley", "Rockwell", Georgia, serif;
+    --body: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;
+    --ease: cubic-bezier(.76, 0, .18, 1);
+    /* The home page animates this from 0 to 1 as its hero opens; the header
+       tint reads from it. Every other page just wants the finished state. */
+    --p: 1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--black); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--black); font: 400 18px/1.55 var(--body); }
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; line-height: 1.04; text-wrap: balance; }
+h2 { font-size: clamp(34px, 5vw, 76px); }
+p { max-width: 60ch; text-wrap: pretty; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.button { display: inline-flex; align-items: center; min-height: 54px; padding: 0 30px; background: var(--gold); color: var(--black); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.button:hover { background: var(--white); }
+.text-link { font-weight: 700; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+.text-link:hover { text-decoration-thickness: 4px; }
+
+/* ---------- photo holders: put an <img> inside to replace one ---------- */
+.holder {
+    --line: rgb(0 0 0 / .28);
+    position: relative; display: grid; place-items: center; overflow: hidden;
+    background:
+        linear-gradient(to top right, transparent calc(50% - .6px), var(--line) 0 calc(50% + .6px), transparent 0),
+        linear-gradient(to bottom right, transparent calc(50% - .6px), var(--line) 0 calc(50% + .6px), transparent 0),
+        var(--tone);
+}
+.holder span { padding: .35em .8em; background: var(--tone); font-size: 14px; font-weight: 600; line-height: 1.3; text-align: center; }
+.holder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.stone { --tone: var(--stone); color: var(--black); }
+.gold { --tone: var(--gold); color: var(--black); }
+.umber { --tone: var(--umber); --line: rgb(255 255 255 / .28); color: var(--white); }
+/* Loading screen eras: sepia prints, then black and white, then colour */
+.sepia { --tone: #96793f; color: var(--black); }
+.ash { --tone: #92908a; color: var(--black); }
+.straw { --tone: #e6cb86; color: var(--black); }
+.night { --tone: var(--night); --line: rgb(255 255 255 / .13); color: #b9b2a2; }
+.black { --tone: var(--black); --line: rgb(255 255 255 / .3); color: var(--white); }
+
+/* ---------- header ---------- */
+.skip-link { position: absolute; left: var(--gutter); top: -80px; z-index: 60; padding: 12px 18px; background: var(--white); }
+.skip-link:focus { top: 12px; }
+/* Black on the gold start of the home hero, white once the landscape is
+   behind it. Inner pages leave --p at 1 and put a dark band underneath. */
+.top { position: absolute; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px var(--gutter); color: color-mix(in srgb, var(--white) calc(var(--p) * 100%), var(--black)); }
+.menu-open .top { color: var(--white); }
+.mark { font: 800 21px/1.1 var(--display); letter-spacing: -.01em; text-decoration: none; }
+.top nav { display: flex; align-items: center; gap: clamp(14px, 1.7vw, 28px); }
+.top nav a { padding: 10px 0; font-size: 16px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.top nav a:hover, .top nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 2px; }
+
+/* Rush is the one thing we want people to do, so it is a button rather than
+   another link in the row. Needs `.top nav a.nav-cta` rather than `.nav-cta`:
+   `.top nav a` above is more specific and would otherwise strip the padding.
+
+   Both colours invert with --p so the button stays visible across the home
+   hero, which starts on a gold field and ends on a dark landscape: gold on
+   black at the end, black on gold at the start. */
+.top nav a.nav-cta {
+    min-height: 40px;
+    padding: 0 20px;
+    background: color-mix(in srgb, var(--gold) calc(var(--p) * 100%), var(--black));
+    color: color-mix(in srgb, var(--black) calc(var(--p) * 100%), var(--gold));
+    font-weight: 700;
+    text-decoration: none;
+}
+.top nav a.nav-cta:hover,
+.top nav a.nav-cta[aria-current="page"] { background: var(--white); color: var(--black); }
+.menu-button { display: none; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 48px; padding: 44px var(--gutter); background: var(--black); color: var(--white); font-size: 16px; }
+footer a { text-underline-offset: .25em; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1080px) {
+    .menu-button { display: block; position: relative; z-index: 2; min-height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; font: 700 18px var(--body); cursor: pointer; }
+    .mark { position: relative; z-index: 2; }
+    .top nav { position: fixed; inset: 0; z-index: 1; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0; padding: 88px var(--gutter) 28px; background: var(--black); overflow-y: auto; visibility: hidden; }
+    .top nav a { padding: 7px 0; font: 800 clamp(28px, 5.4svh, 44px)/1.15 var(--display); }
+    .top nav a.nav-cta { margin-top: 24px; padding: 0 28px; min-height: 56px; background: var(--gold); color: var(--black); font-size: 20px; }
+    .menu-open .top nav { visibility: visible; }
+    .menu-open, .menu-open body { overflow: hidden; }
+}
+@media (max-width: 760px) {
+    .mark { font-size: clamp(16px, 4.9vw, 19px); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
