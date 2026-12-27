@@ -1,4 +1,10 @@
-_pgbackup/
-_pginfo/
+# editor / os
 .DS_Store
 .claude/
+
+# legacy Pinegrow
+_pgbackup/
+_pginfo/
+
+# editor
+.vscode/

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Delta Sigma of Sigma Nu at Carnegie Mellon</title>
+        <meta name="claude:search" content="Landing page for the Delta Sigma chapter of Sigma Nu at Carnegie Mellon University. A loading screen piles up photo holders from each decade while a year counter runs from 1916 to today, then the last one opens on a bronze knight holding a flag with the letters ΣΝ. Scrolling opens a wide landscape behind him. Black, white and old gold with heavy slab lettering.">
+        <meta name="description" content="Delta Sigma chapter of Sigma Nu at Carnegie Mellon University. Our history, brotherhood, buggy team and how to join.">
+        <meta name="theme-color" content="#000000">
+        <link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="images/knight-cutout.webp" as="image">
+        <link rel="preload" href="images/knight-wide.jpg" as="image">
+        <link rel="stylesheet" href="css/home.css">
+        <script>
+            /* Decide before first paint whether to show the loading screen:
+               on every arrival and refresh, but not when someone clicks back to Home
+               from another page of this site. */
+            if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("scrolls");
+            (function () {
+                var nav = performance.getEntriesByType("navigation")[0];
+                var inside = document.referrer.indexOf(location.origin + "/") === 0;
+                if (inside && !(nav && nav.type === "reload")) return;
+                var root = document.documentElement;
+                root.classList.add("loading");
+                /* Safety net: never trap anyone behind the loading screen. */
+                setTimeout(function () { root.classList.remove("loading", "opening"); }, 12000);
+            })();
+        </script>
+    </head>
+    <body>
+        <!-- LOADING SCREEN
+             Each .holder is one photo. It pops up when the counter reaches its data-year,
+             so keep them in date order. Add or delete lines freely. To use a real photo, put an <img> inside it:
+             <div class="holder gold" data-year="1999" style="..."><img src="images/1999.jpg" alt=""></div>
+             Small files are enough here: about 600px wide.
+             The last photo is copied from the hero automatically. -->
+        <div class="loader" id="loader">
+            <div class="pile" aria-hidden="true">
+                <div class="holder sepia" data-year="1916" style="--x:80;--y:81;--w:17;--r:4/3"><span>Founding class, 1916</span></div>
+                <div class="holder umber" data-year="1918" style="--x:2;--y:7;--w:17;--r:4/3"><span>1910s</span></div>
+                <div class="holder sepia" data-year="1920" style="--x:64;--y:18;--w:20;--r:4/3"><span>The Chariot, 1920</span></div>
+                <div class="holder umber" data-year="1923" style="--x:-6;--y:64;--w:23;--r:3/2"><span>1920s</span></div>
+                <div class="holder sepia" data-year="1925" style="--x:37;--y:50;--w:15;--r:1/1"><span>1920s</span></div>
+                <div class="holder umber" data-year="1928" style="--x:85;--y:-11;--w:15;--r:3/4"><span>1920s</span></div>
+                <div class="holder sepia" data-year="1930" style="--x:33;--y:0;--w:21;--r:3/2"><span>1930s</span></div>
+                <div class="holder umber" data-year="1932" style="--x:31;--y:79;--w:20;--r:4/3"><span>1930s</span></div>
+                <div class="holder sepia" data-year="1932" style="--x:87;--y:45;--w:12;--r:1/1"><span>1930s</span></div>
+                <div class="holder umber" data-year="1935" style="--x:-5;--y:36;--w:22;--r:4/3"><span>1930s</span></div>
+                <div class="holder sepia" data-year="1935" style="--x:58;--y:61;--w:13;--r:3/4"><span>1930s</span></div>
+                <div class="holder stone" data-year="1938" style="--x:41;--y:28;--w:16;--r:1/1"><span>1930s</span></div>
+                <div class="holder ash" data-year="1938" style="--x:13;--y:54;--w:21;--r:4/3"><span>1930s</span></div>
+                <div class="holder stone" data-year="1941" style="--x:21;--y:30;--w:12;--r:1/1"><span>ESP Racing, 1940s</span></div>
+                <div class="holder ash" data-year="1941" style="--x:63;--y:37;--w:14;--r:4/5"><span>1940s</span></div>
+                <div class="holder stone" data-year="1944" style="--x:-3;--y:-9;--w:14;--r:3/4"><span>1940s</span></div>
+                <div class="holder ash" data-year="1944" style="--x:64;--y:-9;--w:13;--r:3/4"><span>1940s</span></div>
+                <div class="holder stone" data-year="1945" style="--x:82;--y:64;--w:15;--r:3/4"><span>Wrestling, 1940s</span></div>
+                <div class="holder ash" data-year="1947" style="--x:61;--y:10;--w:12;--r:3/4"><span>1940s</span></div>
+                <div class="holder stone" data-year="1947" style="--x:83;--y:9;--w:12;--r:3/4"><span>1940s</span></div>
+                <div class="holder ash" data-year="1950" style="--x:20;--y:-2;--w:17;--r:4/3"><span>1950s</span></div>
+                <div class="holder stone" data-year="1950" style="--x:33;--y:8;--w:23;--r:3/2"><span>1950s</span></div>
+                <div class="holder ash" data-year="1953" style="--x:29;--y:62;--w:16;--r:3/4"><span>1950s</span></div>
+                <div class="holder stone" data-year="1953" style="--x:88;--y:28;--w:14;--r:4/5"><span>1950s</span></div>
+                <div class="holder ash" data-year="1956" style="--x:13;--y:75;--w:14;--r:4/5"><span>1950s</span></div>
+                <div class="holder stone" data-year="1956" style="--x:41;--y:44;--w:21;--r:3/2"><span>1950s</span></div>
+                <div class="holder ash" data-year="1959" style="--x:1;--y:48;--w:16;--r:3/4"><span>1950s</span></div>
+                <div class="holder stone" data-year="1959" style="--x:9;--y:30;--w:14;--r:1/1"><span>1950s</span></div>
+                <div class="holder ash" data-year="1962" style="--x:69;--y:46;--w:15;--r:3/4"><span>1960s</span></div>
+                <div class="holder stone" data-year="1962" style="--x:65;--y:75;--w:23;--r:4/3"><span>1960s</span></div>
+                <div class="holder ash" data-year="1965" style="--x:78;--y:2;--w:12;--r:1/1"><span>Berlin Wall, 1960s</span></div>
+                <div class="holder stone" data-year="1965" style="--x:7;--y:5;--w:18;--r:4/3"><span>1960s</span></div>
+                <div class="holder ash" data-year="1968" style="--x:48;--y:-3;--w:16;--r:3/4"><span>1960s</span></div>
+                <div class="holder stone" data-year="1968" style="--x:47;--y:68;--w:12;--r:3/4"><span>1960s</span></div>
+                <div class="holder ash" data-year="1970" style="--x:11;--y:44;--w:17;--r:4/3"><span>Casignu Royale, 1970s</span></div>
+                <div class="holder stone" data-year="1971" style="--x:-1;--y:72;--w:12;--r:3/4"><span>1970s</span></div>
+                <div class="holder ash" data-year="1971" style="--x:78;--y:31;--w:16;--r:3/4"><span>1970s</span></div>
+                <div class="holder stone" data-year="1974" style="--x:55;--y:53;--w:16;--r:4/5"><span>Work weekend, 1970s</span></div>
+                <div class="holder ash" data-year="1974" style="--x:34;--y:27;--w:20;--r:3/2"><span>1970s</span></div>
+                <div class="holder stone" data-year="1977" style="--x:12;--y:60;--w:22;--r:4/3"><span>1970s</span></div>
+                <div class="holder ash" data-year="1977" style="--x:23;--y:34;--w:12;--r:1/1"><span>1970s</span></div>
+                <div class="holder stone" data-year="1977" style="--x:-3;--y:16;--w:15;--r:4/5"><span>1970s</span></div>
+                <div class="holder gold" data-year="1981" style="--x:85;--y:51;--w:16;--r:1/1"><span>1980s</span></div>
+                <div class="holder stone" data-year="1981" style="--x:66;--y:25;--w:14;--r:3/4"><span>1980s</span></div>
+                <div class="holder gold" data-year="1981" style="--x:31;--y:56;--w:22;--r:3/2"><span>1980s</span></div>
+                <div class="holder straw" data-year="1985" style="--x:54;--y:23;--w:12;--r:1/1"><span>1980s</span></div>
+                <div class="holder gold" data-year="1985" style="--x:78;--y:15;--w:13;--r:4/5"><span>1980s</span></div>
+                <div class="holder stone" data-year="1985" style="--x:61;--y:-6;--w:19;--r:4/3"><span>1980s</span></div>
+                <div class="holder gold" data-year="1989" style="--x:87;--y:73;--w:17;--r:3/2"><span>1980s</span></div>
+                <div class="holder straw" data-year="1989" style="--x:31;--y:-8;--w:12;--r:3/4"><span>1980s</span></div>
+                <div class="holder gold" data-year="1989" style="--x:20;--y:11;--w:12;--r:3/4"><span>1980s</span></div>
+                <div class="holder stone" data-year="1993" style="--x:18;--y:78;--w:13;--r:1/1"><span>1990s</span></div>
+                <div class="holder gold" data-year="1993" style="--x:34;--y:74;--w:12;--r:4/5"><span>1990s</span></div>
+                <div class="holder straw" data-year="1993" style="--x:35;--y:13;--w:18;--r:3/2"><span>1990s</span></div>
+                <div class="holder gold" data-year="1997" style="--x:8;--y:29;--w:12;--r:3/4"><span>1990s</span></div>
+                <div class="holder stone" data-year="1997" style="--x:46;--y:45;--w:12;--r:1/1"><span>1990s</span></div>
+                <div class="holder gold" data-year="1997" style="--x:64;--y:6;--w:15;--r:3/4"><span>1990s</span></div>
+                <div class="holder straw" data-year="2001" style="--x:65;--y:79;--w:19;--r:3/2"><span>2000s</span></div>
+                <div class="holder gold" data-year="2001" style="--x:83;--y:-2;--w:18;--r:3/2"><span>2000s</span></div>
+                <div class="holder stone" data-year="2001" style="--x:-3;--y:-4;--w:20;--r:4/3"><span>2000s</span></div>
+                <div class="holder gold" data-year="2005" style="--x:53;--y:73;--w:20;--r:3/2"><span>2000s</span></div>
+                <div class="holder straw" data-year="2005" style="--x:-5;--y:42;--w:23;--r:4/3"><span>2000s</span></div>
+                <div class="holder gold" data-year="2005" style="--x:47;--y:-10;--w:15;--r:4/5"><span>2000s</span></div>
+                <div class="holder stone" data-year="2009" style="--x:71;--y:61;--w:15;--r:1/1"><span>2000s</span></div>
+                <div class="holder gold" data-year="2009" style="--x:-5;--y:79;--w:22;--r:3/2"><span>2000s</span></div>
+                <div class="holder straw" data-year="2009" style="--x:14;--y:46;--w:19;--r:4/3"><span>2000s</span></div>
+                <div class="holder gold" data-year="2013" style="--x:36;--y:19;--w:16;--r:4/5"><span>2010s</span></div>
+                <div class="holder stone" data-year="2013" style="--x:4;--y:60;--w:24;--r:3/2"><span>2010s</span></div>
+                <div class="holder gold" data-year="2013" style="--x:83;--y:34;--w:14;--r:3/4"><span>2010s</span></div>
+                <div class="holder straw" data-year="2017" style="--x:-5;--y:12;--w:19;--r:4/3"><span>2010s</span></div>
+                <div class="holder gold" data-year="2017" style="--x:70;--y:40;--w:14;--r:4/5"><span>2010s</span></div>
+                <div class="holder stone" data-year="2017" style="--x:90;--y:57;--w:12;--r:1/1"><span>2010s</span></div>
+                <div class="holder gold" data-year="2021" style="--x:25;--y:62;--w:17;--r:4/3"><span>2020s</span></div>
+                <div class="holder straw" data-year="2021" style="--x:84;--y:17;--w:15;--r:4/5"><span>2020s</span></div>
+                <div class="holder gold" data-year="2021" style="--x:28;--y:30;--w:13;--r:3/4"><span>2020s</span></div>
+                <div class="holder stone" data-year="2024" style="--x:63;--y:27;--w:15;--r:1/1"><span>Back on the Quad, 2024</span></div>
+            </div>
+            <div class="opener" id="opener" aria-hidden="true"></div>
+            <div class="loader-bar">
+                <p class="loader-year" id="year" aria-hidden="true">1916</p>
+                <p class="loader-word" role="status">Loading</p>
+                <button type="button" class="loader-skip" id="skip">Skip</button>
+                <div class="loader-track" aria-hidden="true"><i id="track"></i></div>
+            </div>
+        </div>
+
+        <div id="page">
+            <a class="skip-link" href="#about">Skip to content</a>
+            <header class="top">
+                <a class="mark" href="index.html">Delta Sigma of Sigma Nu</a>
+                <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+                <nav id="menu" aria-label="Main">
+                    <a href="values.html">Values</a>
+                    <a href="traditions.html">Traditions</a>
+                    <a href="leadership.html">Leadership</a>
+                    <a href="scholarship.html">Scholarship</a>
+                    <a href="career.html">Career</a>
+                    <a href="donate.html">Donate</a>
+                    <a class="button nav-cta" href="rush.html">Rush</a>
+                </nav>
+            </header>
+
+            <main>
+                <!-- HERO: pinned while you scroll. The knight (a cutout) stands on gold, then the landscape
+                     opens behind him as the view pulls back (js/home.js sets --p from 0 to 1).
+                     Both pictures share one frame, so replace them as a pair. -->
+                <section class="hero" id="hero">
+                    <div class="stage">
+                        <div class="hero-media" id="hero-media">
+                            <div class="land"><img class="panorama" src="images/knight-wide.jpg" width="3072" height="768" alt=""></div>
+                            <img class="character" src="images/knight-cutout.webp" width="1280" height="720" alt="A bronze knight on a rock, holding a black flag with the Greek letters Sigma Nu">
+                        </div>
+                        <h1><span class="word-left">Dare</span> <span class="word-right">to be</span></h1>
+                        <div class="hero-foot">
+                            <p>The Delta Sigma chapter of Sigma Nu, at Carnegie Mellon since 1916.</p>
+                            <a class="button" href="rush.html">Rush</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="about" id="about">
+                    <h2>The oldest continually operating fraternity at Carnegie Mellon</h2>
+                    <div class="about-text">
+                        <p>Our brothers and alumni helped shape this campus. They laid brick for Morewood Gardens, helped establish the Greek Quad, and built traditions that Carnegie Mellon still keeps.</p>
+                        <p>Sigma Nu was founded on love, honor and truth, and in opposition to hazing. Our brothers come from every school and major, and hold each other to those values.</p>
+                    </div>
+                    <div class="holder about-photo black"><span>Brothers at the house</span></div>
+                </section>
+
+                <section class="years" aria-labelledby="years-title">
+                    <h2 id="years-title">More than a century on this campus</h2>
+                    <ol>
+                        <li>
+                            <div class="holder stone"><span>Founding class</span></div>
+                            <h3>1916</h3>
+                            <p>Robert Lee Edward Wildman recruits 45 other men and signs the charter at Carnegie Tech.</p>
+                        </li>
+                        <li>
+                            <div class="holder gold"><span>The Chariot</span></div>
+                            <h3>1920</h3>
+                            <p>We enter the first Sweepstakes race with a four-wheeled buggy called the Chariot.</p>
+                        </li>
+                        <li>
+                            <div class="holder umber"><span>1085 Morewood</span></div>
+                            <h3>2024</h3>
+                            <p>The chapter moves back to the Greek Quad, at 1085 Morewood Avenue.</p>
+                        </li>
+                    </ol>
+                    <a class="text-link" href="history.html">Read our full history</a>
+                </section>
+
+                <section class="known">
+                    <div class="holder known-photo umber"><span>A night at 1085</span></div>
+                    <div class="known-text">
+                        <h2>Small enough that everyone knows your name</h2>
+                        <p>We keep the house close on purpose. At 1085 Morewood you are cared for by everyone, and you have nothing to prove to anyone except your best self.</p>
+                        <ul>
+                            <li><a href="brotherhood.html"><b>Brotherhood</b><span>What it means to live and grow here</span></a></li>
+                            <li><a href="buggy.html"><b>Buggy</b><span>ESP Racing, since 1920</span></a></li>
+                            <li><a href="service.html"><b>Service</b><span>How we give back in Pittsburgh</span></a></li>
+                            <li><a href="career.html"><b>Career</b><span>Where brothers go next</span></a></li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="join">
+                    <h2>Come by 1085 Morewood</h2>
+                    <div>
+                        <p>Meet the brothers, see the house and ask us anything.</p>
+                        <a class="button" href="rush.html">Rush</a>
+                    </div>
+                </section>
+            </main>
+
+            <footer>
+                <p><b>Delta Sigma of Sigma Nu</b><br>1085 Morewood Ave, Pittsburgh, PA</p>
+                <p><a href="mailto:sigmanucmu@gmail.com">sigmanucmu@gmail.com</a></p>
+                <p>Delta Sigma of Sigma Nu, Inc. is a 501(c)(3) nonprofit organization.</p>
+            </footer>
+        </div>
+        <script src="js/home.js"></script>
+    </body>
+</html>
