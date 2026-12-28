@@ -87,11 +87,21 @@
            available scroll spent opening it; the rest is the hold. */
         var REVEAL = 0.3;
 
+        /* The about section's gold gradient drifts while it is on screen. */
+        var about = document.getElementById("about");
+        var drift = function () {
+            if (!about) return;
+            var box = about.getBoundingClientRect();
+            var t = (innerHeight - box.top) / (innerHeight + box.height);
+            about.style.setProperty("--drift", Math.min(1, Math.max(0, t)).toFixed(4));
+        };
+
         var widen = function () {
             queued = false;
             var room = hero.offsetHeight - innerHeight;
             var t = Math.min(1, Math.max(0, scrollY / (room * REVEAL)));
             root.style.setProperty("--p", (t * t * (3 - 2 * t)).toFixed(4));
+            drift();
         };
         var queue = function () { if (!queued) { queued = true; requestAnimationFrame(widen); } };
         addEventListener("scroll", queue, { passive: true });
