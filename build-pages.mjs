@@ -6,7 +6,15 @@
    Content comes from Resources/chapter/CONTENT.md, which cites its sources
    (three alumni newsletters and the chapter Instagram). Anything still unknown
    is left in a visible .todo block rather than invented. */
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+
+/* Cache busting. GitHub Pages serves stylesheets with a long cache life, so a
+   returning visitor can get yesterday's CSS against today's HTML. Each asset
+   link carries a hash of its own contents, so the URL changes exactly when the
+   file does. base.css is linked directly rather than @imported, because an
+   @import URL cannot be versioned from here. */
+const ver = (f) => `${f}?v=${createHash("sha1").update(readFileSync(f)).digest("hex").slice(0, 8)}`;
 
 const NAV = [
     { label: "Values",      href: "values.html" },
@@ -70,7 +78,8 @@ const page = (o) => `<!DOCTYPE html>
         <meta name="description" content="${esc(o.standfirst)}">
         <meta name="theme-color" content="#000000">
         <link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="stylesheet" href="css/page.css">
+        <link rel="stylesheet" href="${ver("css/base.css")}">
+        <link rel="stylesheet" href="${ver("css/page.css")}">
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
@@ -87,7 +96,7 @@ ${o.body}
         </main>
 
 ${footer}
-        <script src="js/home.js"></script>
+        <script src="${ver("js/home.js")}"></script>
     </body>
 </html>
 `;
@@ -429,5 +438,18 @@ ${cta("Come by 1085 Morewood", "Meet the brothers, see the house and ask us anyt
 ];
 
 for (const p of PAGES) writeFileSync(p.file, page(p));
+
+/* index.html is hand-written, but its asset links still need the same
+   versioning, so patch them in place. */
+let home = readFileSync("index.html", "utf8");
+const before = home;
+home = home
+    .replace(/href="css\/base\.css(\?v=[a-f0-9]+)?"/g, `href="${ver("css/base.css")}"`)
+    .replace(/href="css\/home\.css(\?v=[a-f0-9]+)?"/g, `href="${ver("css/home.css")}"`)
+    .replace(/src="js\/home\.js(\?v=[a-f0-9]+)?"/g, `src="${ver("js/home.js")}"`);
+if (home !== before) {
+    writeFileSync("index.html", home);
+    console.log("index.html asset versions updated");
+}
 console.log(`generated ${PAGES.length} pages`);
 console.log(PAGES.map((p) => p.file).join("  "));

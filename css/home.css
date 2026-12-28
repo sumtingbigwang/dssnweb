@@ -1,6 +1,5 @@
 /* Landing page only. Shared chrome — fonts, tokens, header, footer — is in
-   base.css, which every page loads first. */
-@import "base.css";
+   base.css, which every page links before this one. */
 
 /* ---------- loading screen ---------- */
 .loader { display: none; }
