@@ -7,21 +7,21 @@
 @font-face { font-family: "Libre Franklin"; src: url("../fonts/libre-franklin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
-    --black: #000;
+    --black: #111310;
     --white: #fff;
     --gold: #c8a046;
     --umber: #6d5420;
-    --stone: #cfccc5;
+    --stone: #e7e4dc;
+    --gold-text: #715617;
     --night: #26221a;
     --rule: #555;
     --dim: #c9c9c9;
     --gutter: clamp(20px, 4vw, 64px);
-    --section-y: clamp(72px, 9vw, 140px);
+    --section-y: clamp(76px, 9vw, 140px);
     --display: "Besley", "Rockwell", Georgia, serif;
     --body: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;
     --ease: cubic-bezier(.76, 0, .18, 1);
-    /* The home page animates this from 0 to 1 as its hero opens; the header
-       tint reads from it. Every other page just wants the finished state. */
+    /* Legacy progress skin, now switched discretely by the hero controller. */
     --p: 1;
 }
 
@@ -30,15 +30,16 @@ html { background: var(--black); -webkit-text-size-adjust: 100%; }
 body { margin: 0; color: var(--black); font: 400 18px/1.55 var(--body); }
 h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
-h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; line-height: 1.04; text-wrap: balance; }
-h2 { font-size: clamp(34px, 5vw, 76px); }
+h1, h2, h3 { font-family: var(--display); font-weight: 750; letter-spacing: -.035em; line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(34px, 4.5vw, 68px); }
 p { max-width: 60ch; text-wrap: pretty; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
-.button { display: inline-flex; align-items: center; min-height: 54px; padding: 0 30px; background: var(--gold); color: var(--black); font-weight: 700; text-decoration: none; white-space: nowrap; }
-.button:hover { background: var(--white); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; background: var(--gold); color: var(--black); font-weight: 650; text-decoration: none; white-space: nowrap; transition: background .18s ease, transform .18s ease; }
+.button:hover { background: #dfba64; transform: translateY(-2px); }
+.button:active { transform: translateY(0); }
 .text-link { font-weight: 700; text-underline-offset: .25em; text-decoration-thickness: 2px; }
 .text-link:hover { text-decoration-thickness: 4px; }
 
@@ -64,38 +65,41 @@ img { display: block; max-width: 100%; }
 .black { --tone: var(--black); --line: rgb(255 255 255 / .3); color: var(--white); }
 
 /* ---------- header ---------- */
-.skip-link { position: absolute; left: var(--gutter); top: -80px; z-index: 60; padding: 12px 18px; background: var(--white); }
+.skip-link { position: fixed; left: var(--gutter); top: -80px; z-index: 60; padding: 12px 18px; background: var(--white); color: var(--black); }
 .skip-link:focus { top: 12px; }
-/* Black on the gold start of the home hero, white once the landscape is
-   behind it. Inner pages leave --p at 1 and put a dark band underneath. */
-.top { position: absolute; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px var(--gutter); color: color-mix(in srgb, var(--white) calc(var(--p) * 100%), var(--black)); }
+/* Two readable header skins follow the scene. Content uses dark navigation. */
+.top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px var(--gutter); color: var(--white); transition: background .2s ease; }
+.hero-isolated:not(.has-scrolled) .top { color: var(--black); }
+.has-scrolled .top { background: rgb(17 19 16 / .96); color: var(--white); }
+.hero-isolated .top { color: var(--black); background: rgb(200 160 70 / .96); }
+.hero-isolated.has-scrolled .top { color: var(--black); }
+.past-hero .top, .past-hero.hero-isolated .top { color: var(--white); background: rgb(17 19 16 / .96); }
 .menu-open .top { color: var(--white); }
 .mark { font: 800 21px/1.1 var(--display); letter-spacing: -.01em; text-decoration: none; }
 .top nav { display: flex; align-items: center; gap: clamp(14px, 1.7vw, 28px); }
 .top nav a { padding: 10px 0; font-size: 16px; font-weight: 500; text-decoration: none; white-space: nowrap; }
 .top nav a:hover, .top nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 2px; }
 
-/* Rush is the one thing we want people to do, so it is a button rather than
-   another link in the row. Needs `.top nav a.nav-cta` rather than `.nav-cta`:
-   `.top nav a` above is more specific and would otherwise strip the padding.
-
-   Both colours invert with --p so the button stays visible across the home
-   hero, which starts on a gold field and ends on a dark landscape: gold on
-   black at the end, black on gold at the start. */
+/* Meeting the chapter is the primary action. Its colors change together. */
 .top nav a.nav-cta {
     min-height: 40px;
     padding: 0 20px;
-    background: color-mix(in srgb, var(--gold) calc(var(--p) * 100%), var(--black));
-    color: color-mix(in srgb, var(--black) calc(var(--p) * 100%), var(--gold));
+    background: var(--gold);
+    color: var(--black);
     font-weight: 700;
     text-decoration: none;
 }
 .top nav a.nav-cta:hover,
 .top nav a.nav-cta[aria-current="page"] { background: var(--white); color: var(--black); }
+.hero-isolated:not(.past-hero) .top nav a.nav-cta { background: var(--black); color: var(--white); }
+.menu-open .top { background: transparent; color: var(--white); }
+.menu-open.hero-isolated .top, .menu-open.past-hero .top { background: transparent; color: var(--white); }
+.menu-open.hero-isolated .top nav a.nav-cta { background: var(--gold); color: var(--black); }
 .menu-button { display: none; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 48px; padding: 44px var(--gutter); background: var(--black); color: var(--white); font-size: 16px; }
 footer a { text-underline-offset: .25em; }
+.footer-identity img { width: 200px; height: auto; margin-bottom: 20px; }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1080px) {
@@ -106,6 +110,11 @@ footer a { text-underline-offset: .25em; }
     .top nav a.nav-cta { margin-top: 24px; padding: 0 28px; min-height: 56px; background: var(--gold); color: var(--black); font-size: 20px; }
     .menu-open .top nav { visibility: visible; }
     .menu-open, .menu-open body { overflow: hidden; }
+    html:not(.js) .top { position: relative; background: var(--black); flex-wrap: wrap; }
+    html:not(.js) .menu-button { display: none; }
+    html:not(.js) .top nav { position: static; visibility: visible; flex-direction: row; flex-wrap: wrap; padding: 0; gap: 12px 22px; }
+    html:not(.js) .top nav a { font: 500 16px/1.4 var(--body); }
+    html:not(.js) .top nav a.nav-cta { margin-top: 0; min-height: 44px; }
 }
 @media (max-width: 760px) {
     .mark { font-size: clamp(16px, 4.9vw, 19px); white-space: nowrap; }
@@ -118,3 +127,8 @@ footer a { text-underline-offset: .25em; }
    before the image loads. Shares a shape with .holder so one can replace the
    other with no other change. */
 .shot { display: block; width: 100%; height: auto; object-fit: cover; }
+section[id], article[id] { scroll-margin-top: 100px; }
+h1[id], h2[id], h3[id], main[id] { scroll-margin-top: 110px; }
+::selection { background: var(--gold); color: var(--black); }
+.chapter-prop { display: block; width: 180px; height: auto; pointer-events: none; user-select: none; transform: translateY(calc((.5 - var(--scene,.5)) * 28px)) rotate(calc(-5deg + var(--scene,.5) * 8deg)); }
+@media (prefers-reduced-motion: reduce) { .chapter-prop { transform: none; } }

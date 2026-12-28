@@ -1,124 +1,303 @@
-/* Landing page: loading screen and phone menu. */
+/* Shared menu and progressive motion. The hero tells one continuous story:
+   landscape -> invitation -> isolated knight -> real chapter life. */
 (function () {
     "use strict";
     var root = document.documentElement;
+    var calm = matchMedia("(prefers-reduced-motion: reduce)");
+    var hero = document.getElementById("hero");
+    var stage = hero && hero.querySelector(".stage");
     var page = document.getElementById("page");
+    var loader = document.getElementById("loader");
+    var heroMedia = document.getElementById("hero-media");
+    var finishLoader = function () {};
+    var loading = false;
+    var frame = 0;
+    var lastHero = 0;
+    var cues = new Set();
+    var visibleScenes = new Set();
+    var revealObserver;
+    var sceneObserver;
+    var revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
+    var scenes = Array.from(document.querySelectorAll("[data-scene]"));
+    root.classList.add("js");
 
-    /* ---------- loading screen ---------- */
-    var MIN_TIME = 4600;   // shortest time the photos play, in ms
-    var HOLD = 600;         // pause on the last photo before it opens
-    var MAX_WAIT = 8000;   // give up waiting for slow photos after this
-    var FIRST_YEAR = 1916;
+    function clamp(n) { return Math.min(1, Math.max(0, n)); }
+    function progress(n, start, end) {
+        var t = clamp((n - start) / (end - start));
+        return t * t * (3 - 2 * t);
+    }
+    function cue(name, id) {
+        if (!root.classList.contains("sound-enabled")) return;
+        if (cues.has(id)) return;
+        cues.add(id);
+        document.dispatchEvent(new CustomEvent("sigma:cue", { detail: { name: name, id: id } }));
+    }
+    function writeHero(t) {
+        var isolate = calm.matches ? 0 : progress(t, .50, .90);
+        var headline = calm.matches ? 1 : progress(t, .10, .34);
+        root.style.setProperty("--story", t.toFixed(4));
+        root.style.setProperty("--headline", headline.toFixed(4));
+        root.style.setProperty("--isolate", isolate.toFixed(4));
+        // Fixed contrasting skins: interpolated foreground/background pairs
+        // would converge to the same color halfway through the transition.
+        var isolated = isolate > .65;
+        root.classList.toggle("hero-isolated", isolated);
+        root.style.setProperty("--p", isolated ? "0" : "1");
+        if (!loading && !calm.matches && t >= .78 && lastHero < .78) cue("reveal", "hero-knight");
+        lastHero = t;
+    }
+    function updateMotion() {
+        frame = 0;
+        if (document.hidden) return;
+        root.classList.toggle("has-scrolled", scrollY > 60);
+        root.classList.toggle("past-hero", !!hero && hero.getBoundingClientRect().bottom <= 88);
+        if (hero && stage) {
+            var room = Math.max(1, hero.offsetHeight - stage.offsetHeight);
+            var t = loading || calm.matches ? 0 : clamp(-hero.getBoundingClientRect().top / room);
+            writeHero(t);
+        }
+        if (!calm.matches) visibleScenes.forEach(function (scene) {
+            var rect = scene.getBoundingClientRect();
+            scene.style.setProperty("--scene", clamp((innerHeight - rect.top) / (innerHeight + rect.height)).toFixed(4));
+        });
+    }
+    function queueMotion() {
+        if (!frame && !document.hidden) frame = requestAnimationFrame(updateMotion);
+    }
 
+    /* The opener duplicates the whole media object, including its overlay.
+       This makes its final frame identical to the first hero frame. */
     function startLoader() {
-        var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
         var opener = document.getElementById("opener");
         var yearEl = document.getElementById("year");
         var track = document.getElementById("track");
-        var frames = Array.prototype.slice.call(document.querySelectorAll(".pile > .holder"));
+        var skip = document.getElementById("skip");
+        if (!loader || !page || !opener || !yearEl || !track || !heroMedia || calm.matches || location.hash) {
+            root.classList.remove("loading", "opening");
+            if (page) page.inert = false;
+            return;
+        }
+        loading = true;
+        writeHero(0);
+        var clone = heroMedia.cloneNode(true);
+        clone.removeAttribute("id");
+        opener.replaceChildren(clone);
+        var frames = Array.from(loader.querySelectorAll(".pile > .holder"));
+        // Start with an actual photograph rather than an empty montage while
+        // the year counter catches up to the earliest surviving composite.
+        if (frames.length) frames[0].classList.add("on");
         var thisYear = new Date().getFullYear();
+        var firstYear = 1916;
+        var start = performance.now();
         var finished = false;
-
-        // The last photo is the hero itself, so it opens straight into the page.
-        opener.innerHTML = document.getElementById("hero-media").innerHTML;
-        page.inert = true;
+        var released = false;
+        var scheduled = false;
+        var tickFrame = 0;
+        var holdTimer = 0;
+        var releaseTimer = 0;
+        var previousRestoration = history.scrollRestoration;
         if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        page.inert = true;
         scrollTo(0, 0);
 
-        // Real progress: fonts plus every photo in the loading screen and the hero.
+        // Archive frames are decoration: never hold the page for all of them.
+        // Only the preloaded hero and fonts participate in this short handoff.
         var waits = [document.fonts ? document.fonts.ready : Promise.resolve()];
-        document.querySelectorAll(".loader img, .hero-media img").forEach(function (img) {
+        heroMedia.querySelectorAll("img").forEach(function (img) {
             waits.push(img.complete ? Promise.resolve() : new Promise(function (done) {
                 img.addEventListener("load", done, { once: true });
                 img.addEventListener("error", done, { once: true });
             }));
         });
         var loaded = 0;
-        waits.forEach(function (w) { w.then(function () { loaded++; }, function () { loaded++; }); });
+        waits.forEach(function (wait) { Promise.resolve(wait).then(function () { loaded++; }, function () { loaded++; }); });
 
-        var minTime = calm ? 700 : MIN_TIME;
-        var start = performance.now();
-
-        function tick(now) {
-            if (finished) return;
-            var elapsed = Math.max(0, now - start);
-            var real = elapsed > MAX_WAIT ? 1 : loaded / waits.length;
-            var shown = Math.min(1, elapsed / minTime, 0.15 + 0.85 * real);
-
-            var year = Math.floor(FIRST_YEAR + (thisYear - FIRST_YEAR) * shown);
-
-            yearEl.textContent = year;
-            track.style.transform = "scaleX(" + shown + ")";
-            if (!calm) {
-                frames.forEach(function (f) { if (Number(f.dataset.year) <= year) f.classList.add("on"); });
-                if (shown >= 1) { opener.classList.add("on"); document.getElementById("loader").classList.add("final"); }
+        function release() {
+            if (released) return;
+            released = true;
+            loading = false;
+            clearTimeout(window.loaderSafety);
+            clearTimeout(holdTimer);
+            clearTimeout(releaseTimer);
+            cancelAnimationFrame(tickFrame);
+            root.classList.remove("loading", "opening");
+            page.inert = false;
+            if ("scrollRestoration" in history) history.scrollRestoration = previousRestoration;
+            document.removeEventListener("keydown", escapeLoader);
+            if (skip && document.activeElement === skip) {
+                var firstLink = page.querySelector(".mark");
+                if (firstLink) firstLink.focus({ preventScroll: true });
             }
-            if (shown >= 1) setTimeout(finish, calm ? 0 : HOLD); else requestAnimationFrame(tick);
+            queueMotion();
         }
-
-        function finish() {
+        function finish(immediate) {
+            if (released) return;
+            if (immediate || calm.matches || document.hidden) { finished = true; release(); return; }
             if (finished) return;
             finished = true;
+            cancelAnimationFrame(tickFrame);
+            clearTimeout(holdTimer);
+            clearTimeout(releaseTimer);
             opener.classList.add("on");
-            opener.getBoundingClientRect(); // settle the start position before animating
+            opener.getBoundingClientRect();
             root.classList.add("opening");
-            setTimeout(function () {
-                root.classList.remove("loading", "opening");
-                page.inert = false;
-            }, calm ? 0 : 960);
+            releaseTimer = setTimeout(release, 440);
         }
-
-        document.getElementById("skip").addEventListener("click", finish);
-        addEventListener("keydown", function (e) { if (e.key === "Escape") finish(); });
-        // Matches the safety net in index.html
-        setTimeout(function () { page.inert = false; }, 12000);
-        requestAnimationFrame(tick);
-    }
-    if (root.classList.contains("loading")) startLoader();
-
-    /* ---------- hero: open the landscape behind the knight as you scroll ---------- */
-    var hero = document.getElementById("hero");
-    if (root.classList.contains("scrolls")) {
-        var queued = false;
-
-        /* The landscape finishes opening well before the end of the pinned
-           section, so the completed picture holds still for a good stretch of
-           scrolling before the page moves on. REVEAL is the fraction of the
-           available scroll spent opening it; the rest is the hold. */
-        var REVEAL = 0.3;
-
-        /* The about section's gold gradient drifts while it is on screen. */
-        var about = document.getElementById("about");
-        var drift = function () {
-            if (!about) return;
-            var box = about.getBoundingClientRect();
-            var t = (innerHeight - box.top) / (innerHeight + box.height);
-            about.style.setProperty("--drift", Math.min(1, Math.max(0, t)).toFixed(4));
-        };
-
-        var widen = function () {
-            queued = false;
-            var room = hero.offsetHeight - innerHeight;
-            var t = Math.min(1, Math.max(0, scrollY / (room * REVEAL)));
-            root.style.setProperty("--p", (t * t * (3 - 2 * t)).toFixed(4));
-            drift();
-        };
-        var queue = function () { if (!queued) { queued = true; requestAnimationFrame(widen); } };
-        addEventListener("scroll", queue, { passive: true });
-        addEventListener("resize", queue);
-        widen();
+        function escapeLoader(event) { if (event.key === "Escape") finish(false); }
+        function tick(now) {
+            if (finished || released) return;
+            var elapsed = Math.max(0, now - start);
+            var real = elapsed > 1600 ? 1 : loaded / waits.length;
+            var shown = Math.min(1, elapsed / 1100, .15 + .85 * real);
+            var year = Math.floor(firstYear + (thisYear - firstYear) * shown);
+            yearEl.textContent = year;
+            track.style.transform = "scaleX(" + shown + ")";
+            frames.forEach(function (photo) { if (Number(photo.dataset.year) <= year) photo.classList.add("on"); });
+            if (shown >= 1 && !scheduled) {
+                scheduled = true;
+                opener.classList.add("on");
+                loader.classList.add("final");
+                holdTimer = setTimeout(function () { finish(false); }, 80);
+            } else if (!scheduled) tickFrame = requestAnimationFrame(tick);
+        }
+        finishLoader = finish;
+        if (skip) skip.addEventListener("click", function () { finish(false); });
+        document.addEventListener("keydown", escapeLoader);
+        // The inline first-paint safety timer remains a second independent exit.
+        releaseTimer = setTimeout(function () { finish(true); }, 2700);
+        tickFrame = requestAnimationFrame(tick);
     }
 
-    /* ---------- phone menu ---------- */
+    function revealAll() {
+        root.classList.remove("motion-ready");
+        revealItems.forEach(function (item) { item.classList.add("in-view"); });
+    }
+    function setupReveals() {
+        if (revealObserver) revealObserver.disconnect();
+        if (calm.matches || !("IntersectionObserver" in window)) { revealAll(); return; }
+        try {
+            revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add("in-view");
+                    revealObserver.unobserve(entry.target);
+                });
+            }, { threshold: .06, rootMargin: "0px 0px -5% 0px" });
+            revealItems.forEach(function (item) {
+                // A parent carries its content as one entrance.
+                if (item.parentElement.closest("[data-reveal]")) { item.classList.add("in-view"); return; }
+                var rect = item.getBoundingClientRect();
+                if (rect.top < innerHeight && rect.bottom > 0) item.classList.add("in-view");
+                else if (!item.classList.contains("in-view")) revealObserver.observe(item);
+            });
+            root.classList.add("motion-ready");
+        } catch (error) { revealAll(); }
+    }
+    function setupScenes() {
+        if (sceneObserver) sceneObserver.disconnect();
+        visibleScenes.clear();
+        if (calm.matches || !("IntersectionObserver" in window)) {
+            scenes.forEach(function (scene) { scene.style.setProperty("--scene", ".5"); });
+            return;
+        }
+        sceneObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    visibleScenes.add(entry.target);
+                    if (entry.intersectionRatio >= .3) cue("arrival", "experience-" + scenes.indexOf(entry.target));
+                } else visibleScenes.delete(entry.target);
+            });
+            queueMotion();
+        }, { threshold: [0, .3] });
+        scenes.forEach(function (scene) { sceneObserver.observe(scene); });
+    }
+    document.addEventListener("focusin", function (event) {
+        var element = event.target;
+        while (element && element !== document.body) {
+            if (element.matches && element.matches("[data-reveal]")) {
+                element.classList.add("in-view");
+                if (revealObserver) revealObserver.unobserve(element);
+            }
+            element = element.parentElement;
+        }
+    });
+
+    /* Menu links appear together. Focus stays in the header while expanded. */
     var button = document.getElementById("menu-button");
-    function setMenu(open) {
+    var menu = document.getElementById("menu");
+    var header = button && button.closest("header");
+    var menuOpen = false;
+    var inertStates = [];
+    var wide = matchMedia("(min-width: 1081px)");
+    function setMenu(open, restoreFocus) {
+        if (!button || !menu || open === menuOpen) return;
+        menuOpen = open;
         root.classList.toggle("menu-open", open);
         button.setAttribute("aria-expanded", String(open));
         button.textContent = open ? "Close" : "Menu";
+        if (open) {
+            inertStates = Array.from(document.querySelectorAll("main, footer")).map(function (element) {
+                var state = { element: element, inert: element.inert };
+                element.inert = true;
+                return state;
+            });
+            var first = menu.querySelector("a");
+            if (first) first.focus({ preventScroll: true });
+        } else {
+            inertStates.forEach(function (state) { state.element.inert = state.inert; });
+            inertStates = [];
+            if (restoreFocus) button.focus({ preventScroll: true });
+        }
     }
-    button.addEventListener("click", function () { setMenu(!root.classList.contains("menu-open")); });
-    addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && root.classList.contains("menu-open")) { setMenu(false); button.focus(); }
+    if (button && menu) {
+        button.addEventListener("click", function () { setMenu(!menuOpen, menuOpen); });
+        menu.addEventListener("click", function (event) {
+            if (event.target === menu) setMenu(false, true);
+            else if (event.target.closest("a")) setMenu(false, false);
+        });
+        document.addEventListener("keydown", function (event) {
+            if (!menuOpen) return;
+            if (event.key === "Escape") { event.preventDefault(); setMenu(false, true); return; }
+            if (event.key !== "Tab") return;
+            var controls = Array.from(header.querySelectorAll("a, button:not([disabled])")).filter(function (element) {
+                return element.getClientRects().length && getComputedStyle(element).visibility !== "hidden";
+            });
+            var first = controls[0];
+            var last = controls[controls.length - 1];
+            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        });
+        wide.addEventListener("change", function (event) { if (event.matches) setMenu(false, false); });
+    }
+
+    function motionPreference() {
+        root.classList.toggle("scrolls", !!hero && !calm.matches);
+        if (calm.matches) finishLoader(true);
+        setupReveals();
+        setupScenes();
+        queueMotion();
+    }
+    if (hero) {
+        root.classList.toggle("scrolls", !calm.matches);
+        writeHero(0);
+    }
+    if (root.classList.contains("loading")) startLoader();
+    else if (page) page.inert = false;
+    setupReveals();
+    setupScenes();
+    addEventListener("scroll", queueMotion, { passive: true });
+    addEventListener("resize", queueMotion, { passive: true });
+    calm.addEventListener("change", motionPreference);
+    addEventListener("pageshow", function (event) {
+        if (event.persisted) { finishLoader(true); setMenu(false, false); }
+        queueMotion();
     });
-    matchMedia("(min-width: 1081px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            finishLoader(true);
+            if (frame) cancelAnimationFrame(frame);
+            frame = 0;
+        } else queueMotion();
+    });
+    queueMotion();
 })();

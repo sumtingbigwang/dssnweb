@@ -8,3 +8,6 @@ _pginfo/
 
 # editor
 .vscode/
+
+# Local visual review captures
+.taste-skill/

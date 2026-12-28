@@ -156,7 +156,7 @@
 
 .roster ol {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
     gap: 0 clamp(36px, 5vw, 90px);
     margin-top: clamp(30px, 4vw, 56px);
 }
@@ -338,7 +338,7 @@
 
 .schedule-cols {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: clamp(30px, 4vw, 70px);
     margin-top: clamp(28px, 3.4vw, 48px);
 }
@@ -412,4 +412,119 @@
 
 .archive .caption {
     margin-top: clamp(18px, 2vw, 28px);
+}
+
+/* Personal stories carry the same photographic rhythm as the home page. */
+.personal-story {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(28px, 6vw, 90px);
+    align-items: center;
+    padding: var(--section-y) var(--gutter);
+    background: var(--gold);
+}
+.personal-story > div { display: grid; gap: 24px; }
+.personal-story h2 { max-width: 14ch; font-size: clamp(34px, 4.6vw, 68px); font-weight: 750; line-height: 1.1; }
+.personal-story p { max-width: 44ch; }
+.personal-story .shot { width: 100%; height: auto; }
+.personal-story .text-link { justify-self: start; }
+
+/* Actual brand marks keep their own proportions; names remain readable text. */
+.companies { padding: var(--section-y) var(--gutter); background: var(--white); }
+.companies-intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px 6vw; align-items: end; }
+.companies h2 { max-width: 16ch; font-size: clamp(34px, 4.6vw, 68px); font-weight: 750; line-height: 1.1; }
+.companies-intro p { max-width: 40ch; }
+.company-names { display: flex; flex-wrap: wrap; justify-content: center; gap: 44px 32px; margin-top: clamp(36px,4vw,60px); }
+.company-names li { flex: 0 1 calc(25% - 24px); min-width: 0; display: grid; justify-items: center; align-content: start; text-align: center; }
+.company-names li[hidden] { display: none; }
+.company-logo { display: flex; align-items: center; justify-content: center; width: 100%; height: 82px; }
+.company-logo img { width: auto; max-width: min(100%,180px); height: auto; max-height: 52px; object-fit: contain; }
+.company-logo--wide img { max-width: 210px; width: 100%; }
+.company-logo--tall img { max-height: 78px; }
+.company-logo--symbol img { max-height: 68px; }
+.company-logo--reverse { max-width: 210px; background: var(--black); padding: 16px; }
+.company-filter-bar { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; margin-top: 36px; }
+.company-filter-bar[hidden] { display: none; }
+.company-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.company-filters button { min-height: 44px; padding: 8px 18px; border: 1px solid #c9c9c1; background: var(--white); color: var(--black); font: 600 15px/1.4 var(--body); cursor: pointer; }
+.company-filters button:hover { background: var(--stone); border-color: var(--black); }
+.company-filters button[aria-pressed="true"] { background: var(--black); color: var(--white); border-color: var(--black); }
+.company-filters button:focus-visible { outline: 3px solid var(--gold-text); outline-offset: 3px; }
+.company-filter-count { font-size: 14px; color: #555; }
+.page-career .intro { padding-top: 142px; padding-bottom: 48px; }
+.page-career .intro h1 { font-size: clamp(52px,6.5vw,94px); }
+.page-career .companies { padding-top: 60px; }
+.page-career .companies h2 { font-size: clamp(32px,3.6vw,52px); }
+.intro { position: relative; }
+.intro-prop { position: absolute; right: var(--gutter); top: 156px; width: 190px; }
+.page-rush .intro h1, .page-brotherhood .intro h1 { max-width: 72%; }
+.roster li { align-content: start; }
+@media (max-width: 1080px) {
+    .intro-prop { display: none; }
+    .page-rush .intro h1, .page-brotherhood .intro h1 { max-width: none; }
+}
+.company-note { margin-top: 38px; font-size: 16px; color: #555; }
+
+/* Each update is a complete, linkable story, with its own date and source. */
+.news-story { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; padding: var(--section-y) var(--gutter); background: var(--white); scroll-margin-top: 100px; }
+.news-story:nth-of-type(even) { background: var(--stone); }
+.news-story:nth-of-type(even) > .shot { order: -1; }
+.news-story > div { display: grid; gap: 22px; min-width: 0; }
+.news-story h2 { max-width: 19ch; font-size: clamp(32px, 4.2vw, 62px); font-weight: 750; line-height: 1.12; }
+.news-story p { max-width: 48ch; }
+.news-story time { font-size: 15px; color: #555; }
+.news-story .shot { width: 100%; height: auto; }
+.news-story .text-link { color: var(--gold-text, #715617); }
+.news-source { color: #555; font-size: 14px; }
+.news-source a { text-underline-offset: .22em; }
+
+.questions { max-width: 880px; }
+.questions details { padding: 24px 0; border-bottom: 1px solid #d5d5d0; }
+.questions summary { cursor: pointer; font: 700 clamp(21px, 2vw, 28px)/1.35 var(--display); }
+.questions details p { margin-top: 20px; max-width: 58ch; }
+.questions a { text-underline-offset: .22em; }
+
+/* Secondary headings have room to breathe without competing with the hero. */
+.cards h3 { font-weight: 750; line-height: 1.14; }
+.intro .standfirst { max-width: 48ch; }
+.prose > p a { overflow-wrap: anywhere; }
+
+@media (max-width: 1024px) {
+    .company-names { gap: 36px 24px; }
+    .company-names li { flex-basis: calc(33.333% - 16px); }
+}
+@media (max-width: 760px) {
+    .personal-story, .companies-intro, .news-story { grid-template-columns: minmax(0, 1fr); }
+    .personal-story > div { order: -1; }
+    .news-story:nth-of-type(even) > .shot { order: 0; }
+    .company-names { gap: 30px 24px; }
+    .company-names li { flex-basis: calc(50% - 12px); }
+    .company-logo { height: 74px; }
+    .company-logo img { max-width: 100%; max-height: 46px; }
+    .company-logo--tall img { max-height: 70px; }
+    .company-logo--symbol img { max-height: 60px; }
+    .company-filters button { padding: 8px 14px; }
+    .page-career .intro { padding-top: 128px; }
+    .news-story h2 { max-width: 20ch; }
+    .roster li:has(.portrait) { grid-template-columns: minmax(72px, 104px) minmax(0, 1fr); }
+    .roster b { overflow-wrap: anywhere; }
+}
+/* Show photographs and awards completely; a uniform crop can remove faces,
+   buggy wheels or the words on a certificate. */
+.cards .shot { aspect-ratio: auto; height: clamp(190px,22vw,300px); object-fit: contain; object-position: center; }
+.figure .shot { max-width: min(100%,var(--native-width,1160px),1160px); max-height: 78svh; justify-self: center; object-fit: contain; }
+.figure:has(.caption) { padding-top: clamp(40px,5vw,76px); }
+.figure .caption { max-width: 1160px; width: 100%; justify-self: center; }
+.prose + .figure, .figure + .prose, .cards + .prose, .prose + .cards { padding-top: clamp(44px,5vw,76px); }
+.personal-story .shot { max-height: 580px; object-fit: contain; }
+.chapter-timeline { padding: clamp(44px,5vw,76px) var(--gutter); background: var(--stone); }
+.chapter-timeline ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 36px; }
+.chapter-timeline li { display: grid; gap: 20px; align-content: start; }
+.chapter-timeline h2 { font-size: clamp(40px,5vw,68px); }
+.chapter-timeline p { max-width: 34ch; }
+@media (max-width: 760px) {
+    .cards .shot { height: auto; max-height: 440px; }
+    .figure .shot { max-height: none; }
+    .intro { padding-bottom: 48px; }
+    .chapter-timeline ol { grid-template-columns: 1fr; }
 }
