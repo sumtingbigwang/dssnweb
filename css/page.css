@@ -72,7 +72,10 @@
 .cards .shot { aspect-ratio: 4 / 3; }
 
 .figure { display: grid; gap: 14px; padding: var(--section-y) var(--gutter) 0; background: var(--white); }
-.figure .shot { max-height: 76svh; }
+/* Lead photographs show the whole frame. Capping the height while .shot
+   inherits object-fit: cover silently crops the subject out — it sliced the
+   buggy in half — so these size purely from their own aspect ratio. */
+.figure .shot { max-height: none; object-fit: contain; }
 .caption { max-width: 62ch; color: #555; font-size: 16px; }
 
 /* ---------- roster ----------
