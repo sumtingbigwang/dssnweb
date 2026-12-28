@@ -143,26 +143,32 @@ ${todo("The full creed text, the Honor Code, and the chapter's written position 
     },
     /* ------------------------------------------------------------------ */
     {
-        file: "brotherhood.html", title: "Brotherhood", kicker: "Values", h1: "A house built on each other",
+        file: "brotherhood.html", title: "Brotherhood", kicker: "Values", h1: "Small enough that everyone knows your name",
         standfirst: "Twenty-one brothers live at 1085 Morewood. The rest of the chapter is there most days anyway.",
         sub: "values",
         body: `            <section class="prose">
-                <p class="lead">Small enough that everyone knows your name.</p>
-                <p>The house has eleven single rooms and five doubles, a garage for the buggy, and a basement where chapter meets every week. In the autumn of 2025 the chapter added long dining tables so it could host more Unity dinners, a library space for studying, a foosball table, and a neon sign for the living room.</p>
+                <p class="lead">You are cared for by everyone, and you have nothing to prove to anyone except your best self.</p>
+                <p>Thirteen men joined in the autumn of 2025, studying Computer Science, Neuroscience, Music, and Design and Production. Nobody here needed to know a brother before they walked in.</p>
+                <p>The house is on the Greek Quad, with a garage for the buggy and a basement where chapter meets every week.</p>
+            </section>
+
+            <section class="figure">
+                ${photo("chapter-cookout", "A large outdoor cookout with brothers, friends and families in a brick courtyard", 1600, 1200)}
+                <p class="caption">Spring Carnival. Alumni, families and friends all turn up.</p>
             </section>
 
             <section class="cards">
-                <article>${photo("house-dining", "Long wooden dining tables in the house", 900, 1200)}<h3>Unity dinners</h3><p>The new tables went in so the whole chapter could eat together rather than in shifts.</p></article>
-                <article>${photo("house-foosball", "The foosball table at 1085 Morewood", 900, 675)}<h3>The house</h3><p>A library for studying, a foosball table, and a basement that doubles as the chapter room.</p></article>
-                <article>${photo("formal", "Brothers and guests at Spring Formal", 1200, 800)}<h3>Formal</h3><p>Spring Formal, plus the Hoffman Cup bowling tournament every semester and a retreat in rural Pennsylvania.</p></article>
+                <article>${photo("grad-lawn", "Seniors on the lawn holding a friend sideways across the front of the group", 1200, 800)}<h3>Four years later</h3><p>The same people, on the way out.</p></article>
+                <article>${photo("initiation", "The chapter gathered on initiation night", 900, 675)}<h3>Initiation</h3><p>The night the chapter stops being people you live near.</p></article>
+                <article>${photo("fall-class", "The autumn 2025 class in suits", 800, 601)}<h3>Your class</h3><p>Thirteen men joined in autumn 2025. You go through it together.</p></article>
             </section>
 
             <section class="prose">
-                <h2>Traditions that belong to this house</h2>
-                <p><b>The Hoffman Cup</b> is a bowling tournament held every semester. <b>Retreat</b> is a night at a house in rural Pennsylvania with a barbecue, dodgeball, frisbee and skits. Every February the chapter paints the Fence.</p>
+                <h2>The things we do every year</h2>
+                <p><b>Spring Carnival</b> brings the alumni back for buggy, a Unity dinner and a Saturday picnic. <b>Retreat</b> is a night at a house in rural Pennsylvania with a barbecue, dodgeball and skits. Every February the chapter paints the Fence.</p>
             </section>
 
-${todo("Photos of the Hoffman Cup, Retreat and painting the Fence. The Fence post from February 2026 is a video, so a still needs pulling from it.")}`,
+${todo("Photographs of Retreat and painting the Fence. The Fence post from February 2026 is a video, so a still needs pulling from it.")}`,
     },
     /* ------------------------------------------------------------------ */
     {
@@ -204,12 +210,25 @@ ${todo("The causes the chapter supports outside Greek Sing, any annual service e
             </section>
 
             <section class="prose">
-                <h2>The photo archive</h2>
-                <p>Dave Jamroga led an effort at Carnival 2025 to digitise a large number of chapter photographs, and Recorder and historian Tom&aacute;s Gon&ccedil;alves runs the ongoing work. That archive is where the early decades of this site's opening sequence will come from.</p>
-                <p>Booth belongs here rather than on Traditions: Delta Sigma took part in it decades ago, alongside Sweepstakes and Greek Sing, but the chapter does not compete in it today.</p>
+                <h2>The archive</h2>
+                <p>Thirty-nine chapter composites survive, from 1953 to 2002, each one a full year of brothers photographed together. Sixteen of them now appear in the opening sequence of this site's home page, which runs from 1916 to today.</p>
+                <p>Dave Jamroga led an effort at Carnival 2025 to digitise them, and Recorder and historian Tom&aacute;s Gon&ccedil;alves runs the ongoing work. The full roster, badge №1 to №1580, is kept at <a class="text-link" href="https://www.sigmanuds.org/">sigmanuds.org</a>.</p>
+                <p>Booth belongs on this page rather than on Traditions: Delta Sigma took part in it decades ago, alongside Sweepstakes and Greek Sing, but the chapter does not compete in it today.</p>
             </section>
 
-${todo("Photographs for 1916 and 1920, and for every decade between — the digitisation effort above is the best lead. The home page opening sequence has 76 captioned slots waiting for them.")}`,
+            <section class="archive">
+                <ol>
+                    <li><img src="images/archive/1953.webp" alt="The chapter composite for 1953" width="620" height="440" loading="lazy"><b>1953</b></li>
+                    <li><img src="images/archive/1962.webp" alt="The chapter composite for 1962" width="620" height="440" loading="lazy"><b>1962</b></li>
+                    <li><img src="images/archive/1971.webp" alt="The chapter composite for 1971" width="620" height="440" loading="lazy"><b>1971</b></li>
+                    <li><img src="images/archive/1985.webp" alt="The chapter composite for 1985" width="620" height="440" loading="lazy"><b>1985</b></li>
+                    <li><img src="images/archive/1997.webp" alt="The chapter composite for 1997" width="620" height="440" loading="lazy"><b>1997</b></li>
+                    <li><img src="images/archive/2002.webp" alt="The chapter composite for 2002" width="620" height="440" loading="lazy"><b>2002</b></li>
+                </ol>
+                <p class="caption">Six of the thirty-nine surviving composites.</p>
+            </section>
+
+${todo("Photographs for 1916 through to the 1940s, and for 2003 onward. The composites cover 1953 to 2002; everything either side of that is still missing.")}`,
     },
     /* ------------------------------------------------------------------ */
     {
@@ -224,7 +243,7 @@ ${todo("Photographs for 1916 and 1920, and for every decade between — the digi
 
             <section class="prose">
                 <h2>And the ones that are just ours</h2>
-                <p>The Hoffman Cup bowling tournament every semester. Retreat, a night at a house in rural Pennsylvania. Unity dinners at the long tables. Formal. Painting the Fence.</p>
+                <p>Retreat, a night at a house in rural Pennsylvania. Unity dinners at the house. Spring Formal. Painting the Fence every February.</p>
                 <p>The chapter does not currently compete in Booth, so it is not listed here. Its history is on the <a class="text-link" href="history.html">History</a> page.</p>
             </section>`,
     },
@@ -339,17 +358,18 @@ ${todo("Chapter GPA, study hours, and the tutoring or mentoring arrangements bet
     },
     /* ------------------------------------------------------------------ */
     {
-        file: "career.html", title: "Career", kicker: "Career", h1: "Where brothers go next",
-        standfirst: "An alumni network that comes back for Carnival and answers the phone the rest of the year.",
+        file: "career.html", title: "Career", kicker: "Career", h1: "1,535 brothers, and most of them answer",
+        standfirst: "The chapter has initiated men every decade since 1915. That is the network you join.",
         sub: null,
-        body: `            <section class="figure">
-                ${photo("grad-lawn", "Seniors on the lawn holding a friend sideways across the front of the group", 1200, 800)}
-                <p class="caption">Senior send-off.</p>
+        body: `            <section class="prose">
+                <p class="lead">A fraternity's career value is just its alumni, and how many of them pick up the phone.</p>
+                <p>Delta Sigma has been at Carnegie Mellon since 1916 and has never gone dark. The roster runs from badge №1 in 1915 to №1580 today, which is a century of brothers across every school on campus.</p>
+                <p>They come back, too. More than fifty alumni returned for Carnival in 2023, and some of them spend the weekend working on the buggy. CMU Fraternity and Sorority Life recognised the chapter for alumni engagement that year.</p>
             </section>
 
-            <section class="prose">
-                <p class="lead">More than fifty alumni came back for Carnival in 2023.</p>
-                <p>Delta Sigma has been at Carnegie Mellon since 1916, which makes for a lot of alumni. They return for Spring Carnival, they turn up to work on the buggy, and the chapter was recognised by CMU Fraternity and Sorority Life for alumni engagement in 2023.</p>
+            <section class="figure">
+                ${photo("grad-lawn", "Seniors on the lawn holding a friend sideways across the front of the group", 1200, 800)}
+                <p class="caption">Senior send-off. Everyone in this photograph is now part of the network.</p>
             </section>
 
             <section class="cards">
@@ -359,14 +379,15 @@ ${todo("Chapter GPA, study hours, and the tutoring or mentoring arrangements bet
             </section>
 
             <section class="prose">
-                <h2>Stay connected</h2>
+                <h2>Find a brother</h2>
+                <p>The full roster, kept current by the chapter historian, lives at <a class="text-link" href="https://www.sigmanuds.org/">sigmanuds.org</a>. Alumni are mapped by where they landed in the <a class="text-link" href="http://registry.sigmanuds.org">chapter registry</a>.</p>
                 <p>Alumni chapter: <a class="text-link" href="mailto:${ALUMNI_EMAIL}">${ALUMNI_EMAIL}</a><br>
-                Registry and map: <a class="text-link" href="http://registry.sigmanuds.org">registry.sigmanuds.org</a><br>
                 Facebook group: <a class="text-link" href="https://www.facebook.com/groups/382287891884198">Delta Sigma alumni</a></p>
-                <p>The alumni newsletter is called <i>Plaid Brotherhood</i>.</p>
             </section>
 
-${todo("Where recent graduates actually landed, which industries the network is strongest in, and how a current brother gets introduced to an alumnus. The registry link has not been checked that it still resolves.")}`,
+${todo("Where brothers actually work. The plan is to feature a handful of current brothers and recent graduates — name, major, class year, role and company — the way the chapter's own Instagram already features the exec team. That has to come from brothers volunteering their own details, not from looking them up, so it is a question for the group chat rather than something the site can gather on its own.")}
+
+${cta("Are you an alum?", "Tell us where you landed. We would like to put you on this page.", "Email the alumni chapter", "mailto:" + ALUMNI_EMAIL)}`,
     },
     /* ------------------------------------------------------------------ */
     {
@@ -375,7 +396,7 @@ ${todo("Where recent graduates actually landed, which industries the network is 
         sub: null,
         body: `            <section class="prose">
                 <p class="lead">Gifts go straight into things brothers use.</p>
-                <p>Past giving has paid for Retreat, Top Golf, new mattresses, recruitment shirts, and bagels and coffee for the early-morning buggy practices before Carnival.</p>
+                <p>Past giving has paid for Retreat, new mattresses, recruitment shirts, and bagels and coffee for the early-morning buggy practices before Carnival.</p>
                 <p>Donations are made through Carnegie Mellon's giving page. <b>Type &ldquo;Sigma Nu&rdquo; in the designation box</b> so the gift reaches the chapter.</p>
                 <p><a class="button" href="${GIVE}">Give through CMU</a></p>
             </section>
@@ -423,7 +444,6 @@ ${cta("Stay in touch", "Alumni: tell us where you landed and what you are workin
                         <h3>Invite only</h3>
                         <ol>
                             <li><b>Kennywood</b><span>Sep 5</span></li>
-                            <li><b>Night on the town</b><span>Sep 10</span></li>
                             <li><b>Bid dinner</b><span>Sep 11</span></li>
                             <li><b>Candidate ceremony</b><span>Sep 12</span></li>
                         </ol>
@@ -431,7 +451,7 @@ ${cta("Stay in touch", "Alumni: tell us where you landed and what you are workin
                 </div>
             </section>
 
-${todo("The dates above are last year's, kept as a model. Swap in the next semester's schedule and name the current Rush Chair before rush season.")}
+${todo("The dates above are last year's, kept as a model. Swap in the next semester's schedule and name the current Rush Chair before rush season. One invite-only event from the original schedule is deliberately not listed here.")}
 
 ${cta("Come by 1085 Morewood", "Meet the brothers, see the house and ask us anything.", "Email us", "mailto:sigmanucmu@gmail.com")}`,
     },

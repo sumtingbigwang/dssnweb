@@ -93,3 +93,14 @@
 .schedule li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; padding: 14px 0; border-top: 1px solid rgb(0 0 0 / .18); }
 .schedule li b { font: 700 clamp(19px, 1.7vw, 24px)/1.2 var(--display); }
 .schedule li span { color: #5c4a1c; font-size: 15px; font-weight: 700; letter-spacing: .04em; }
+
+/* ---------- the composite archive ----------
+   Thirty-nine of these survive, one per year, each a whole chapter
+   photographed together. Shown as plates on black so they read as archive
+   material rather than as page furniture. */
+.archive { padding: 0 var(--gutter) var(--section-y); background: var(--white); }
+.archive ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(18px, 2.2vw, 32px); }
+.archive li { display: grid; gap: 10px; }
+.archive img { width: 100%; height: auto; background: var(--black); }
+.archive b { font: 800 clamp(17px, 1.3vw, 21px)/1 var(--display); font-variant-numeric: tabular-nums; }
+.archive .caption { margin-top: clamp(18px, 2vw, 28px); }
