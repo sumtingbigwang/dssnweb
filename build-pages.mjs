@@ -1,7 +1,11 @@
 /* Generates the inner pages so the header, footer and sub-navs stay identical
    across all of them. Plain HTML has no includes, so this stands in for them:
    edit NAV or the shell below, re-run `node build-pages.mjs`, and every page
-   picks the change up. It does not touch index.html. */
+   picks the change up. It does not touch index.html.
+
+   Content comes from Resources/chapter/CONTENT.md, which cites its sources
+   (three alumni newsletters and the chapter Instagram). Anything still unknown
+   is left in a visible .todo block rather than invented. */
 import { writeFileSync } from "node:fs";
 
 const NAV = [
@@ -28,6 +32,10 @@ const SUBNAV = {
     ],
 };
 
+const GIVE = "https://givenow.cmu.edu/campaigns/42524/donations/new?a=7656790";
+const ALUMNI_EMAIL = "dssnalumnichapter@gmail.com";
+const INSTAGRAM = "https://www.instagram.com/sigmanucmu/";
+
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const cur = (a, b) => (a === b ? ' aria-current="page"' : "");
 
@@ -49,7 +57,7 @@ ${SUBNAV[key].map((n) => `                <a href="${n.href}"${cur(n.href, file)
 
 const footer = `        <footer>
             <p><b>Delta Sigma of Sigma Nu</b><br>1085 Morewood Ave, Pittsburgh, PA</p>
-            <p><a href="mailto:sigmanucmu@gmail.com">sigmanucmu@gmail.com</a></p>
+            <p><a href="mailto:sigmanucmu@gmail.com">sigmanucmu@gmail.com</a><br><a href="${INSTAGRAM}">@sigmanucmu</a></p>
             <p>Delta Sigma of Sigma Nu, Inc. is a 501(c)(3) nonprofit organization.</p>
         </footer>`;
 
@@ -84,8 +92,12 @@ ${footer}
 </html>
 `;
 
+/* A real photograph. `w`/`h` keep the box reserved so nothing jumps on load. */
+const photo = (src, alt, w, h, cls = "") =>
+    `<img class="shot${cls ? " " + cls : ""}" src="images/${src}.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy">`;
+
 const todo = (what) => `            <section class="todo">
-                <b>Placeholder</b>
+                <b>Still to come</b>
                 <p>${what}</p>
             </section>`;
 
@@ -98,9 +110,10 @@ const cta = (h, p, label, href) => `            <section class="cta">
             </section>`;
 
 const PAGES = [
+    /* ------------------------------------------------------------------ */
     {
         file: "values.html", title: "Values", kicker: "Values", h1: "Love, Honor, Truth",
-        standfirst: "The three words the chapter is built on, and what they ask of us.",
+        standfirst: "The three words the chapter has been built on since 1916.",
         sub: "values",
         body: `            <section class="motto">
                 <b>Love</b><i>&#10022;</i><b>Honor</b><i>&#10022;</i><b>Truth</b>
@@ -108,154 +121,308 @@ const PAGES = [
 
             <section class="prose">
                 <p class="lead">Sigma Nu was founded in opposition to hazing, and that is still the point.</p>
-                <p>Placeholder: what the creed means here, day to day.</p>
-                <p>Placeholder: the Honor Code, and how the chapter holds itself to it.</p>
+                <p>Sigma Nu began at the Virginia Military Institute in 1869, founded by cadets who had seen hazing at close range and wanted a fraternity built on something else. Delta Sigma brought that to Carnegie Tech in 1916 and has operated continuously ever since.</p>
+                <p>The chapter's Instagram bio puts it in seven words: <i>Delta Sigma Chapter. Established 1916. Love. Honor. Truth.</i> Brothers and alumni address each other as Knights.</p>
             </section>
 
-${todo("Needs the real creed text, the chapter position on hazing, and anything a parent would want to read before their son joins.")}`,
+            <section class="figure">
+                ${photo("initiation", "The chapter gathered together on initiation night, spring 2024", 900, 675)}
+                <p class="caption">Initiation night, spring 2024.</p>
+            </section>
+
+${todo("The full creed text, the Honor Code, and the chapter's written position on hazing — the page a parent is most likely to read.")}`,
     },
+    /* ------------------------------------------------------------------ */
     {
         file: "brotherhood.html", title: "Brotherhood", kicker: "Values", h1: "A house built on each other",
-        standfirst: "What it actually looks like to live here.", sub: "values",
+        standfirst: "Twenty-one brothers live at 1085 Morewood. The rest of the chapter is there most days anyway.",
+        sub: "values",
         body: `            <section class="prose">
                 <p class="lead">Small enough that everyone knows your name.</p>
-                <p>Placeholder: day-to-day life at 1085 Morewood.</p>
+                <p>The house has eleven single rooms and five doubles, a garage for the buggy, and a basement where chapter meets every week. In the autumn of 2025 the chapter added long dining tables so it could host more Unity dinners, a library space for studying, a foosball table, and a neon sign for the living room.</p>
             </section>
 
             <section class="cards">
-                <article><div class="holder stone"><span>Chapter tradition</span></div><h3>Casignu Royale</h3><p>Placeholder: what it is and when it runs.</p></article>
-                <article><div class="holder umber"><span>Chapter tradition</span></div><h3>Work Weekend</h3><p>Placeholder: what it is and when it runs.</p></article>
-                <article><div class="holder gold"><span>Chapter tradition</span></div><h3>Formals</h3><p>Placeholder: what it is and when it runs.</p></article>
+                <article>${photo("house-dining", "Long wooden dining tables in the house", 900, 1200)}<h3>Unity dinners</h3><p>The new tables went in so the whole chapter could eat together rather than in shifts.</p></article>
+                <article>${photo("house-foosball", "The foosball table at 1085 Morewood", 900, 675)}<h3>The house</h3><p>A library for studying, a foosball table, and a basement that doubles as the chapter room.</p></article>
+                <article>${photo("formal", "Brothers and guests at Spring Formal", 1200, 800)}<h3>Formal</h3><p>Spring Formal, plus the Hoffman Cup bowling tournament every semester and a retreat in rural Pennsylvania.</p></article>
             </section>
 
-${todo("The first two tradition names are taken from captions in the home page loading screen and need checking.")}`,
+            <section class="prose">
+                <h2>Traditions that belong to this house</h2>
+                <p><b>The Hoffman Cup</b> is a bowling tournament held every semester. <b>Retreat</b> is a night at a house in rural Pennsylvania with a barbecue, dodgeball, frisbee and skits. Every February the chapter paints the Fence.</p>
+            </section>
+
+${todo("Photos of the Hoffman Cup, Retreat and painting the Fence. The Fence post from February 2026 is a video, so a still needs pulling from it.")}`,
     },
+    /* ------------------------------------------------------------------ */
     {
         file: "service.html", title: "Service", kicker: "Values", h1: "Giving back, together",
-        standfirst: "How the chapter shows up for Pittsburgh.", sub: "values",
+        standfirst: "Greek Sing is the chapter's largest philanthropic effort, and it has placed in the top two for philanthropy twice in 2026.",
+        sub: "values",
         body: `            <section class="prose">
                 <p class="lead">Values are what you do when no one is keeping score.</p>
-                <p>Placeholder: the causes the chapter supports, and why these ones.</p>
-            </section>
-
-${todo("Needs current philanthropy partners, annual events, and hours or money raised if you track them.")}`,
-    },
-    {
-        file: "history.html", title: "History", kicker: "Values", h1: "Since 1916",
-        standfirst: "The oldest continually operating fraternity at Carnegie Mellon.", sub: "values",
-        body: `            <section class="prose">
-                <p class="lead">Forty-six men and a charter.</p>
-                <p>Placeholder: the founding, and Robert Lee Edward Wildman.</p>
-                <p>Placeholder: the Greek Quad, the moves, and the return to 1085 Morewood in 2024.</p>
+                <p>The chapter's biggest philanthropic push each year runs through Greek Sing. The spring 2026 production of <i>Beauty and the Beast</i>, staged with Tri Delta and Kappa Phi Lambda, helped the event raise <b>$33,000</b>, and took 2nd Place Philanthropy Total along with Philanthropy's Choice for Cancer Bridges. That autumn's <i>Cinderella</i>, with Alpha Chi Omega, placed 2nd in philanthropy again.</p>
             </section>
 
             <section class="cards">
-                <article><div class="holder sepia"><span>Founding class, 1916</span></div><h3>1916</h3><p>Placeholder: the charter is signed at Carnegie Tech.</p></article>
-                <article><div class="holder gold"><span>The Chariot, 1920</span></div><h3>1920</h3><p>Placeholder: the first Sweepstakes race.</p></article>
-                <article><div class="holder umber"><span>1085 Morewood</span></div><h3>2024</h3><p>Placeholder: back on the Greek Quad.</p></article>
+                <article>${photo("gs-cinderella-3", "The cast of Cinderella on stage at Greek Sing", 900, 608)}<h3>$33k raised</h3><p>Greek Sing, spring 2026, with Tri Delta and Kappa Phi Lambda.</p><a class="text-link" href="greek-sing.html">More on Greek Sing</a></article>
+                <article>${photo("fsl-awards", "Brothers on stage at the Tartan FSL Awards with their certificates", 900, 608)}<h3>Recognised</h3><p>Philanthropy's Choice went to Cancer Bridges, chosen by the beneficiary.</p></article>
             </section>
 
-${todo("This page should also carry the photo archive by decade. The home page loading screen already has 76 captioned slots from 1916 to 2024 to draw on. Booth belongs here as something the chapter took part in decades ago, not as a current tradition.")}`,
+${todo("The causes the chapter supports outside Greek Sing, any annual service events, and hours or totals if the chapter tracks them.")}`,
     },
+    /* ------------------------------------------------------------------ */
+    {
+        file: "history.html", title: "History", kicker: "Values", h1: "Since 1916",
+        standfirst: "The oldest continually operating fraternity at Carnegie Mellon. 2026 was the chapter's 110th year.",
+        sub: "values",
+        body: `            <section class="prose">
+                <p class="lead">Forty-six men and a charter.</p>
+                <p>In 1916 Robert Lee Edward Wildman recruited forty-five other men at Carnegie Tech and signed the charter that founded Delta Sigma. Four years later the chapter entered the first Sweepstakes race with a four-wheeled buggy called the Chariot, helping start a tradition the university still keeps.</p>
+                <p>The chapter has moved house several times. Alumni from 1973 still tell stories about living in what they called the Sigma Nu mansion, before 1055 Morewood was built. In the autumn of 2024 the chapter moved into 1085 Morewood, a newly renovated house that was formerly SAE's, and held its first rush on the Greek Quad in over a decade.</p>
+            </section>
+
+            <section class="figure">
+                ${photo("chapter-quad-return", "Brothers, alumni and guests gathered on the patio around large gold Sigma Nu letters", 1600, 933)}
+                <p class="caption">Back on the Greek Quad, 2024. The same photograph is the cover of the Spring 2026 <i>Plaid Brotherhood</i>.</p>
+            </section>
+
+            <section class="cards">
+                <article><div class="holder sepia"><span>Founding class, 1916</span></div><h3>1916</h3><p>Robert Lee Edward Wildman and forty-five others sign the charter at Carnegie Tech.</p></article>
+                <article><div class="holder gold"><span>The Chariot, 1920</span></div><h3>1920</h3><p>Delta Sigma enters the first Sweepstakes race with a four-wheeled buggy called the Chariot.</p></article>
+                <article>${photo("grad-crest", "Graduates in front of a painted crest and Sigma Nu letters", 900, 675)}<h3>2024</h3><p>The chapter returns to the Greek Quad at 1085 Morewood.</p></article>
+            </section>
+
+            <section class="prose">
+                <h2>The photo archive</h2>
+                <p>Dave Jamroga led an effort at Carnival 2025 to digitise a large number of chapter photographs, and Recorder and historian Tom&aacute;s Gon&ccedil;alves runs the ongoing work. That archive is where the early decades of this site's opening sequence will come from.</p>
+                <p>Booth belongs here rather than on Traditions: Delta Sigma took part in it decades ago, alongside Sweepstakes and Greek Sing, but the chapter does not compete in it today.</p>
+            </section>
+
+${todo("Photographs for 1916 and 1920, and for every decade between — the digitisation effort above is the best lead. The home page opening sequence has 76 captioned slots waiting for them.")}`,
+    },
+    /* ------------------------------------------------------------------ */
     {
         file: "traditions.html", title: "Traditions", kicker: "Traditions", h1: "We helped start these",
         standfirst: "Delta Sigma entered the first Sweepstakes race in 1920. A century on, we are still at it.",
         sub: "traditions",
         body: `            <section class="cards">
-                <article><div class="holder gold"><span>ESP Racing</span></div><h3>Buggy</h3><p>Placeholder: the buggy team today, and the line back to 1920.</p><a class="text-link" href="buggy.html">More on Buggy</a></article>
-                <article><div class="holder umber"><span>Greek Sing</span></div><h3>Greek Sing</h3><p>Placeholder: what the chapter puts on and who runs it.</p><a class="text-link" href="greek-sing.html">More on Greek Sing</a></article>
-                <article><div class="holder stone"><span>At the house</span></div><h3>Chapter traditions</h3><p>Placeholder: the ones that belong to this house alone.</p><a class="text-link" href="brotherhood.html">More on Brotherhood</a></article>
+                <article>${photo("buggy-race", "A black buggy at speed with the crowd blurred behind it", 1500, 958)}<h3>Buggy</h3><p>Racing as ESP since the Chariot in 1920. Fifth place in 2026, the first men's placing since 2022.</p><a class="text-link" href="buggy.html">More on Buggy</a></article>
+                <article>${photo("gs-cinderella-1", "The Prince and Cinderella centre stage at Greek Sing", 900, 608)}<h3>Greek Sing</h3><p>First place overall show in spring 2026, and second in philanthropy twice that year.</p><a class="text-link" href="greek-sing.html">More on Greek Sing</a></article>
+                <article>${photo("chapter-cookout", "A large outdoor cookout with brothers, friends and families", 1600, 1200)}<h3>Spring Carnival</h3><p>Alumni come back for buggy, a welcome lunch, a Unity dinner, and a Saturday picnic. More than fifty came in 2023.</p></article>
             </section>
 
-${todo("The chapter does not currently do Booth, so it is deliberately absent here.")}`,
+            <section class="prose">
+                <h2>And the ones that are just ours</h2>
+                <p>The Hoffman Cup bowling tournament every semester. Retreat, a night at a house in rural Pennsylvania. Unity dinners at the long tables. Formal. Painting the Fence.</p>
+                <p>The chapter does not currently compete in Booth, so it is not listed here. Its history is on the <a class="text-link" href="history.html">History</a> page.</p>
+            </section>`,
     },
+    /* ------------------------------------------------------------------ */
     {
         file: "buggy.html", title: "Buggy", kicker: "Traditions", h1: "ESP Racing",
-        standfirst: "Our buggy team, racing Sweepstakes since the Chariot in 1920.", sub: "traditions",
-        body: `            <section class="prose">
+        standfirst: "Fifth place in 2026 — the first time the men's team placed since 2022.",
+        sub: "traditions",
+        body: `            <section class="figure">
+                ${photo("buggy-race", "A black buggy at speed during Spring Carnival", 1500, 958)}
+                <p class="caption">Spring Carnival, 2023 — the year the team rolled a brand-new buggy and reached the second day of racing for the first time in over ten years.</p>
+            </section>
+
+            <section class="prose">
                 <p class="lead">Building, pushing and driving a buggy takes a whole chapter.</p>
-                <p>Placeholder: the team now, and how the work splits up across a year.</p>
-            </section>
-
-${todo("Needs this year roster, recent finishes, and how a new member gets involved.")}`,
-    },
-    {
-        file: "greek-sing.html", title: "Greek Sing", kicker: "Traditions", h1: "Greek Sing",
-        standfirst: "What we put on stage.", sub: "traditions",
-        body: `            <section class="prose">
-                <p class="lead">Placeholder: one line on what Greek Sing means here.</p>
-                <p>Placeholder: recent shows, partner organisations, and who directs.</p>
-            </section>
-
-${todo("Needs recent productions and results.")}`,
-    },
-    {
-        file: "leadership.html", title: "Leadership", kicker: "Leadership", h1: "Meet the executive board",
-        standfirst: "Who runs the chapter this year.", sub: null,
-        body: `            <section class="roster">
-                <h2>Executive board</h2>
-                <ol>
-                    <li><b>Name</b><span>Commander</span></li>
-                    <li><b>Name</b><span>Lieutenant Commander</span></li>
-                    <li><b>Name</b><span>Recorder</span></li>
-                    <li><b>Name</b><span>Treasurer</span></li>
-                    <li><b>Name</b><span>Recruitment Chair</span></li>
-                    <li><b>Name</b><span>Scholarship Chair</span></li>
-                    <li><b>Name</b><span>Philanthropy Chair</span></li>
-                    <li><b>Name</b><span>Social Chair</span></li>
-                    <li><b>Name</b><span>House Manager</span></li>
-                </ol>
-            </section>
-
-${todo("Officer titles are Sigma Nu standard names and need checking against what this chapter actually uses. Names and the academic year still to come.")}`,
-    },
-    {
-        file: "scholarship.html", title: "Scholarship", kicker: "Scholarship", h1: "Scholarship",
-        standfirst: "Academics come first, and the house is set up to make that true.", sub: null,
-        body: `            <section class="prose">
-                <p class="lead">Placeholder: the chapter stance on academics, in one line.</p>
-                <p>Placeholder: study hours, tutoring, upperclassmen support, chapter GPA.</p>
-            </section>
-
-${todo("Decide whether this page is about academic performance, money awarded to members, or both. The word carries both meanings and a reader will not know which you mean.")}`,
-    },
-    {
-        file: "career.html", title: "Career", kicker: "Career", h1: "Where brothers go next",
-        standfirst: "An alumni network that answers the phone.", sub: null,
-        body: `            <section class="prose">
-                <p class="lead">Placeholder: the pitch for the professional network.</p>
-                <p>Placeholder: mentorship, referrals, and where recent graduates landed.</p>
-            </section>
-
-${todo("Needs placements, industries, and how alumni connect with current brothers. This page absorbs what used to be the separate Alumni page.")}`,
-    },
-    {
-        file: "donate.html", title: "Donate", kicker: "Support the chapter", h1: "Donate",
-        standfirst: "Delta Sigma of Sigma Nu, Inc. is a 501(c)(3) nonprofit organization.", sub: null,
-        body: `            <section class="prose">
-                <p class="lead">Placeholder: what giving actually pays for.</p>
-                <p>Placeholder: the house fund, scholarships, and how to give.</p>
-            </section>
-
-${todo("Needs a real giving link or instructions, and tax-deductibility wording. No payment form is wired up: this page only explains and links out.")}
-
-${cta("Stay in touch", "Alumni: tell us where you landed and what you are working on.", "Email the chapter", "mailto:sigmanucmu@gmail.com")}`,
-    },
-    {
-        file: "rush.html", title: "Rush", kicker: "Recruitment", h1: "Dare to be one of us",
-        standfirst: "Come by 1085 Morewood, meet the brothers, and ask us anything.", sub: null,
-        body: `            <section class="prose">
-                <p class="lead">You do not need to know anyone here to walk in.</p>
-                <p>Placeholder: what rush looks like, and what is expected of you.</p>
+                <p>Delta Sigma races as ESP, and has done so since entering the very first Sweepstakes race in 1920 with the Chariot. The team currently runs two buggies: <b>Jaeger</b>, for the Women's and Men's A teams, and <b>Krait</b>, for the Men's B team.</p>
+                <p>Alumni still turn up to build. One, known to everyone as Dicky, came back to improve the brakes on Jaeger.</p>
             </section>
 
             <section class="cards">
-                <article><div class="holder gold"><span>Rush event</span></div><h3>Event name</h3><p>Placeholder: date, time, where.</p></article>
-                <article><div class="holder umber"><span>Rush event</span></div><h3>Event name</h3><p>Placeholder: date, time, where.</p></article>
-                <article><div class="holder stone"><span>Rush event</span></div><h3>Event name</h3><p>Placeholder: date, time, where.</p></article>
+                <article>${photo("buggy-push", "A pusher running behind a black buggy during practice", 1000, 750)}<h3>Push practice</h3><p>Early mornings on the street long before Carnival.</p></article>
+                <article>${photo("buggy-driver", "Two team members sitting with the buggy and a driver's helmet", 1200, 800)}<h3>Drivers</h3><p>Dylan Bonnano drove for the 2025&ndash;26 season.</p></article>
+                <article>${photo("buggy-trophy", "ESP Racing with the fifth place trophy", 900, 810)}<h3>Fifth, 2026</h3><p>The first men's placing since 2022.</p></article>
             </section>
 
-${todo("Needs this semester rush dates. This is the most important page on the site for a prospective member, and worth filling in first.")}
+            <section class="roster">
+                <h2>2025&ndash;26 team</h2>
+                <ol>
+                    <li><b>Luis Hierro</b><span>Buggy Chair and programme manager</span></li>
+                    <li><b>Colin Sherlock</b><span>Push Captain</span></li>
+                    <li><b>Dylan Bonnano</b><span>Driver</span></li>
+                </ol>
+            </section>
+
+${todo("The full roster beyond the three named in the Spring 2026 newsletter, the current season's results, and how a new member joins the team. The engraving on the 2026 Sweepstakes award is too small to read in the photo we have — worth confirming what it says.")}`,
+    },
+    /* ------------------------------------------------------------------ */
+    {
+        file: "greek-sing.html", title: "Greek Sing", kicker: "Traditions", h1: "Greek Sing",
+        standfirst: "First place overall show in spring 2026, and second in philanthropy twice that year.",
+        sub: "traditions",
+        body: `            <section class="prose">
+                <p class="lead">Two shows a year, staged with a sorority, and judged as much on what they raise as on what happens on stage.</p>
+                <p><b>Spring 2026 &mdash; <i>Beauty and the Beast</i></b>, with Tri Delta and Kappa Phi Lambda. The event raised $33,000 across all participants. Delta Sigma took 1st Place Overall Show, 2nd Place Philanthropy Total, and Philanthropy's Choice from Cancer Bridges.</p>
+                <p><b>Autumn 2026 &mdash; <i>Cinderella</i></b>, with Alpha Chi Omega, which placed 2nd in philanthropy.</p>
+            </section>
+
+            <section class="cards">
+                <article>${photo("gs-cinderella-1", "The Prince and Cinderella centre stage", 900, 608)}<h3>Cinderella</h3><p>With Alpha Chi Omega, autumn 2026.</p></article>
+                <article>${photo("gs-cinderella-2", "A stepsister in a red wig plays to the crowd", 900, 608)}<h3>The stepsisters</h3><p>Playing to the back row.</p></article>
+                <article>${photo("gs-cinderella-4", "A solo in a red gown with the men's chorus behind", 900, 608)}<h3>The chorus</h3><p>The men's chorus behind the solo.</p></article>
+            </section>
+
+${todo("Photographs of Beauty and the Beast. The ones on Instagram have the chapter's gold graphic frame printed over them, so the originals are needed from whoever shot the show.")}`,
+    },
+    /* ------------------------------------------------------------------ */
+    {
+        file: "leadership.html", title: "Leadership", kicker: "Leadership", h1: "Meet the executive team",
+        standfirst: "The officers who run the chapter, and what each of them is actually responsible for.",
+        sub: null,
+        body: `            <section class="roster">
+                <h2>Executive team</h2>
+                <ol>
+                    <li><b>Zach Berger</b><span>Eminent Commander</span><em>Represents the fraternity to the university, IFC and the FSL office, oversees the chapter, and is the link to alumni.</em></li>
+                    <li><b>Justin Lee</b><span>Lieutenant Commander</span><em>Runs internal operations, chairs the Executive Committee, manages the officers and oversees the Judicial Board.</em></li>
+                    <li><b>Colin Sherlock</b><span>Chaplain</span><em>Looks after brotherhood, helps settle conflicts, and oversees ritual and ceremonies.</em></li>
+                    <li><b>Josh Wang</b><span>Treasurer</span><em>Manages the chapter's money, dues, alumni donations and budget.</em></li>
+                    <li><b>Brian Woo</b><span>Marshal</span><em>Guides and trains candidates until they become active brothers.</em></li>
+                    <li><b>Chris Nam</b><span>Marshal</span><em>Guides and trains candidates until they become active brothers.</em></li>
+                </ol>
+            </section>
+
+            <section class="roster alt">
+                <h2>Also serving</h2>
+                <ol>
+                    <li><b>Santiago Lisa</b><span>Alumni Chair</span></li>
+                    <li><b>Tom&aacute;s Gon&ccedil;alves</b><span>Recorder and historian</span></li>
+                    <li><b>Luis Hierro</b><span>Buggy Chair</span></li>
+                    <li><b>Marco Vilet</b><span>Rush contact</span></li>
+                </ol>
+            </section>
+
+            <section class="figure">
+                ${photo("fsl-awards", "Brothers on stage at the Tartan FSL Awards holding certificates", 900, 608)}
+                <p class="caption">Three awards at the Tartan FSL Awards, February 2026.</p>
+            </section>
+
+${todo("This roster is taken from the chapter's own Instagram post of 24 February 2026 and the Spring 2026 newsletter. Check whether there has been an election since, and confirm each brother is happy to be named here.")}`,
+    },
+    /* ------------------------------------------------------------------ */
+    {
+        file: "scholarship.html", title: "Scholarship", kicker: "Scholarship", h1: "Scholarship",
+        standfirst: "Academic Excellence Award, and a New Member Academic Achievement award on top of it.",
+        sub: null,
+        body: `            <section class="prose">
+                <p class="lead">Academics come first, and the chapter has the awards to show for it.</p>
+                <p>At the Tartan FSL Awards in February 2026 the chapter took home three: the <b>Academic Excellence Award</b>, <b>Spring '25 New Member Academic Achievement</b>, and the <b>Emerging Leaders</b> award for Michael Alayon.</p>
+                <p>The house was set up to support that. A library space was added in autumn 2025 specifically for studying, alongside the new dining tables.</p>
+            </section>
+
+            <section class="figure">
+                ${photo("fsl-awards", "Brothers on stage at the Tartan FSL Awards holding certificates", 900, 608)}
+                <p class="caption">The Tartan FSL Awards, February 2026.</p>
+            </section>
+
+            <section class="prose">
+                <h2>Every school on campus</h2>
+                <p>The autumn 2025 class of thirteen brothers came in with majors ranging from Computer Science and Neuroscience to Music and Design and Production.</p>
+            </section>
+
+${todo("Chapter GPA, study hours, and the tutoring or mentoring arrangements between years. Note that “Scholarship” here means academic performance, not money awarded — if the chapter does award money, that needs its own section.")}`,
+    },
+    /* ------------------------------------------------------------------ */
+    {
+        file: "career.html", title: "Career", kicker: "Career", h1: "Where brothers go next",
+        standfirst: "An alumni network that comes back for Carnival and answers the phone the rest of the year.",
+        sub: null,
+        body: `            <section class="figure">
+                ${photo("grad-lawn", "Seniors on the lawn holding a friend sideways across the front of the group", 1200, 800)}
+                <p class="caption">Senior send-off.</p>
+            </section>
+
+            <section class="prose">
+                <p class="lead">More than fifty alumni came back for Carnival in 2023.</p>
+                <p>Delta Sigma has been at Carnegie Mellon since 1916, which makes for a lot of alumni. They return for Spring Carnival, they turn up to work on the buggy, and the chapter was recognised by CMU Fraternity and Sorority Life for alumni engagement in 2023.</p>
+            </section>
+
+            <section class="cards">
+                <article>${photo("grad-2023", "The Class of 2023 in caps, gowns and Sigma Nu stoles", 1200, 824)}<h3>Class of 2023</h3><p>In stoles outside the ceremony.</p></article>
+                <article>${photo("grad-sendoff", "The Class of 2024 in stoles in front of a carved stone doorway", 1200, 800)}<h3>Class of 2024</h3><p>Senior send-off at the end of the year.</p></article>
+                <article>${photo("alumni-award", "Certificate of Fraternity and Sorority Life Excellence for 2023 Alumni Engagement", 900, 900)}<h3>Alumni engagement</h3><p>Recognised by CMU Fraternity and Sorority Life, 2023.</p></article>
+            </section>
+
+            <section class="prose">
+                <h2>Stay connected</h2>
+                <p>Alumni chapter: <a class="text-link" href="mailto:${ALUMNI_EMAIL}">${ALUMNI_EMAIL}</a><br>
+                Registry and map: <a class="text-link" href="http://registry.sigmanuds.org">registry.sigmanuds.org</a><br>
+                Facebook group: <a class="text-link" href="https://www.facebook.com/groups/382287891884198">Delta Sigma alumni</a></p>
+                <p>The alumni newsletter is called <i>Plaid Brotherhood</i>.</p>
+            </section>
+
+${todo("Where recent graduates actually landed, which industries the network is strongest in, and how a current brother gets introduced to an alumnus. The registry link has not been checked that it still resolves.")}`,
+    },
+    /* ------------------------------------------------------------------ */
+    {
+        file: "donate.html", title: "Donate", kicker: "Support the chapter", h1: "Donate",
+        standfirst: "Give through Carnegie Mellon, and type “Sigma Nu” in the designation box.",
+        sub: null,
+        body: `            <section class="prose">
+                <p class="lead">Gifts go straight into things brothers use.</p>
+                <p>Past giving has paid for Retreat, Top Golf, new mattresses, recruitment shirts, and bagels and coffee for the early-morning buggy practices before Carnival.</p>
+                <p>Donations are made through Carnegie Mellon's giving page. <b>Type &ldquo;Sigma Nu&rdquo; in the designation box</b> so the gift reaches the chapter.</p>
+                <p><a class="button" href="${GIVE}">Give through CMU</a></p>
+            </section>
+
+            <section class="figure">
+                ${photo("house-neon", "A yellow Sigma Nu neon sign", 1200, 900)}
+                <p class="caption">One of the autumn 2025 additions to the living room.</p>
+            </section>
+
+${todo("Confirm the CMU giving link still points at the right campaign before this page is promoted anywhere. Delta Sigma of Sigma Nu, Inc. is a 501(c)(3), so the tax-deductibility wording should be checked by whoever handles the chapter's filings.")}
+
+${cta("Stay in touch", "Alumni: tell us where you landed and what you are working on.", "Email the alumni chapter", "mailto:" + ALUMNI_EMAIL)}`,
+    },
+    /* ------------------------------------------------------------------ */
+    {
+        file: "rush.html", title: "Rush", kicker: "Recruitment", h1: "Dare to be one of us",
+        standfirst: "Come by 1085 Morewood, meet the brothers, and ask us anything.",
+        sub: null,
+        body: `            <section class="prose">
+                <p class="lead">You do not need to know anyone here to walk in.</p>
+                <p>Thirteen brothers joined in the autumn of 2025, with majors from Computer Science and Neuroscience to Music and Design and Production. Every rush event is at 1085 Morewood unless we say otherwise.</p>
+            </section>
+
+            <section class="figure">
+                ${photo("fall-class", "Brothers in suits in the Fall 2025 new member class group photo", 800, 601)}
+                <p class="caption">The autumn 2025 class.</p>
+            </section>
+
+            <section class="schedule">
+                <h2>What a rush week looks like</h2>
+                <p>This was the autumn 2026 schedule. Dates for the next one will be posted here and on <a class="text-link" href="${INSTAGRAM}">Instagram</a>.</p>
+                <div class="schedule-cols">
+                    <div>
+                        <h3>Open to everyone</h3>
+                        <ol>
+                            <li><b>FSL Bash</b><span>Aug 23</span></li>
+                            <li><b>Burgers and dogs</b><span>Aug 31</span></li>
+                            <li><b>Wings of Death</b><span>Sep 1</span></li>
+                            <li><b>Game night</b><span>Sep 3</span></li>
+                            <li><b>Waffles and ice cream</b><span>Sep 4</span></li>
+                            <li><b>SigNu cookout</b><span>Sep 7</span></li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h3>Invite only</h3>
+                        <ol>
+                            <li><b>Kennywood</b><span>Sep 5</span></li>
+                            <li><b>Night on the town</b><span>Sep 10</span></li>
+                            <li><b>Bid dinner</b><span>Sep 11</span></li>
+                            <li><b>Candidate ceremony</b><span>Sep 12</span></li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+${todo("The dates above are last year's, kept as a model. Swap in the next semester's schedule and name the current Rush Chair before rush season.")}
 
 ${cta("Come by 1085 Morewood", "Meet the brothers, see the house and ask us anything.", "Email us", "mailto:sigmanucmu@gmail.com")}`,
     },

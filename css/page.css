@@ -67,3 +67,27 @@
     .motto { flex-direction: column; gap: 6px; }
     .motto i { display: none; }
 }
+
+/* ---------- photographs (base rule is in base.css) ---------- */
+.cards .shot { aspect-ratio: 4 / 3; }
+
+.figure { display: grid; gap: 14px; padding: var(--section-y) var(--gutter) 0; background: var(--white); }
+.figure .shot { max-height: 76svh; }
+.caption { max-width: 62ch; color: #555; font-size: 16px; }
+
+/* ---------- roster ----------
+   em carries what the officer actually does, from the chapter's own wording. */
+.roster em { margin-top: 6px; max-width: 46ch; color: #444; font-size: 16px; font-style: normal; line-height: 1.45; }
+.roster.alt { padding-top: 0; }
+.roster.alt ol { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.roster.alt b { font-size: clamp(20px, 1.7vw, 26px); }
+
+/* ---------- rush schedule ---------- */
+.schedule { padding: var(--section-y) var(--gutter); background: var(--white); }
+.schedule > p { margin-top: 16px; }
+.schedule-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(30px, 4vw, 70px); margin-top: clamp(28px, 3.4vw, 48px); }
+.schedule h3 { margin-bottom: 10px; color: #5c4a1c; font-family: var(--body); font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.schedule-cols > div { border-top: 3px solid var(--black); padding-top: 18px; }
+.schedule li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; padding: 14px 0; border-top: 1px solid rgb(0 0 0 / .18); }
+.schedule li b { font: 700 clamp(19px, 1.7vw, 24px)/1.2 var(--display); }
+.schedule li span { color: #5c4a1c; font-size: 15px; font-weight: 700; letter-spacing: .04em; }
