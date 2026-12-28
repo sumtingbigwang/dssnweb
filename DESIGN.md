@@ -26,7 +26,7 @@ controls. Both fonts are local WOFF2 assets. The hero uses heavier type;
 personal section headings are smaller and lighter. Body text starts at 18px
 with a 1.55 line height. Layouts recompose into single columns on phones.
 
-## Motion and sound
+## Motion
 
 The loading montage uses real archive and chapter images, then opens into
 the complete knight landscape. It can be skipped. Hero scroll progress is:
@@ -48,10 +48,8 @@ Reduced motion bypasses the montage, removes pinning and travel, and shows
 readable content immediately. Without JavaScript, content remains visible
 and mobile navigation becomes a list of links.
 
-The optional sound experiment uses one nonmusical fabric cue generated with
-Sound, saved as `audio/reveal.wav`. It starts muted on every visit and loads
-only after the visitor enables it. Playback is limited to an enable preview
-and at most two scene cues. Muting or hiding the page stops playback.
+There are no sound controls or audio playback. The chapter requested removal
+of the earlier sound experiment.
 
 ## Content maintenance
 
@@ -68,8 +66,14 @@ and at most two scene cues. Muting or hiding the page stops playback.
 - Current officer names, existing approved facts and available portraits
   preserve the December 2026 chapter update. Unknown bio details remain
   editorial notes rather than invented personal information.
-- Individual recent-alumni stories and the next rush schedule still need
-  chapter input. The site states that the displayed Fall 2026 schedule is past.
+- Individual recent-alumni stories and the Spring 2027 rush schedule still
+  need chapter input. The Rush page says “More info TBD” and uses ice/serpent
+  campaign art, followed by the actual chapter photograph and visit details.
+
+The Careers logo wall follows an editorial order for CMU recruiting prominence.
+It has no visible rank numbers or prestige tiers. Category filters retain that
+same order. This is a presentation choice, not an objective comparison between
+industries or a judgment about individual alumni.
 
 `scripts/prepare-images.py` preserves original frames while producing smaller
 responsive variants in `images/optimized/`. Its manifest records natural

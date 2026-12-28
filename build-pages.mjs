@@ -84,18 +84,19 @@ const page = (o) => `<!DOCTYPE html>
         <link rel="stylesheet" href="${ver("css/base.css")}">
         <link rel="stylesheet" href="${ver("css/page.css")}">
         <link rel="stylesheet" href="${ver("css/story.css")}">
+        ${o.file === "rush.html" ? `<link rel="stylesheet" href="${ver("css/rush.css")}">` : ""}
     </head>
     <body class="page-${o.file.replace(/\.html$/, "")}">
         <a class="skip-link" href="#main">Skip to content</a>
 ${header(o.file)}
 
         <main id="main">
-            <section class="intro" data-scene>
+${o.intro || `            <section class="intro" data-scene>
                 <p class="kicker">${esc(o.kicker)}</p>
                 <h1>${esc(o.h1)}</h1>
                 <p class="standfirst">${esc(o.standfirst)}</p>
-                ${["rush.html", "brotherhood.html"].includes(o.file) ? '<img class="chapter-prop intro-prop" src="images/props/chapter-letters.png" alt="" aria-hidden="true" width="1426" height="1103" loading="lazy">' : ""}
-            </section>${subnav(o.sub, o.file)}
+                ${o.file === "brotherhood.html" ? '<img class="chapter-prop intro-prop" src="images/props/chapter-letters.png" alt="" aria-hidden="true" width="1426" height="1103" loading="lazy">' : ""}
+            </section>`}${subnav(o.sub, o.file)}
 
 ${o.body}
         </main>
@@ -163,14 +164,14 @@ ${items.map(item => `                <article class="story-panel" data-story-pan
 const PAGES = [
     {
         file: "news.html", title: "Chapter news", kicker: "Chapter news", h1: "Chapter news",
-        standfirst: "Race days, performances and chapter milestones. A look at what we’ve been doing together.",
+        standfirst: "Here’s what we’ve been up to.",
         sub: null,
         body: NEWS.map(n => `            <article class="news-story" id="${n.id}">
                 <div>
                     <time datetime="${n.date}">${n.displayDate}</time>
                     <h2>${esc(n.title)}</h2>
                     <p>${esc(n.summary)}</p>
-                    <p>${esc(n.detail)}</p>
+                    ${n.detail ? `<p>${esc(n.detail)}</p>` : ""}
                     <p><a class="text-link" href="${n.href}">${esc(n.label)}</a></p>
                     <p class="news-source">Source: <a href="${n.source}">the chapter’s Instagram post</a>.</p>
                 </div>
@@ -182,14 +183,14 @@ const PAGES = [
     {
         file: "values.html", title: "Values",
         kicker: "Values", h1: "Love, Honor, Truth",
-        standfirst: "Our Creed, a vow, a standard.",
+        standfirst: "Sigma Nu began as a stand against hazing.",
         sub: "values",
         body: `            <section class="motto">
                 <b>Love</b><i>&#10022;</i><b>Honor</b><i>&#10022;</i><b>Truth</b>
             </section>
             <section class="prose">
-                <p class="lead">Sigma Nu was founded in opposition to hazing, and that is still the point.</p>
-                <p>Sigma Nu began at the Virginia Military Institute in 1869, founded by cadets who had seen hazing at close range and wanted a fraternity built on something else. Delta Sigma brought that to Carnegie Tech in 1916 and has operated continuously ever since.</p>
+                <p class="lead">Love, Honor and Truth are the values of our fraternity.</p>
+                <p>Cadets at the Virginia Military Institute founded Sigma Nu in 1869 after seeing hazing firsthand. Our chapter, Delta Sigma, was established at Carnegie Tech in 1916 and has been active ever since.</p>
                 <p>Brothers and alumni refer to one another as Knights.</p>
             </section>
             <section class="figure">
@@ -204,15 +205,14 @@ const PAGES = [
     {
         file: "brotherhood.html", title: "Brotherhood",
         kicker: "Chapter life", h1: "Our brotherhood",
-        standfirst: "Meet the Delta Sigma chapter through dinners, Retreat, formals and life at 1085 Morewood.",
+        standfirst: "Come get to know us at 1085 Morewood.",
         sub: "values",
         body: `            <section class="prose">
-                <p class="lead">Brotherhood at Carnegie Mellon.</p>
-                <p>Thirteen men joined in the autumn of 2025, studying Computer Science, Neuroscience, Music, and Design and Production. Rush gives you a chance to meet the people behind those majors and find out what you have in common.</p>
-                <p>The house is on the Greek Quad, with a garage for the buggy and a basement where chapter meets every week.</p>
+                <p>We welcomed thirteen new brothers in fall 2025. Rush is your chance to meet us before deciding whether to join.</p>
+                <p>Our house is on the Greek Quad at 1085 Morewood, where we hold chapter each week.</p>
             </section>
 
-            ${chapterStory("chapter-life", "Chapter life", [{"image": "chapter-cookout.webp", "width": 1600, "height": 1200, "alt": "Brothers, friends and families at the chapter cookout", "caption": "The chapter cookout, Spring 2024.", "title": "At the house", "text": "Unity dinners, chapter meetings and rush events bring brothers together at 1085 Morewood. Carnival also brings alumni, friends and families back to the house."}, {"image": "formal26.jpeg", "width": 4032, "height": 3024, "alt": "Brothers dressed for chapter formal in 2026", "caption": "Brothers at formal, 2026.", "title": "Formal and Retreat", "text": "Formals bring the chapter and guests together for a night out. Retreat takes brothers to rural Pennsylvania for a barbecue, games and skits."}])}
+            ${chapterStory("chapter-life", "Chapter life", [{"image": "chapter-cookout.webp", "width": 1600, "height": 1200, "alt": "Brothers, friends and families at the chapter cookout", "caption": "The chapter cookout, Spring 2024.", "title": "At the house", "text": "We hold Unity dinners, chapter meetings and rush events at the house. Carnival brings alumni, friends and families back each spring."}, {"image": "formal26.jpeg", "width": 4032, "height": 3024, "alt": "Brothers dressed for chapter formal in 2026", "caption": "Brothers at formal, 2026.", "title": "Formal and Retreat", "text": "Formals are a night out with the brothers and our guests. For Retreat, we head to rural Pennsylvania for a barbecue and games."}])}
 
             <!-- Editorial: Photographs of Retreat and painting the Fence. The Fence post from February 2026 is a video, so a still needs pulling from it. -->
 
@@ -225,12 +225,13 @@ const PAGES = [
     /* ------------------------------------------------------------------ */
     {
         file: "service.html", title: "Service",
-        kicker: "Values", h1: "Giving back, together",
-        standfirst: "Greek Sing is the chapter's largest philanthropic effort, and it has placed in the top two for philanthropy twice in 2026.",
+        kicker: "Values", h1: "Service and philanthropy",
+        standfirst: "Greek Sing is our biggest philanthropy event. We placed second in philanthropy in both spring and fall 2026.",
         sub: "values",
         body: `            <section class="prose">
                 <p class="lead">Philanthropy through Greek Sing.</p>
-                <p>The chapter's biggest philanthropic push each year runs through Greek Sing. The spring 2026 production of <i>Beauty and the Beast</i>, staged with Tri Delta and Kappa Phi Lambda, helped the event raise <b>$33,000</b>, and took 2nd Place Philanthropy Total along with Philanthropy's Choice for Cancer Bridges. That autumn's <i>Cinderella</i>, with Alpha Chi Omega, placed 2nd in philanthropy again.</p>
+                <p>In spring 2026, we performed <i>Beauty and the Beast</i> with Tri Delta and Kappa Phi Lambda. Our show placed second in philanthropy and received Philanthropy's Choice from Cancer Bridges. The full Greek Sing event raised <b>$33,000</b> across all participants.</p>
+                <p>That fall, we performed <i>Cinderella</i> with Alpha Chi Omega and placed second in philanthropy again.</p>
             </section>
 
             <section class="figure"><img class="shot" src="images/greeksing26s.jpg" width="720" height="480" alt="The chapter performing Beauty and the Beast at Spring Greek Sing" loading="lazy"><p class="caption">Beauty and the Beast with Tri Delta and Kappa Phi Lambda, Spring 2026.</p></section>
@@ -245,11 +246,10 @@ const PAGES = [
         standfirst: "The oldest continually operating fraternity at Carnegie Mellon. 2026 was the chapter's 110th year.",
         sub: "values",
         body: `            <section class="prose">
-                <p class="lead">Our Chapter History</p>
-                <p>In 1869, inspired by a vision of a fraternity grounded in Love, Honor, and Truth, cadet James Frank Hopkins and a group of courageous men founded Sigma Nu at the Virginia Military Institute. They sought to create a brotherhood that would provide not only friendship and unity for its members, but also support for personal and moral growth against forces of social injustice.</p>
-                <p>In 1916, Robert Lee Edward Wildman sought to bring the values of Sigma Nu to the Carnegie Institute of Technology. Recruiting 45 other young men into the new Delta Sigma chapter of Sigma Nu, Wildman&apos;s initiative would grow to be a transformational organization for Carnegie Tech.</p>
-                <p>Delta Sigma helped pioneer CMU&apos;s century-old tradition of Sweepstakes (or Buggy) in 1920 as one of its first contestants, and would follow suit with Booth and Greek Sing several years later. When a myriad of other Greek organizations joined Carnegie Tech and crowded Beeler street, a Sigma Nu alum donated his estate to the institute for the construction of individual houses to form the Greek Quad.</p>
-                <p>Our chapter has weathered much with the university at large, and has moved its home several times throughout its history spanning more than a century of time. Today, we reside on 1085 Morewood Avenue, adjacent to the cut, the Morewood Gardens complex, and the Greek quad, at the heart of Carnegie Mellon.&nbsp;</p>
+                <p>James Frank Hopkins and fellow cadets founded Sigma Nu at the Virginia Military Institute in 1869, in opposition to hazing. The fraternity's values are Love, Honor and Truth.</p>
+                <p>Robert Lee Edward Wildman and forty-five other men established Delta Sigma at the Carnegie Institute of Technology in 1916.</p>
+                <p>We raced in the first Sweepstakes in 1920 and later competed in Booth and Greek Sing. As Greek organizations filled Beeler Street, a Sigma Nu alumnus donated his estate to the institute for the houses that became the Greek Quad.</p>
+                <p>We&apos;ve moved houses several times. In fall 2024, we returned to the Greek Quad at 1085 Morewood Avenue, beside the Cut and Morewood Gardens.</p>
             </section>
             <section class="figure">
                 <img class="shot" src="images/chapter-quad-return.webp" alt="Brothers, alumni and guests gathered on the patio around large gold Sigma Nu letters" width="1600" height="933" loading="lazy">
@@ -262,8 +262,8 @@ const PAGES = [
             </ol></section>
             <section class="prose">
                 <h2>The archive</h2>
-                <p>Thirty-nine chapter composites survive, from 1953 to 2002, each one a full year of brothers photographed together. Sixteen of them appear in the home page’s opening sequence alongside more recent chapter photographs.</p>
-                <p>Dave Jamroga led an effort at Carnival 2025 to digitise them, and Recorder and historian Tom&aacute;s Gon&ccedil;alves runs the ongoing work. The full roster, badge №1 to №1580, is kept at <a class="text-link" href="https://www.sigmanuds.org/">sigmanuds.org</a>.</p>
+                <p>Our archive has thirty-nine chapter composites from 1953 to 2002. Sixteen appear in the home page’s opening sequence alongside recent chapter photos.</p>
+                <p>Dave Jamroga helped digitize the photos at Carnival 2025, and Recorder and historian Tom&aacute;s Gon&ccedil;alves continues the work. The full roster, badge №1 to №1580, is at <a class="text-link" href="https://www.sigmanuds.org/">sigmanuds.org</a>.</p>
                 <p>Delta Sigma competed in Booth in earlier decades; the chapter does not compete today.</p>
             </section>
             <section class="archive">
@@ -302,38 +302,38 @@ const PAGES = [
                 <article>
                     <img class="shot" src="images/buggy-race.webp" alt="A black buggy at speed with the crowd blurred behind it" width="1500" height="958" loading="lazy">
                     <h3>Buggy</h3>
-                    <p>The chapter builds, prepares and races buggies as ESP Racing. Brothers take part as builders, pushers and drivers.</p>
+                    <p>We build and race buggies as ESP Racing, with brothers working as builders, pushers and drivers.</p>
                     <a class="text-link" href="buggy.html">More on Buggy</a>
                 </article>
                 <article>
                     <img class="shot" src="images/greeksing26s.jpg" alt="Sigma Nu and Tri Delta's 'Beauty and the Beast', Spring 2026'" width="720" height="480" loading="lazy">
                     <h3>Greek Sing</h3>
-                    <p>Brothers rehearse and perform with other chapters, and raise money through the production.</p>
+                    <p>We put on a musical with other chapters and raise money through Greek Sing.</p>
                     <a class="text-link" href="greek-sing.html">More on Greek Sing</a>
                 </article>
                 <article>
                     <img class="shot" src="images/carnival2026.jpg" alt="A group photo of Sigma Nu alumni gathering for 2026 carnival" width="1440" height="964" loading="lazy">
                     <h3>Spring Carnival</h3>
-                    <p>Alumni come back each spring for racing, shared meals and time with the current chapter. Carnival brings generations of Sigma Nu together.</p>
+                    <p>Alumni come back for the races, meals at the house and our Carnival picnic.</p>
                 </article>
             </section>
             <section class="prose">
                 <h2>Chapter events</h2>
-                <p>Alongside Carnival and Greek Sing, the chapter holds Retreat, formals and Unity dinners, and paints the Fence.</p>
-                <p>Curious where it all started? Explore the <a class="text-link" href="history.html">chapter history</a>, including Delta Sigma’s earlier years in Booth.</p>
+                <p>We also hold Unity dinners and paint the Fence.</p>
+                <p>Delta Sigma competed in Booth in earlier decades. Read more in our <a class="text-link" href="history.html">chapter history</a>.</p>
             </section>
 
             <section class="personal-story">
                 <img class="shot" src="images/formal26_2.jpeg" alt="Brothers together in suits at Spring Formal in 2026" width="600" height="400" loading="lazy">
-                <div><h2>Retreat, formals and Unity dinners</h2><p>Retreat, formals and Unity dinners make room to spend time together beyond the race course and stage. These are part of chapter life, too.</p><a class="text-link" href="brotherhood.html">Life with the chapter</a></div>
+                <div><h2>Retreat and Formal</h2><p>For Retreat, we head to rural Pennsylvania for a barbecue and games. Formals are a night out with brothers and guests.</p><a class="text-link" href="brotherhood.html">Life with the chapter</a></div>
             </section>
-            <section class="cta"><h2>Come meet the chapter.</h2><div><p>Meet the chapter and ask about the experiences you want to try.</p><a class="button" href="rush.html">Meet the brothers</a></div></section>`,
+            <section class="cta"><h2>Come meet us.</h2><div><p>Come by 1085 Morewood and ask about Buggy, Greek Sing or life at the house.</p><a class="button" href="rush.html">Meet the brothers</a></div></section>`,
     },
     /* ------------------------------------------------------------------ */
     {
         file: "buggy.html", title: "Buggy",
         kicker: "Experiences", h1: "ESP Racing",
-        standfirst: "Builders, pushers and a driver. ESP Racing turns a season of shared work into one race down the hill.",
+        standfirst: "We build and race buggies for Carnegie Mellon’s Sweepstakes.",
         sub: "traditions",
         body: `            <section class="figure">
                 <img class="shot" src="images/buggy-race.webp" alt="A black buggy at speed during Spring Carnival" width="1500" height="958" loading="lazy">
@@ -341,15 +341,15 @@ const PAGES = [
             </section>
             <section class="prose">
                 <p class="lead">Speeding through the hills since 1920.</p>
-                <p>The team currently runs two buggies, <b>Jaeger</b> and <b>Krait</b>, with a third in construction. Building, preparing and racing them brings together fabrication, design and physical discipline.</p>
-                <p>Alumni still turn up to build. One, known to everyone as Dicky, came back to improve the brakes on Jaeger.</p>
+                <p>We currently race two buggies, <b>Jaeger</b> and <b>Krait</b>, and have a third under construction.</p>
+                <p>Alumni still help with the buggies. Dicky came back to work on Jaeger’s brakes.</p>
             </section>
             ${chapterStory("buggy-season", "Practice and race day", [{"image": "buggy-push.webp", "width": 1000, "height": 750, "alt": "A brother pushing the ESP buggy during practice", "caption": "ESP Racing at practice, 2025–26 season.", "title": "Push practice", "text": "The team prepares the buggies and trains before Carnival. Brothers take part as builders, pushers and drivers."}, {"image": "buggy-trophy.webp", "width": 900, "height": 897, "alt": "The ESP Racing team with its fifth-place trophy", "caption": "The team celebrates its fifth-place finish in 2026.", "title": "Fifth place, 2026", "text": "The men’s team finished fifth at Sweepstakes in 2026, its first men’s placing since 2022."}])}
             <section class="roster">
                 <h2>2025&#8211;26 Team</h2>
                 <ol>
                     <li>
-                        <b>Luis Hierro</b><span>Buggy Chair and programme manager</span>
+                        <b>Luis Hierro</b><span>Buggy Chair and program manager</span>
                     </li>
                     <li>
                         <b>Colin Sherlock</b><span>Push Captain</span>
@@ -367,9 +367,9 @@ const PAGES = [
     {
         file: "greek-sing.html", title: "Greek Sing",
         kicker: "Traditions", h1: "Greek Sing",
-        standfirst: "Rehearse, perform and raise money for a cause. Greek Sing brings the chapter together on a different kind of stage.",
+        standfirst: "We put on musicals with other chapters and raise money through Greek Sing.",
         sub: "traditions",
-        body: `            <section class="prose"><p class="lead">Rehearsals, performances and philanthropy.</p><p>Brothers perform with other fraternities and sororities to put on a musical and raise money through Greek Sing.</p></section>
+        body: `            <section class="prose"><p>In spring 2026, we performed Beauty and the Beast with Tri Delta and Kappa Phi Lambda. That fall, we joined Alpha Chi Omega for Cinderella.</p></section>
 
             ${chapterStory("greek-sing-season", "Greek Sing, 2026", [{"image": "greeksing26s.jpg", "width": 720, "height": 480, "alt": "The cast performing Beauty and the Beast at Spring Greek Sing", "caption": "Beauty and the Beast with Tri Delta and Kappa Phi Lambda, Spring 2026.", "title": "First place overall show", "text": "The spring production earned first place overall show, second place philanthropy total and Philanthropy’s Choice from Cancer Bridges. The full event raised $33,000 across all participants."}, {"image": "gs-cinderella-3.webp", "width": 900, "height": 674, "alt": "The Cinderella cast performing together onstage", "caption": "Cinderella with Alpha Chi Omega, Fall 2026.", "title": "Second in philanthropy", "text": "The chapter returned to the stage that fall with Cinderella, performed with Alpha Chi Omega, and placed second in philanthropy."}])}
 
@@ -391,39 +391,39 @@ const PAGES = [
                         <div class="holder stone portrait">
                             <img src="images/officers/joshwang.png" alt="Joshua Wang">
                         </div>
-                        <b>Joshua Wang &apos;28</b><span>President / Eminent Commander</span><em>Josh studies Computational Finance and Computer Science, hailing from Guangzhou, China. Involved in multiple clubs across CMU, he spends most of his time outside of Delta Sigma with the rowing team.</em>
+                        <b>Joshua Wang &apos;28</b><span>President / Eminent Commander</span><em>Josh is from Guangzhou, China, and studies Computational Finance and Computer Science. Outside Sigma Nu, you’ll usually find him with the rowing team.</em>
                     </li>
                     <li>
-                        <b>Henry Kane &apos;29</b><span>Vice President / Lieutenant Commander</span><em>Henry is a theater major from Andover, MA. As Lieutenant Commander, he helps coordinate the chapter’s internal operations.</em>
+                        <b>Henry Kane &apos;29</b><span>Vice President / Lieutenant Commander</span><em>Henry is a theater major from Andover, Massachusetts. He helps coordinate the chapter’s internal operations.</em>
                     </li>
                     <li>
                         <div class="holder stone portrait">
                             <img src="images/officers/mikejoyce.png" alt="Mike Joyce">
                         </div>
-                        <b>Michael Joyce &apos;28</b><span>Treasurer</span><em>As Treasurer, Michael looks after the chapter’s budget and finances.</em>
+                        <b>Michael Joyce &apos;28</b><span>Treasurer</span><em>Michael manages our budget and finances.</em>
                     </li>
                     <li>
-                        <b>Evan Kuo &apos;29</b><span>Chaplain</span><em>As Chaplain, Evan helps care for brotherhood and chapter ceremonies.</em>
+                        <b>Evan Kuo &apos;29</b><span>Chaplain</span><em>Evan looks after brotherhood and chapter ceremonies.</em>
                     </li>
                     <li>
-                        <b>Colin Hairabedian &apos;29</b><span>Marshal</span><em>As Marshal, Colin helps guide candidates through the joining process.</em>
+                        <b>Colin Hairabedian &apos;29</b><span>Marshal</span><em>Colin guides candidates through the joining process.</em>
                     </li>
                     <li>
-                        <b>Jet Li &apos;30</b><span>Recorder</span><em>As Recorder, Jet keeps chapter records and documents its activities.</em>
+                        <b>Jet Li &apos;30</b><span>Recorder</span><em>Jet keeps our records and documents chapter activities.</em>
                     </li>
                 </ol>
             </section>
             <section class="roster alt">
-                <h2>Chapter Officers</h2>
+                <h2>Chapter officers</h2>
                 <ol>
                     <li>
-                        <b>Santiago Lisa &apos;27</b><span>Alumni Chair</span><em>As Alumni Chair, Santiago helps keep the current chapter connected with alumni.</em>
+                        <b>Santiago Lisa &apos;27</b><span>Alumni Chair</span><em>Santiago keeps us in touch with alumni.</em>
                     </li>
                     <li>
-                        <b>Luis Hierro &apos;27</b><span>Buggy Chair</span><em>As Buggy Chair, Luis coordinates the chapter’s ESP Racing program.</em>
+                        <b>Luis Hierro &apos;27</b><span>Buggy Chair</span><em>Luis coordinates ESP Racing.</em>
                     </li>
                     <li>
-                        <b>Anthony Perugini</b><span>Rush Chair</span><em>As Rush Chair, Anthony helps prospective members meet the chapter and learn about joining.</em>
+                        <b>Anthony Perugini</b><span>Rush Chair</span><em>Anthony helps prospective members meet the brothers and learn about joining.</em>
                     </li>
                 </ol>
             </section>
@@ -438,12 +438,11 @@ const PAGES = [
     {
         file: "scholarship.html", title: "Scholarship",
         kicker: "Scholarship", h1: "Scholarship",
-        standfirst: "Academic achievement and a place to study at 1085 Morewood.",
+        standfirst: "We were recognized for academics at the 2026 Tartan FSL Awards.",
         sub: null,
         body: `            <section class="prose">
-                <p class="lead">Academic life at the house.</p>
-                <p>At the Tartan FSL Awards in February 2026 the chapter took home three: the <b>Academic Excellence Award</b>, <b>Spring '25 New Member Academic Achievement</b>, and the <b>Emerging Leaders</b> award for Michael Alayon.</p>
-                <p>The house was set up to support that. A library space was added in autumn 2025 specifically for studying, alongside the new dining tables.</p>
+                <p>At the Tartan FSL Awards in February 2026, we received the <b>Academic Excellence Award</b> and <b>Spring '25 New Member Academic Achievement</b>. Michael Alayon also received the <b>Emerging Leaders</b> award.</p>
+                <p>We added a library space for studying at the house in fall 2025.</p>
             </section>
 
             <section class="figure">
@@ -451,10 +450,6 @@ const PAGES = [
                 <p class="caption">The Tartan FSL Awards, February 2026.</p>
             </section>
 
-            <section class="prose">
-                <h2>Across majors</h2>
-                <p>The autumn 2025 class of thirteen brothers came in with majors ranging from Computer Science and Neuroscience to Music and Design and Production.</p>
-            </section>
             ${cta("Visit the house", "Ask the brothers about academics and life at Carnegie Mellon.", "Meet the brothers", "rush.html")}
             <!-- Editorial: Chapter GPA, study hours, and the tutoring or mentoring arrangements between years. Note that “Scholarship” here means academic performance, not money awarded — if the chapter does award money, that needs its own section. -->
         `,
@@ -478,12 +473,11 @@ const PAGES = [
                 <ul class="company-names" id="company-results">${COMPANIES.map(c => `<li data-company-categories="${c.categories.join("|")}" data-company-name="${esc(c.name)}"><div class="company-logo${c.tone ? ` company-logo--${c.tone}` : ""}"><img src="images/companies/${c.logo}" alt="${esc(c.name)}" width="${c.width}" height="${c.height}" loading="lazy" decoding="async"></div></li>`).join("\n") }</ul>
                 <p class="company-empty" id="company-empty" hidden>No organizations match. Try another name or category.</p>
                 <div class="company-more" id="company-more" hidden><button type="button" class="button" aria-controls="company-results">Show more organizations</button></div>
-                <p class="company-note">More alumni stories coming soon.</p>
             </section>
             <section class="prose">
-                <p class="lead">A connection that reaches beyond your time at CMU.</p>
-                <p>The chapter’s alumni return for Carnival, stay involved with the house and work alongside the current buggy team. In 2026, an alumnus returned to help improve the brakes on Jaeger.</p>
-                <p>More than fifty alumni returned for Carnival in 2023. CMU Fraternity and Sorority Life recognised the chapter for alumni engagement that year.</p>
+                <p class="lead">Alumni still come back.</p>
+                <p>Alumni return for Carnival and help with the house and buggy. In 2026, an alum came back to work on Jaeger’s brakes.</p>
+                <p>More than fifty alumni returned for Carnival in 2023. CMU Fraternity and Sorority Life recognized the chapter for alumni engagement that year.</p>
             </section>
 
             <section class="figure">
@@ -494,12 +488,12 @@ const PAGES = [
             <section class="cards">
                 <article><img class="shot" src="images/grad-2023.webp" alt="The Class of 2023 in caps, gowns and Sigma Nu stoles" width="1200" height="824" loading="lazy"><h3>Class of 2023</h3><p>In stoles outside the ceremony.</p></article>
                 <article><img class="shot" src="images/grad-sendoff.webp" alt="The Class of 2024 in stoles in front of a carved stone doorway" width="1200" height="800" loading="lazy"><h3>Class of 2024</h3><p>Senior send-off at the end of the year.</p></article>
-                <article><img class="shot" src="images/alumni-award.webp" alt="Certificate of Fraternity and Sorority Life Excellence for 2023 Alumni Engagement" width="900" height="900" loading="lazy"><h3>Alumni engagement</h3><p>Recognised by CMU Fraternity and Sorority Life, 2023.</p></article>
+                <article><div class="award-certificate"><img src="images/objects/alumni-award-source.jpg" alt="Certificate of Fraternity and Sorority Life Excellence for 2023 Alumni Engagement" width="1286" height="1286" loading="lazy" decoding="async"></div><h3>Alumni engagement</h3><p>Recognized by CMU Fraternity and Sorority Life, 2023.</p></article>
             </section>
 
             <section class="prose">
                 <h2>Find a brother</h2>
-                <p>The full roster, kept current by the chapter historian, lives at <a class="text-link" href="https://www.sigmanuds.org/">sigmanuds.org</a>. Alumni can also connect through the chapter’s <a class="text-link" href="https://www.facebook.com/groups/382287891884198">Facebook group</a>.</p>
+                <p>Find brothers in the full roster at <a class="text-link" href="https://www.sigmanuds.org/">sigmanuds.org</a>, maintained by the chapter historian. Alumni can also join the chapter’s <a class="text-link" href="https://www.facebook.com/groups/382287891884198">Facebook group</a>.</p>
                 <p>Alumni chapter: <a class="text-link" href="mailto:dssnalumnichapter@gmail.com">dssnalumnichapter@gmail.com</a><br>
                 </p>
             </section>
@@ -517,12 +511,12 @@ const PAGES = [
     {
         file: "donate.html", title: "Donate",
         kicker: "Support the chapter", h1: "Donate",
-        standfirst: "Help us to excel and continue our legacy.",
+        standfirst: "Support the house, ESP Racing and chapter events.",
         sub: null,
         body: `            <section class="prose pinegrow-ui-helper-relative">
-                <p class="lead">Every Donation Counts.</p>
-                <p>Your donations are greatly appreciated, and help the active chapter to continue its best work! Past giving has funded expenses for Spring Carnival events and merchandise, ESP Racing buggy development, and new additions and improvements to the house.&nbsp;</p>
-                <p>Donations are made through Carnegie Mellon&apos;s giving page, which you can access below. <b>Be sure to select &quot;Other&quot; in the designation box, and enter &quot;Sigma Nu&rdquo; </b>so that the gift reaches the chapter!</p>
+                <p class="lead">Thank you for supporting Delta Sigma.</p>
+                <p>Past gifts have paid for Spring Carnival events and merchandise, ESP Racing buggy development, and improvements to the house.</p>
+                <p>You can donate through Carnegie Mellon&apos;s giving page. <b>Select &quot;Other&quot; in the designation box and enter &quot;Sigma Nu&quot;</b> so your gift reaches the chapter.</p>
                 <p><a class="button" href="https://givenow.cmu.edu/campaigns/42524/donations/new?a=7656790">Give through CMU</a></p>
             </section>
             <section class="figure">
@@ -533,7 +527,7 @@ const PAGES = [
             <section class="cta">
                 <h2>Stay in touch</h2>
                 <div>
-                    <p>Alumni: tell us where you landed and what you are working on.</p>
+                    <p>Send us your news, or let us know when you’ll be back on campus.</p>
                     <a class="button" href="mailto:dssnalumnichapter@gmail.com">Email the alumni chapter</a>
                 </div>
             </section>
@@ -541,62 +535,46 @@ const PAGES = [
     },
     /* ------------------------------------------------------------------ */
     {
-        file: "rush.html", title: "Rush",
-        kicker: "Recruitment", h1: "Rush Sigma Nu",
-        standfirst: "Meet us at 1085 Morewood. Come to an open event, see the house and ask about what you could be part of.",
+        file: "rush.html", title: "Rush Spring 2027",
+        kicker: "Sigma Nu at Carnegie Mellon", h1: "Rush Spring 2027",
+        standfirst: "Rush Spring 2027. More info TBD. Find Sigma Nu at 1085 Morewood Avenue on Carnegie Mellon’s Greek Quad.",
         sub: null,
-        body: `            <section class="prose">
-                <p class="lead">You do not need to know anyone here to walk in.</p>
-                <p>Visit us on Carnegie Mellon’s Greek Quad at <b>1085 Morewood Avenue, Pittsburgh, PA</b>. The next recruitment schedule is not posted here yet. Contact Anthony Perugini, Rush Chair, through the chapter email to arrange a visit or ask about upcoming events.</p>
-                <p><a class="button" href="mailto:sigmanucmu@gmail.com?subject=Meeting%20Sigma%20Nu">Arrange a visit</a></p>
-                <p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=1085+Morewood+Avenue+Pittsburgh+PA">Get directions</a> &middot; <a class="text-link" href="https://www.instagram.com/sigmanucmu/">Follow @sigmanucmu</a></p>
-            </section>
-
-            <section class="figure">
-                <img class="shot" src="images/fall-class.webp" alt="Brothers in suits in the Fall 2025 new member class group photo" width="800" height="601" loading="lazy">
-                <p class="caption">The autumn 2025 class.</p>
-            </section>
-
-            <section class="schedule">
-                <h2>What a rush week looks like</h2>
-                <p>This is the <b>past Fall 2026 schedule</b>, shown as an example of rush events. Dates for the next one will be posted here and on <a class="text-link" href="https://www.instagram.com/sigmanucmu/">Instagram</a>.</p>
-                <div class="schedule-cols">
-                    <div>
-                        <h3>Open to everyone</h3>
-                        <ol>
-                            <li><b>FSL Bash</b><span>Aug 23</span></li>
-                            <li><b>Burgers and dogs</b><span>Aug 31</span></li>
-                            <li><b>Wings of Death</b><span>Sep 1</span></li>
-                            <li><b>Game night</b><span>Sep 3</span></li>
-                            <li><b>Waffles and ice cream</b><span>Sep 4</span></li>
-                            <li><b>SigNu cookout</b><span>Sep 7</span></li>
-                        </ol>
-                    </div>
-                    <div>
-                        <h3>Invite only</h3>
-                        <ol>
-                            <li><b>Kennywood</b><span>Sep 5</span></li>
-                            <li><b>Bid dinner</b><span>Sep 11</span></li>
-                            <li><b>Candidate ceremony</b><span>Sep 12</span></li>
-                        </ol>
-                    </div>
+        intro: `            <section class="rush-campaign" aria-labelledby="rush-title" data-scene>
+                <div class="rush-campaign-copy">
+                    <p class="rush-chapter">Sigma Nu at Carnegie Mellon</p>
+                    <h1 id="rush-title"><span>Rush</span><span>Spring 2027</span></h1>
+                    <p class="rush-status">More info TBD.</p>
+                    <p class="rush-lead">Dates and events will be posted here. In the meantime, come meet the brothers.</p>
+                    <div class="rush-actions"><a class="button" href="#visit">Visit the house</a><a class="text-link" href="https://www.instagram.com/sigmanucmu/">Follow @sigmanucmu</a></div>
+                    <p class="rush-location"><a href="https://www.google.com/maps/search/?api=1&amp;query=1085+Morewood+Avenue+Pittsburgh+PA">1085 Morewood Ave &middot; Greek Quad</a></p>
                 </div>
+                <figure class="rush-art" aria-hidden="true"><img src="images/objects/rush-ice-serpent.webp" srcset="images/optimized/rush-ice-serpent-768.webp 768w, images/optimized/rush-ice-serpent-1200.webp 1200w, images/objects/rush-ice-serpent.webp 1536w" sizes="(max-width: 760px) 100vw, 58vw" width="1536" height="1024" alt="" fetchpriority="high" decoding="async"></figure>
+            </section>`,
+        body: `            <section class="rush-visit" id="visit" aria-labelledby="visit-title">
+                <div>
+                    <h2 id="visit-title">Come by 1085 Morewood.</h2>
+                    <p>We’re on Carnegie Mellon’s Greek Quad. Email us to arrange a visit or ask about spring rush.</p>
+                    <p>You don’t need to know anyone here. Come meet us and see the house.</p>
+                    <div class="rush-actions"><a class="button" href="mailto:sigmanucmu@gmail.com?subject=Spring%202027%20Rush">Email us</a><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=1085+Morewood+Avenue+Pittsburgh+PA">Get directions</a></div>
+                </div>
+                <figure><img class="shot" src="images/fall-class.webp" alt="The Fall 2025 class in suits at the house" width="800" height="601" loading="lazy"><figcaption>Our fall 2025 class.</figcaption></figure>
             </section>
 
-            <section class="prose" aria-labelledby="rush-questions">
+            <section class="prose rush-questions" aria-labelledby="rush-questions">
                 <h2 id="rush-questions">Before you come by</h2>
                 <div class="questions">
-                    <details><summary>What is an open rush event?</summary><p>A chance to meet the chapter and spend time together. The Fall 2026 events included a cookout, game night, and waffles and ice cream. The next schedule will be shared here and on Instagram.</p></details>
+                    <details><summary>When is spring rush?</summary><p>More info TBD. We’ll post the Spring 2027 dates and events here and on <a href="https://www.instagram.com/sigmanucmu/">Instagram</a>.</p></details>
+                    <details><summary>Do I need to know someone?</summary><p>No. Open rush events are a chance to meet us. You can also email us to arrange a visit.</p></details>
                     <details><summary>Where do I go?</summary><p>1085 Morewood Avenue, on Carnegie Mellon’s Greek Quad. Email <a href="mailto:sigmanucmu@gmail.com">sigmanucmu@gmail.com</a> to arrange a visit.</p></details>
-                    <details><summary>What can I ask about?</summary><p>Ask about Buggy, Greek Sing, alumni connections, Retreat, formals and life at the house. The Rush Chair can also explain dues, eligibility, time commitments and the joining process.</p></details>
+                    <details><summary>What should I ask about?</summary><p>Whatever you want to know: Buggy, Greek Sing, Retreat, formals, the house or alumni. Our Rush Chair can explain dues, eligibility, time commitments and how joining works.</p></details>
                 </div>
             </section>
 
             <section class="cta">
-                <h2>Come by 1085 Morewood</h2>
+                <h2>Meet the brothers.</h2>
                 <div>
-                    <p>Meet the brothers, see the house and ask us anything.</p>
-                    <a class="button" href="mailto:sigmanucmu@gmail.com">Email us</a>
+                    <p>1085 Morewood Avenue, on the Greek Quad.</p>
+                    <a class="button" href="mailto:sigmanucmu@gmail.com?subject=Spring%202027%20Rush">Get in touch</a>
                 </div>
             </section>
 `,
@@ -611,7 +589,6 @@ if (!process.argv.includes("--inner-only")) {
 let home = readFileSync("index.html", "utf8");
 const before = home;
 home = responsiveImages(home);
-home = home.replace(/src="js\/sound\.js(\?v=[a-f0-9]+)?"/g, `src="${ver("js/sound.js")}"`);
 home = home.replace(/<!-- HOME_NEWS_START -->[\s\S]*?<!-- HOME_NEWS_END -->/, `<!-- HOME_NEWS_START -->\n${NEWS.slice(0, 2).map(newsCard).join("\n")}\n                        <!-- HOME_NEWS_END -->`);
 home = home
     .replace(/href="css\/base\.css(\?v=[a-f0-9]+)?"/g, `href="${ver("css/base.css")}"`)

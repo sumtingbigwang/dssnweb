@@ -1,9 +1,9 @@
 # Website review
 
-The placement grid now includes Google for fifteen organizations, with no visible
-name captions. All, Tech, Engineering, Business and Quant filters were exercised
-in the browser. The visible counts were 15, 6, 5, 5 and 3 respectively. Keyboard
-activation and the 390px phone layout passed; logo alt text retains every name.
+The placement grid contains 92 organizations with no visible name captions.
+Its default order is curated for a CMU recruiting audience, and all category
+filters retain the same order. Search, expansion and keyboard controls were
+exercised in the browser; logo alt text retains every organization name.
 
 The review covered all fourteen public HTML pages on desktop (1440×900) and
 phone (390×844). Three independent agent passes examined the home/identity
@@ -57,8 +57,8 @@ no Lighthouse score or Core Web Vitals result was measured.
 ## Remaining chapter input
 
 - Individual alumni profiles: approved names, class years, roles and stories.
-- The next rush schedule and current recruitment details. The displayed Fall
-  2026 schedule is clearly identified as a past example.
+- The Spring 2027 rush schedule and current recruitment details. The campaign
+  page states “More info TBD”; the Fall 2026 schedule remains in source notes.
 - The external CMU giving flow was not confirmed end to end because it
   presented a Cloudflare challenge. That does not establish a broken link.
 
@@ -96,4 +96,27 @@ Hosting was cross-checked against GitHub settings and the older public site.
 `https://sigmanuds.github.io/`, deployed from `SigmaNuDS/sigmanuds.github.io`
 main `/`. The authenticated account has read-only access to that repository;
 publication there requires a maintainer-merged release PR or write access.
+
+## Spring 2027, copy and mobile revisions
+
+The existing Rush page now leads with Spring 2027 and “More info TBD,” a cold
+ice/serpent visual, and direct links to visit, contact and Instagram. No dates,
+events or sign-up links were invented. Its dedicated stylesheet keeps the
+campaign treatment separate from the shared chapter pages.
+
+The site-wide copy pass removed the rejected house paragraph, the major-list
+sentence and skits references. Chapter activities, officers, alumni and giving
+are described in direct first-person language. Generic news detail sentences
+were removed while results, dates and sources were preserved.
+
+All sound UI, playback code, cue dispatch and the audio asset were removed.
+Portrait home heroes now allocate separate rows to location, complete artwork,
+title and invitation. Measurement checks covered 28 actual scroll states across
+seven viewport sizes, plus reduced-motion and no-JavaScript fallbacks. The full
+flag remains visible and the title no longer overlaps the knight's base.
+
+The Careers certificate uses an untouched 1286px source photograph with a
+verified CSS crop excluding the hand. Every printed word and the complete
+CMU seal remain original. A generated reconstruction was rejected; only the
+ice/serpent campaign artwork is generated.
 

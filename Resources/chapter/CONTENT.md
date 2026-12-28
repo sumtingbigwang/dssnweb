@@ -61,7 +61,7 @@ Other roles named in the Spring 2026 newsletter: Santiago Lisa, Alumni Chair; To
 
 - **Spring Carnival:** alumni come back for buggy, a welcome lunch, a Unity dinner at the house, a lunch after rolls, and a Saturday picnic with lawn games. More than 50 alumni came in 2023. (Summer 2023)
 - **Hoffman Cup:** a bowling tournament held every semester. (Summer 2023)
-- **Retreat:** a night at a house in rural Pennsylvania, with a barbecue, dodgeball, frisbee and skits. (Summer 2023)
+- **Retreat:** a night at a house in rural Pennsylvania, with a barbecue, dodgeball and frisbee. (Summer 2023)
 - **Formal**, **Unity dinners**, and painting the Fence. (Summer 2023, Spring 2026, Instagram Feb 26, 2026)
 
 ## Rush

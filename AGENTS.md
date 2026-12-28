@@ -20,8 +20,7 @@ Then open `http://localhost:8765/`.
     js/home.js          loading screen, hero scroll, reveals and shared mobile menu
     js/story.js         native-scroll enhancement for photo-story panels
     js/careers.js       accessible, local filtering of placement logos
-    js/sound.js         optional home-page sound experiment
-    audio/reveal.wav    one generated nonmusical fabric cue
+    css/rush.css        Spring 2027 recruitment campaign styling
     images/ fonts/      chapter photographs, knight artwork and local fonts
     careers.mjs         chapter-supplied placement data and filter categories
     images/companies/   locally stored organization logos and provenance
@@ -88,8 +87,11 @@ future or personal transformation. State the activity or supported fact.
 
 The montage opens into the knight **with** its landscape. Scrolling first
 reveals “Dare to be,” then dissolves the landscape into the isolated knight
-on old gold. The panorama and transparent cutout share one 16:9 frame, so
-keep their framing matched when replacing them.
+on old gold. Keep the subject's scale and vertical position matched between
+the panorama and transparent cutout when replacing them. Portrait viewports
+use separate rows for location, artwork, title and invitation. `js/home.js`
+fits the complete subject to the measured artwork row after fonts and resize;
+do not restore unrelated fixed title/footer offsets that overlap on phones.
 
 `js/home.js` sets `--story`, `--headline` and `--isolate`. The root classes
 `hero-isolated`, `has-scrolled` and `past-hero` choose discrete, contrasting
@@ -102,10 +104,15 @@ immediately. Content is visible without JavaScript; the mobile navigation
 becomes ordinary links. The external script's error handler releases inert
 content and removes enhancement classes if the script fails to load.
 
-Sound starts muted on every visit. `js/sound.js` loads `audio/reveal.wav` only
-after an explicit toggle click, plays a preview and at most two scene cues,
-and stops on mute or when the page is hidden. Keep sound optional and
-nonessential to understanding or navigation.
+The website has no sound controls or audio playback. The earlier sound
+experiment was removed at the chapter's request.
+
+The existing Rush route is the Spring 2027 campaign, using ice/serpent artwork
+and “More info TBD.” Dates and events remain unpublished until supplied.
+`css/rush.css` is loaded only for that page. The artwork is decorative, with
+empty alt text and a full-frame responsive source set; it is not a new crest.
+The Careers award photograph uses a CSS viewport onto the original document,
+excluding the hand without reconstructing the certificate or its seal.
 
 ## Conventions
 

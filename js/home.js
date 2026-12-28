@@ -12,8 +12,6 @@
     var finishLoader = function () {};
     var loading = false;
     var frame = 0;
-    var lastHero = 0;
-    var cues = new Set();
     var visibleScenes = new Set();
     var revealObserver;
     var sceneObserver;
@@ -26,12 +24,6 @@
         var t = clamp((n - start) / (end - start));
         return t * t * (3 - 2 * t);
     }
-    function cue(name, id) {
-        if (!root.classList.contains("sound-enabled")) return;
-        if (cues.has(id)) return;
-        cues.add(id);
-        document.dispatchEvent(new CustomEvent("sigma:cue", { detail: { name: name, id: id } }));
-    }
     function writeHero(t) {
         var isolate = calm.matches ? 0 : progress(t, .50, .90);
         var headline = calm.matches ? 1 : progress(t, .10, .34);
@@ -43,8 +35,27 @@
         var isolated = isolate > .65;
         root.classList.toggle("hero-isolated", isolated);
         root.style.setProperty("--p", isolated ? "0" : "1");
-        if (!loading && !calm.matches && t >= .78 && lastHero < .78) cue("reveal", "hero-knight");
-        lastHero = t;
+    }
+    function fitPortraitHero() {
+        if (!heroMedia || !stage || !matchMedia("(max-aspect-ratio: 1/1)").matches) return;
+        var location = stage.querySelector(".hero-location");
+        var title = stage.querySelector("h1");
+        if (!location || !title) return;
+        var bounds = stage.getBoundingClientRect();
+        var start = location.getBoundingClientRect().bottom - bounds.top + 14;
+        var end = title.getBoundingClientRect().top - bounds.top - 14;
+        var room = Math.max(0, end - start);
+        var style = getComputedStyle(stage);
+        var width = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        // Visible alpha bounds are x306..980 in a 1280x720 cutout.
+        var height = Math.min(room, width * 720 / 674);
+        heroMedia.style.setProperty("--portrait-art-top", (start + (room - height) / 2).toFixed(2) + "px");
+        heroMedia.style.setProperty("--portrait-art-height", height.toFixed(2) + "px");
+        var openerMedia = document.querySelector("#opener .hero-media");
+        if (openerMedia) {
+            openerMedia.style.setProperty("--portrait-art-top", heroMedia.style.getPropertyValue("--portrait-art-top"));
+            openerMedia.style.setProperty("--portrait-art-height", heroMedia.style.getPropertyValue("--portrait-art-height"));
+        }
     }
     function updateMotion() {
         frame = 0;
@@ -204,7 +215,6 @@
             entries.forEach(function (entry) {
                 if (entry.isIntersecting) {
                     visibleScenes.add(entry.target);
-                    if (entry.intersectionRatio >= .3) cue("arrival", "experience-" + scenes.indexOf(entry.target));
                 } else visibleScenes.delete(entry.target);
             });
             queueMotion();
@@ -275,18 +285,27 @@
         if (calm.matches) finishLoader(true);
         setupReveals();
         setupScenes();
+        fitPortraitHero();
         queueMotion();
     }
     if (hero) {
         root.classList.toggle("scrolls", !calm.matches);
         writeHero(0);
+        fitPortraitHero();
+        if (document.fonts) document.fonts.ready.then(fitPortraitHero);
+        if ("ResizeObserver" in window) {
+            var heroLayoutObserver = new ResizeObserver(fitPortraitHero);
+            heroLayoutObserver.observe(stage);
+            heroLayoutObserver.observe(stage.querySelector("h1"));
+            heroLayoutObserver.observe(stage.querySelector(".hero-foot"));
+        }
     }
     if (root.classList.contains("loading")) startLoader();
     else if (page) page.inert = false;
     setupReveals();
     setupScenes();
     addEventListener("scroll", queueMotion, { passive: true });
-    addEventListener("resize", queueMotion, { passive: true });
+    addEventListener("resize", function () { fitPortraitHero(); queueMotion(); }, { passive: true });
     calm.addEventListener("change", motionPreference);
     addEventListener("pageshow", function (event) {
         if (event.persisted) { finishLoader(true); setMenu(false, false); }

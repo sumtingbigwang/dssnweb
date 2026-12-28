@@ -535,6 +535,10 @@
 /* Show photographs and awards completely; a uniform crop can remove faces,
    buggy wheels or the words on a certificate. */
 .cards .shot { aspect-ratio: auto; height: clamp(190px,22vw,300px); object-fit: contain; object-position: center; }
+/* Crop the untouched award photograph to the printed certificate. The source
+   rectangle (300,550,930,665) excludes the hand without rebuilding any text. */
+.award-certificate { position: relative; width: 100%; aspect-ratio: 930 / 665; overflow: hidden; background: #fff; }
+.award-certificate img { position: absolute; width: 138.27957%; max-width: none; height: auto; left: -32.25806%; top: -82.70677%; }
 .figure .shot { max-width: min(100%,var(--native-width,1160px),1160px); max-height: 78svh; justify-self: center; object-fit: contain; }
 .figure:has(.caption) { padding-top: clamp(40px,5vw,76px); }
 .figure .caption { max-width: 1160px; width: 100%; justify-self: center; }

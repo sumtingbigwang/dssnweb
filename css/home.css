@@ -125,11 +125,6 @@ figcaption { margin-top: 12px; max-width: 60ch; font-size: 14px; line-height: 1.
 /* Visible by default; entrances are a progressive enhancement. */
 .motion-ready [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1); }
 .motion-ready [data-reveal].in-view { opacity: 1; transform: none; }
-.sound-toggle { display: inline-flex; align-items: center; gap: 10px; position: fixed; right: 22px; bottom: 20px; z-index: 55; min-height: 44px; padding: 0 16px; border: 1px solid #76776f; border-radius: 24px; background: var(--black); color: var(--white); font: 500 13px var(--body); cursor: pointer; }
-.sound-toggle[hidden] { display: none; }
-.sound-toggle:hover { border-color: var(--gold); }
-.sound-toggle[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
-.menu-open .sound-toggle, .loading .sound-toggle { visibility: hidden; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (max-width: 760px) {
     .pile > .holder { width: calc(var(--w) * 1.65%); left: calc(var(--x) * 1% - var(--w) * .3%); }
@@ -167,7 +162,6 @@ figcaption { margin-top: 12px; max-width: 60ch; font-size: 14px; line-height: 1.
     .join h2 { max-width: 12ch; }
     .life-details { grid-template-columns: 1fr; gap: 30px; margin-top: 42px; }
     .letters-prop { display: none; }
-    .sound-toggle { bottom: 14px; right: 14px; }
 }
 @media (max-width: 370px) {
     .hero-foot { flex-direction: column; gap: 18px; }
@@ -197,23 +191,24 @@ figcaption { margin-top: 12px; max-width: 60ch; font-size: 14px; line-height: 1.
     .hero-foot .button { min-height: 44px; padding: 0 14px; font-size: 14px; }
     .scroll-cue { display: none; }
 }
-/* Portrait is a composition choice, independent of the content breakpoint.
-   Alpha bounds of the supplied cutout: x306..980 in a 1280x720 frame.
-   Bounding height by available width keeps the entire flag inside the screen. */
+/* Portrait gets separate rows for the location, art, title and invitation.
+   The art is fitted to its row after fonts settle, so a short browser viewport
+   or a wrapped line cannot put text over the knight's dark base. */
 @media (max-aspect-ratio: 1/1) {
-    .hero-media { --art-top: 150px; --art-height: min(calc(100svh - 300px), calc((100vw - var(--gutter) * 2) * 1.068)); }
-    .stage h1 { inset: auto var(--gutter) 210px; font-size: clamp(48px,14vw,110px); }
-    .stage h1 span { position: static; display: inline-block; }
-    .hero-foot { bottom: 84px; }
-    .hero-location { top: 100px; }
-    .scroll-cue { top: auto; bottom: 32px; left: var(--gutter); transform: none; }
+    .stage { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto auto; gap: 14px; padding: max(100px,calc(env(safe-area-inset-top,0px) + 88px)) var(--gutter) max(24px,env(safe-area-inset-bottom,0px)); }
+    .hero-media { --art-top: var(--portrait-art-top,156px); --art-height: var(--portrait-art-height,min(calc(100svh - 420px),calc((100vw - var(--gutter) * 2) * 1.068))); }
+    .hero-location { position: relative; top: auto; left: auto; grid-row: 1; z-index: 1; }
+    .stage h1 { position: relative; inset: auto; grid-row: 3; z-index: 1; font-size: clamp(44px,14vw,110px); }
+    .stage h1 span { position: static; display: inline-block; transform: none; }
+    .hero-foot { position: relative; inset: auto; grid-row: 4; z-index: 1; align-items: start; gap: 14px; }
+    .hero-foot p { max-width: 31ch; }
+    .scroll-cue { display: none; }
     .land { background: #191b15; }
 }
 @media (max-aspect-ratio: 1/1) and (max-width: 370px) {
-    .stage h1 { bottom: 228px; }
-    .hero-foot { flex-direction: column; gap: 16px; }
+    .hero-foot { flex-direction: column; }
 }
-@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+@media (max-height: 500px) and (min-aspect-ratio: 1001/1000) {
     .hero-media { --art-top: 84px; --art-height: calc(100svh - 100px); }
     .hero-location { top: 94px; max-width: 32ch; font-size: 12px; }
     .stage h1 { font-size: min(10vw,16svh); }

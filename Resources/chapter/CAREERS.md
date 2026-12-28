@@ -11,6 +11,15 @@ brand artwork, preserve its proportions, and record the source in
 name captions. Categories describe an organization's fields rather than a
 specific person's role. Organizations may appear in multiple categories.
 
+## Display order
+
+The source array intentionally leads with recognizable employers and research
+institutions for a CMU recruitment audience. This is a subjective editorial
+judgment of recruiting prominence and field reputation, not an objective
+cross-industry ranking or a claim about acceptance rates. Category filters and
+search preserve that order. Keep public rank numbers, scores and prestige tiers
+off the logo wall; all supplied, resolved placements remain available.
+
 ## Normalized names
 
 - Voleon is the previously confirmed quantitative investment firm.
