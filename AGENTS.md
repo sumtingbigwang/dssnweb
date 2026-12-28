@@ -2,7 +2,7 @@
 
 Static HTML, CSS and JavaScript. No framework or frontend bundle. Node
 regenerates the page templates; Python/Pillow prepares optional image variants.
-Serve the repository for local review, including the optional audio fetch:
+Serve the repository for local review:
 
     python -m http.server 8765
 
@@ -107,10 +107,11 @@ content and removes enhancement classes if the script fails to load.
 The website has no sound controls or audio playback. The earlier sound
 experiment was removed at the chapter's request.
 
-The existing Rush route is the Spring 2027 campaign, using ice/serpent artwork
-and “More info TBD.” Dates and events remain unpublished until supplied.
-`css/rush.css` is loaded only for that page. The artwork is decorative, with
-empty alt text and a full-frame responsive source set; it is not a new crest.
+The existing Rush route is the Spring 2027 campaign, using cold colors,
+“Placeholder art” and “More info TBD.” Dates and events remain unpublished
+until supplied. `css/rush.css` is loaded only for that page. The generated
+snake artwork was removed at the chapter's request; keep the placeholder
+until replacement artwork is supplied.
 The Careers award photograph uses a CSS viewport onto the original document,
 excluding the hand without reconstructing the certificate or its seal.
 

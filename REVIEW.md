@@ -99,8 +99,8 @@ publication there requires a maintainer-merged release PR or write access.
 
 ## Spring 2027, copy and mobile revisions
 
-The existing Rush page now leads with Spring 2027 and “More info TBD,” a cold
-ice/serpent visual, and direct links to visit, contact and Instagram. No dates,
+The existing Rush page now leads with Spring 2027 and “More info TBD,” a block
+labeled “Placeholder art,” and direct links to visit, contact and Instagram. No dates,
 events or sign-up links were invented. Its dedicated stylesheet keeps the
 campaign treatment separate from the shared chapter pages.
 
@@ -117,6 +117,6 @@ flag remains visible and the title no longer overlaps the knight's base.
 
 The Careers certificate uses an untouched 1286px source photograph with a
 verified CSS crop excluding the hand. Every printed word and the complete
-CMU seal remain original. A generated reconstruction was rejected; only the
-ice/serpent campaign artwork is generated.
+CMU seal remain original. A generated reconstruction was rejected. The separate
+generated ice/serpent artwork was subsequently removed at the chapter's request.
 

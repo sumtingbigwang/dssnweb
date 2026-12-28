@@ -539,7 +539,7 @@ const PAGES = [
         kicker: "Sigma Nu at Carnegie Mellon", h1: "Rush Spring 2027",
         standfirst: "Rush Spring 2027. More info TBD. Find Sigma Nu at 1085 Morewood Avenue on Carnegie Mellon’s Greek Quad.",
         sub: null,
-        intro: `            <section class="rush-campaign" aria-labelledby="rush-title" data-scene>
+        intro: `            <section class="rush-campaign" aria-labelledby="rush-title">
                 <div class="rush-campaign-copy">
                     <p class="rush-chapter">Sigma Nu at Carnegie Mellon</p>
                     <h1 id="rush-title"><span>Rush</span><span>Spring 2027</span></h1>
@@ -548,7 +548,7 @@ const PAGES = [
                     <div class="rush-actions"><a class="button" href="#visit">Visit the house</a><a class="text-link" href="https://www.instagram.com/sigmanucmu/">Follow @sigmanucmu</a></div>
                     <p class="rush-location"><a href="https://www.google.com/maps/search/?api=1&amp;query=1085+Morewood+Avenue+Pittsburgh+PA">1085 Morewood Ave &middot; Greek Quad</a></p>
                 </div>
-                <figure class="rush-art" aria-hidden="true"><img src="images/objects/rush-ice-serpent.webp" srcset="images/optimized/rush-ice-serpent-768.webp 768w, images/optimized/rush-ice-serpent-1200.webp 1200w, images/objects/rush-ice-serpent.webp 1536w" sizes="(max-width: 760px) 100vw, 58vw" width="1536" height="1024" alt="" fetchpriority="high" decoding="async"></figure>
+                <div class="rush-art"><p>Placeholder art</p></div>
             </section>`,
         body: `            <section class="rush-visit" id="visit" aria-labelledby="visit-title">
                 <div>

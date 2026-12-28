@@ -67,8 +67,8 @@ of the earlier sound experiment.
   preserve the December 2026 chapter update. Unknown bio details remain
   editorial notes rather than invented personal information.
 - Individual recent-alumni stories and the Spring 2027 rush schedule still
-  need chapter input. The Rush page says “More info TBD” and uses ice/serpent
-  campaign art, followed by the actual chapter photograph and visit details.
+  need chapter input. The Rush page says “More info TBD” and reserves a block
+  labeled “Placeholder art,” followed by the chapter photograph and visit details.
 
 The Careers logo wall follows an editorial order for CMU recruiting prominence.
 It has no visible rank numbers or prestige tiers. Category filters retain that

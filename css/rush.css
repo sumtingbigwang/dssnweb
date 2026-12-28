@@ -1,4 +1,4 @@
-/* Spring 2027 campaign: a cold photographic opening, then the actual chapter. */
+/* Spring 2027 campaign: cold colors, reserved artwork space, then the chapter. */
 .page-rush { background: #f0f5f6; }
 .page-rush .top { background: rgb(7 17 24 / .96); }
 .rush-campaign { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: center; min-height: min(900px,100svh); padding: 144px var(--gutter) 64px; background: #071118; color: #edf6f8; overflow: clip; }
@@ -17,8 +17,8 @@
 .rush-campaign .button:focus-visible { outline-color: #e5f3f6; }
 .rush-location { margin-top: 26px; font-size: 15px; }
 .rush-location a { text-underline-offset: .25em; }
-.rush-art { width: calc(100% + var(--gutter)); margin: 0 0 0 calc(var(--gutter) * -.4); transform: translateY(calc((.5 - var(--scene,.5)) * 22px)); }
-.rush-art img { width: 100%; height: auto; object-fit: contain; mask-image: radial-gradient(ellipse 72% 72% at 50% 50%,#000 62%,transparent 100%); }
+.rush-art { display: grid; place-items: center; width: 100%; min-height: 220px; aspect-ratio: 3 / 2; margin: 0; border: 1px dashed #526b78; background: #0b1a23; color: #aec4ce; }
+.rush-art p { font-size: 18px; }
 .rush-visit { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(32px,7vw,100px); padding: var(--section-y) var(--gutter); }
 .rush-visit h2 { max-width: 13ch; }
 .rush-visit p { max-width: 40ch; margin-top: 22px; }
@@ -43,8 +43,7 @@ html:not(.js) .rush-campaign { padding-top: 56px; }
     .rush-lead { max-width: 32ch; }
     .rush-actions { margin-top: 24px; }
     .rush-location { margin-top: 24px; }
-    .rush-art { width: calc(100% + var(--gutter) * 2); margin: 20px calc(var(--gutter) * -1) 0; transform: none; }
-    .rush-art img { max-height: 480px; }
+    .rush-art { margin-top: 28px; }
     .rush-visit { grid-template-columns: minmax(0,1fr); gap: 36px; }
     .rush-visit h2 { max-width: 14ch; }
 }
@@ -52,4 +51,3 @@ html:not(.js) .rush-campaign { padding-top: 56px; }
     .rush-campaign { padding-top: 124px; }
     .rush-actions { align-items: flex-start; flex-direction: column; }
 }
-@media (prefers-reduced-motion: reduce) { .rush-art { transform: none; } }
