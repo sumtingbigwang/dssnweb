@@ -82,6 +82,11 @@ def main() -> None:
         ("images/props/chapter-letters.png", (320, 640), 87),
         ("images/props/house-neon-sign.png", (320, 640), 87),
     ]
+    # Recent chapter photographs supplied through the shared photo albums.
+    # Keep the full originals and frames; never upscale a smaller source.
+    for source in sorted((ROOT / "images").glob("chapter-202[56]-*")):
+        if source.is_file() and source.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+            specs.append((relative(source), (480, 960, 1440), 86))
     for source in sorted((ROOT / "images" / "officers").glob("*.png")):
         specs.append((relative(source), (480, 768), 86))
     template = (ROOT / "build-pages.mjs").read_text(encoding="utf-8")

@@ -120,3 +120,25 @@ verified CSS crop excluding the hand. Every printed word and the complete
 CMU seal remain original. A generated reconstruction was rejected. The separate
 generated ice/serpent artwork was subsequently removed at the chapter's request.
 
+## Chapter feedback and recent photographs
+
+The custom “Dare to be” draft headline was replaced with “Love. Honor. Truth.”
+The hero retains the landscape-to-isolated-knight sequence, with separate text
+and artwork space at phone sizes. The values are not presented as a newly
+invented chapter motto.
+
+Home and Brotherhood now describe dinners, games, conversations, nights out
+and looking out for each other, rather than measuring brotherhood by class
+size or major counts. Careers uses “Our full roster is located at …”. The
+2026 Carnival attendance comes from the newly supplied chapter feedback;
+the 2023 FSL recognition remains separately dated.
+
+A visual review identified red disposable cups in the old cookout photograph
+and the 2026 Carnival group photograph. Those frames were replaced in
+the public pages, while original source photographs remain unchanged.
+
+Three complete, unedited March 2026 photographs from the supplied albums now
+show brothers together at Greek Sing, buggy practice and the Spring Greek Sing
+performance. The site uses 480px, 960px and 1440px WebP variants. The practice
+frame is labeled as practice rather than a Carnival race.
+

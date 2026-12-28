@@ -208,11 +208,11 @@ const PAGES = [
         standfirst: "Come get to know us at 1085 Morewood.",
         sub: "values",
         body: `            <section class="prose">
-                <p>We welcomed thirteen new brothers in fall 2025. Rush is your chance to meet us before deciding whether to join.</p>
+                <p>We eat together, play games, go out and spend time talking at the house. We have fun together, and we look out for each other.</p>
                 <p>Our house is on the Greek Quad at 1085 Morewood, where we hold chapter each week.</p>
             </section>
 
-            ${chapterStory("chapter-life", "Chapter life", [{"image": "chapter-cookout.webp", "width": 1600, "height": 1200, "alt": "Brothers, friends and families at the chapter cookout", "caption": "The chapter cookout, Spring 2024.", "title": "At the house", "text": "We hold Unity dinners, chapter meetings and rush events at the house. Carnival brings alumni, friends and families back each spring."}, {"image": "formal26.jpeg", "width": 4032, "height": 3024, "alt": "Brothers dressed for chapter formal in 2026", "caption": "Brothers at formal, 2026.", "title": "Formal and Retreat", "text": "Formals are a night out with the brothers and our guests. For Retreat, we head to rural Pennsylvania for a barbecue and games."}])}
+            ${chapterStory("chapter-life", "Chapter life", [{"image": "chapter-2026-greek-sing-brothers.jpg", "width": 2880, "height": 2160, "alt": "Brothers smiling together at Greek Sing, March 2026", "caption": "At Greek Sing, March 2026.", "title": "At Greek Sing", "text": "We rehearse and perform with friends from other chapters."}, {"image": "formal26.jpeg", "width": 4032, "height": 3024, "alt": "Brothers dressed for chapter formal in 2026", "caption": "Brothers at formal, 2026.", "title": "Formal and Retreat", "text": "Formals are a night out with the brothers and our guests. For Retreat, we head to rural Pennsylvania for a barbecue and games."}])}
 
             <!-- Editorial: Photographs of Retreat and painting the Fence. The Fence post from February 2026 is a video, so a still needs pulling from it. -->
 
@@ -234,7 +234,7 @@ const PAGES = [
                 <p>That fall, we performed <i>Cinderella</i> with Alpha Chi Omega and placed second in philanthropy again.</p>
             </section>
 
-            <section class="figure"><img class="shot" src="images/greeksing26s.jpg" width="720" height="480" alt="The chapter performing Beauty and the Beast at Spring Greek Sing" loading="lazy"><p class="caption">Beauty and the Beast with Tri Delta and Kappa Phi Lambda, Spring 2026.</p></section>
+            <section class="figure"><img class="shot" src="images/chapter-2026-greek-sing-performance.jpg" width="6000" height="4000" alt="The chapter performing Beauty and the Beast at Spring Greek Sing, March 2026" loading="lazy"><p class="caption">Beauty and the Beast with Tri Delta and Kappa Phi Lambda, Spring 2026.</p></section>
             ${cta("Meet the chapter", "Ask us about Greek Sing, philanthropy and chapter life at 1085 Morewood.", "Meet the brothers", "rush.html")}
             <!-- Editorial: The causes the chapter supports outside Greek Sing, any annual service events, and hours or totals if the chapter tracks them. -->
         `,
@@ -306,13 +306,13 @@ const PAGES = [
                     <a class="text-link" href="buggy.html">More on Buggy</a>
                 </article>
                 <article>
-                    <img class="shot" src="images/greeksing26s.jpg" alt="Sigma Nu and Tri Delta's 'Beauty and the Beast', Spring 2026'" width="720" height="480" loading="lazy">
+                    <img class="shot" src="images/chapter-2026-greek-sing-performance.jpg" alt="Beauty and the Beast at Spring Greek Sing, March 2026" width="6000" height="4000" loading="lazy">
                     <h3>Greek Sing</h3>
                     <p>We put on a musical with other chapters and raise money through Greek Sing.</p>
                     <a class="text-link" href="greek-sing.html">More on Greek Sing</a>
                 </article>
                 <article>
-                    <img class="shot" src="images/carnival2026.jpg" alt="A group photo of Sigma Nu alumni gathering for 2026 carnival" width="1440" height="964" loading="lazy">
+                    <img class="shot" src="images/chapter-2026-buggy-practice.jpg" alt="An ESP Racing buggy and pusher at practice, March 2026" width="5184" height="3888" loading="lazy">
                     <h3>Spring Carnival</h3>
                     <p>Alumni come back for the races, meals at the house and our Carnival picnic.</p>
                 </article>
@@ -371,7 +371,7 @@ const PAGES = [
         sub: "traditions",
         body: `            <section class="prose"><p>In spring 2026, we performed Beauty and the Beast with Tri Delta and Kappa Phi Lambda. That fall, we joined Alpha Chi Omega for Cinderella.</p></section>
 
-            ${chapterStory("greek-sing-season", "Greek Sing, 2026", [{"image": "greeksing26s.jpg", "width": 720, "height": 480, "alt": "The cast performing Beauty and the Beast at Spring Greek Sing", "caption": "Beauty and the Beast with Tri Delta and Kappa Phi Lambda, Spring 2026.", "title": "First place overall show", "text": "The spring production earned first place overall show, second place philanthropy total and Philanthropy’s Choice from Cancer Bridges. The full event raised $33,000 across all participants."}, {"image": "gs-cinderella-3.webp", "width": 900, "height": 674, "alt": "The Cinderella cast performing together onstage", "caption": "Cinderella with Alpha Chi Omega, Fall 2026.", "title": "Second in philanthropy", "text": "The chapter returned to the stage that fall with Cinderella, performed with Alpha Chi Omega, and placed second in philanthropy."}])}
+            ${chapterStory("greek-sing-season", "Greek Sing, 2026", [{"image": "chapter-2026-greek-sing-performance.jpg", "width": 6000, "height": 4000, "alt": "The cast performing Beauty and the Beast at Spring Greek Sing, March 2026", "caption": "Beauty and the Beast with Tri Delta and Kappa Phi Lambda, Spring 2026.", "title": "First place overall show", "text": "The spring production earned first place overall show, second place philanthropy total and Philanthropy’s Choice from Cancer Bridges. The full event raised $33,000 across all participants."}, {"image": "gs-cinderella-3.webp", "width": 900, "height": 674, "alt": "The Cinderella cast performing together onstage", "caption": "Cinderella with Alpha Chi Omega, Fall 2026.", "title": "Second in philanthropy", "text": "The chapter returned to the stage that fall with Cinderella, performed with Alpha Chi Omega, and placed second in philanthropy."}])}
 
             <section class="cta"><h2>Take part in the next one.</h2><div><p>Meet the brothers and ask about performing, rehearsals and the work behind a show.</p><a class="button" href="rush.html">Meet the brothers</a></div></section>`,
     },
@@ -476,8 +476,8 @@ const PAGES = [
             </section>
             <section class="prose">
                 <p class="lead">Alumni still come back.</p>
-                <p>Alumni return for Carnival and help with the house and buggy. In 2026, an alum came back to work on Jaeger’s brakes.</p>
-                <p>More than fifty alumni returned for Carnival in 2023. CMU Fraternity and Sorority Life recognized the chapter for alumni engagement that year.</p>
+                <p>More than fifty alumni came back for Carnival in 2026. Alumni still help with the house and buggy. Dicky came back to work on Jaeger’s brakes.</p>
+                <p>CMU Fraternity and Sorority Life recognized the chapter for alumni engagement in 2023.</p>
             </section>
 
             <section class="figure">
@@ -493,7 +493,8 @@ const PAGES = [
 
             <section class="prose">
                 <h2>Find a brother</h2>
-                <p>Find brothers in the full roster at <a class="text-link" href="https://www.sigmanuds.org/">sigmanuds.org</a>, maintained by the chapter historian. Alumni can also join the chapter’s <a class="text-link" href="https://www.facebook.com/groups/382287891884198">Facebook group</a>.</p>
+                <p>Our full roster is located at <a class="text-link" href="https://www.sigmanuds.org/">sigmanuds.org</a>.</p>
+                <p>Alumni can also join our <a class="text-link" href="https://www.facebook.com/groups/382287891884198">Facebook group</a>.</p>
                 <p>Alumni chapter: <a class="text-link" href="mailto:dssnalumnichapter@gmail.com">dssnalumnichapter@gmail.com</a><br>
                 </p>
             </section>
@@ -557,7 +558,7 @@ const PAGES = [
                     <p>You don’t need to know anyone here. Come meet us and see the house.</p>
                     <div class="rush-actions"><a class="button" href="mailto:sigmanucmu@gmail.com?subject=Spring%202027%20Rush">Email us</a><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=1085+Morewood+Avenue+Pittsburgh+PA">Get directions</a></div>
                 </div>
-                <figure><img class="shot" src="images/fall-class.webp" alt="The Fall 2025 class in suits at the house" width="800" height="601" loading="lazy"><figcaption>Our fall 2025 class.</figcaption></figure>
+                <figure><img class="shot" src="images/chapter-2026-greek-sing-brothers.jpg" alt="Brothers smiling together at Greek Sing, March 2026" width="2880" height="2160" loading="lazy"><figcaption>At Greek Sing, March 2026.</figcaption></figure>
             </section>
 
             <section class="prose rush-questions" aria-labelledby="rush-questions">

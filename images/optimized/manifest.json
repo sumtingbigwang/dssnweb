@@ -145,6 +145,93 @@
       ]
     },
     {
+      "src": "images/chapter-2026-buggy-practice.jpg",
+      "originalWidth": 5184,
+      "originalHeight": 3888,
+      "originalBytes": 8189042,
+      "originalSha256": "c94331fe79a5e8aeaafda32bca91636870035bfc957b4defc960a7b7ad06b0f3",
+      "format": "WEBP",
+      "quality": 86,
+      "variants": [
+        {
+          "path": "images/optimized/chapter-2026-buggy-practice-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 45574
+        },
+        {
+          "path": "images/optimized/chapter-2026-buggy-practice-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 139578
+        },
+        {
+          "path": "images/optimized/chapter-2026-buggy-practice-1440.webp",
+          "width": 1440,
+          "height": 1080,
+          "bytes": 256890
+        }
+      ]
+    },
+    {
+      "src": "images/chapter-2026-greek-sing-brothers.jpg",
+      "originalWidth": 2880,
+      "originalHeight": 2160,
+      "originalBytes": 1785946,
+      "originalSha256": "d59da261e30892f27606ace36c918a06f59e853b0b6fa1e9230ea7a66d7deb14",
+      "format": "WEBP",
+      "quality": 86,
+      "variants": [
+        {
+          "path": "images/optimized/chapter-2026-greek-sing-brothers-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 51088
+        },
+        {
+          "path": "images/optimized/chapter-2026-greek-sing-brothers-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 142246
+        },
+        {
+          "path": "images/optimized/chapter-2026-greek-sing-brothers-1440.webp",
+          "width": 1440,
+          "height": 1080,
+          "bytes": 274844
+        }
+      ]
+    },
+    {
+      "src": "images/chapter-2026-greek-sing-performance.jpg",
+      "originalWidth": 6000,
+      "originalHeight": 4000,
+      "originalBytes": 4932958,
+      "originalSha256": "2f02e65b5d7a4a581f83e5bb554afa556ba030c013a8257dfc7d99407e9fdc94",
+      "format": "WEBP",
+      "quality": 86,
+      "variants": [
+        {
+          "path": "images/optimized/chapter-2026-greek-sing-performance-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 16364
+        },
+        {
+          "path": "images/optimized/chapter-2026-greek-sing-performance-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 43774
+        },
+        {
+          "path": "images/optimized/chapter-2026-greek-sing-performance-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 76256
+        }
+      ]
+    },
+    {
       "src": "images/officers/joshwang.png",
       "originalWidth": 576,
       "originalHeight": 576,
@@ -226,11 +313,11 @@
     }
   ],
   "summary": {
-    "originalBytes": 10255361,
-    "allVariantBytes": 1584676,
-    "allVariantsBytesSaved": 8670685,
-    "largestVariantBytes": 1084402,
-    "largestVariantsBytesSaved": 9170959
+    "originalBytes": 25163307,
+    "allVariantBytes": 2631290,
+    "allVariantsBytesSaved": 22532017,
+    "largestVariantBytes": 1692392,
+    "largestVariantsBytesSaved": 23470915
   },
   "natural": {
     "images/alumni-award.webp": [
@@ -264,6 +351,18 @@
     "images/carnival2026.jpg": [
       1440,
       964
+    ],
+    "images/chapter-2026-buggy-practice.jpg": [
+      5184,
+      3888
+    ],
+    "images/chapter-2026-greek-sing-brothers.jpg": [
+      2880,
+      2160
+    ],
+    "images/chapter-2026-greek-sing-performance.jpg": [
+      6000,
+      4000
     ],
     "images/chapter-cookout.webp": [
       1600,
@@ -417,6 +516,14 @@
       200,
       53
     ],
+    "images/companies/andrei-lgnd.png": [
+      532,
+      256
+    ],
+    "images/companies/asymbl.webp": [
+      189,
+      48
+    ],
     "images/companies/bank-of-america.png": [
       360,
       36
@@ -433,9 +540,93 @@
       220,
       220
     ],
+    "images/companies/connecticut-green-bank.png": [
+      768,
+      158
+    ],
+    "images/companies/critical-path-advisors.png": [
+      600,
+      188
+    ],
+    "images/companies/cvp.png": [
+      256,
+      256
+    ],
+    "images/companies/ecs.png": [
+      288,
+      288
+    ],
+    "images/companies/ey.png": [
+      171,
+      200
+    ],
+    "images/companies/fehr-peers.png": [
+      319,
+      75
+    ],
+    "images/companies/gm-financial.png": [
+      900,
+      238
+    ],
+    "images/companies/gsk.png": [
+      106,
+      33
+    ],
+    "images/companies/loudoun-community-cat-coalition.png": [
+      750,
+      379
+    ],
+    "images/companies/meltzer-lippe.png": [
+      768,
+      256
+    ],
+    "images/companies/mit-lincoln.png": [
+      1000,
+      98
+    ],
     "images/companies/one-robot.png": [
       1024,
       1024
+    ],
+    "images/companies/pa-game.png": [
+      1000,
+      163
+    ],
+    "images/companies/philadelphia-da.png": [
+      700,
+      500
+    ],
+    "images/companies/pnc.png": [
+      600,
+      180
+    ],
+    "images/companies/quantum-theatre.png": [
+      600,
+      100
+    ],
+    "images/companies/sprout-social.png": [
+      368,
+      74
+    ],
+    "images/companies/sweep360.png": [
+      316,
+      316
+    ],
+    "images/companies/texas-am.png": [
+      500,
+      112
+    ],
+    "images/companies/transitions-lifecare.png": [
+      600,
+      244
+    ],
+    "images/companies/tucker-arensberg.png": [
+      224,
+      40
+    ],
+    "images/companies/us-air-force.png": [
+      103,
+      80
     ],
     "images/companies/voleon.png": [
       300,

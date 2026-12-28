@@ -86,6 +86,7 @@ Recent new member classes: 13 brothers in Fall 2025, with majors from Computer S
 
 ## Alumni
 
+- **Carnival 2026:** more than fifty alumni came back. (Chapter feedback, December 28, 2026, referring to the most recent Carnival.) This is a new chapter-supplied count for 2026; the Alumni Engagement recognition remains dated 2023.
 - Alumni chapter email: dssnalumnichapter@gmail.com (Summer 2023, Summer 2024)
 - Alumni registry and map: <http://registry.sigmanuds.org> (Summer 2023, not checked)
 - Facebook group: <https://www.facebook.com/groups/382287891884198>

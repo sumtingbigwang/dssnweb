@@ -3,9 +3,9 @@
 The site recruits any CMU student considering rush. It opens cinematically,
 then becomes increasingly personal: people, shared experiences, life at the
 house, alumni paths, recent chapter news, and an invitation to visit.
-“Dare to be” connects the knight opening to chapter life. The supporting copy
-uses “Love. Honor. Truth.” and direct fraternity language. Real photographs
-carry the personal sections; descriptions name activities and supported facts.
+“Love. Honor. Truth.” brings the fraternity's values into the knight opening.
+The supporting copy uses direct fraternity language. Real photographs carry
+the personal sections; descriptions name shared experiences and supported facts.
 
 ## Color and type
 
@@ -34,7 +34,7 @@ the complete knight landscape. It can be skipped. Hero scroll progress is:
 | Progress | Visible change |
 | --- | --- |
 | 0–10% | Landscape holds |
-| 10–34% | “Dare to be” appears |
+| 10–34% | “Love. Honor. Truth.” appears |
 | 34–50% | Title and landscape hold together |
 | 50–90% | Landscape dissolves; the cutout remains on gold |
 | 90–100% | Isolated knight and invitation hold before chapter life |

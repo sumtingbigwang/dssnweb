@@ -86,7 +86,7 @@ future or personal transformation. State the activity or supported fact.
 ## The home page hero
 
 The montage opens into the knight **with** its landscape. Scrolling first
-reveals “Dare to be,” then dissolves the landscape into the isolated knight
+reveals the “Love. Honor. Truth.” headline, then dissolves the landscape into the isolated knight
 on old gold. Keep the subject's scale and vertical position matched between
 the panorama and transparent cutout when replacing them. Portrait viewports
 use separate rows for location, artwork, title and invitation. `js/home.js`

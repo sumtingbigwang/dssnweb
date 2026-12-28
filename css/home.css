@@ -1,4 +1,4 @@
-/* Dare to be: landscape, invitation, then the knight on gold. */
+/* Love. Honor. Truth. The landscape opens, then the knight remains on gold. */
 :root { --p: 1; --story: 0; --headline: 1; --isolate: 0; }
 .scrolls { --headline: 0; }
 .loader { display: none; }
@@ -34,17 +34,21 @@
 .hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / .35),transparent 28%,transparent 60%,rgb(0 0 0 / .85)); opacity: calc(1 - var(--isolate)); }
 .hero-location { position: absolute; top: 106px; left: var(--gutter); font-size: 15px; line-height: 1.5; }
 .hero-location a { display: block; font-weight: 700; text-underline-offset: .3em; }
-.stage h1 { position: absolute; inset: 0; font-size: min(12vw,22svh); line-height: 1; font-weight: 900; letter-spacing: -.055em; pointer-events: none; }
-.stage h1 span { position: absolute; top: 42%; opacity: var(--headline); transform: translateY(calc((1 - var(--headline)) * 32px)); }
-.word-left { right: calc(50% + 15svh); }
-.word-right { left: calc(50% + 15svh); }
-.hero-foot { position: absolute; inset: auto var(--gutter) 94px; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
+.stage h1 { position: absolute; inset: 28% auto auto var(--gutter); width: max-content; font-size: clamp(64px,min(8.6vw,16svh),160px); line-height: .94; font-weight: 900; letter-spacing: -.055em; pointer-events: none; }
+.stage h1 span { display: block; opacity: var(--headline); transform: translateY(calc((1 - var(--headline)) * 20px)); }
+.stage h1 span:nth-child(2) { opacity: clamp(0,calc(var(--headline) * 1.2 - .2),1); }
+.stage h1 span:nth-child(3) { opacity: clamp(0,calc(var(--headline) * 1.4 - .4),1); }
+.hero-foot { position: absolute; inset: auto auto 64px var(--gutter); max-width: 40%; display: grid; justify-items: start; align-items: start; gap: 18px; }
 .hero-foot p { max-width: 25ch; font-size: clamp(17px,1.4vw,21px); line-height: 1.4; }
 .hero-foot .button { background: var(--gold); color: var(--black); }
 .hero-isolated .hero-foot .button { background: var(--black); color: var(--white); }
 .hero-foot .button:hover { background: var(--white); color: var(--black); }
 .scroll-cue { position: absolute; bottom: 43px; left: 50%; transform: translateX(-50%); font-size: 14px; opacity: calc(1 - var(--headline)); }
 .loading .top, .loading .hero-location, .loading .stage h1, .loading .hero-foot, .loading .scroll-cue { opacity: 0; }
+@media (min-aspect-ratio: 1001/1000) {
+    .hero-media { --art-height: min(calc(100svh - 112px),calc((66vw - var(--gutter) * 2) * 1.068)); }
+    .panorama, .character { left: 67%; }
+}
 /* The invitation is followed by people, experiences and a way to join. */
 .chapter-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px 9vw; padding: clamp(48px,6vw,88px) var(--gutter); background: var(--gold); }
 .chapter-intro h2 { max-width: 11ch; font-size: clamp(42px,5.8vw,88px); }
@@ -134,9 +138,8 @@ figcaption { margin-top: 12px; max-width: 60ch; font-size: 14px; line-height: 1.
     .hero-location { top: 94px; font-size: 14px; }
     .land { background: #181810; }
     .hero-media::after { background: linear-gradient(rgb(0 0 0 / .4),transparent 30%,transparent 54%,#000 82%); }
-    .stage h1 { inset: auto var(--gutter) 185px; font-size: clamp(50px,14.6vw,110px); }
-    .stage h1 span { position: static; display: inline-block; }
-    .hero-foot { inset: auto var(--gutter) 84px; align-items: start; flex-direction: column; gap: 18px; }
+    .stage h1 { font-size: clamp(48px,8.6vw,110px); }
+    .hero-foot { gap: 14px; }
     .hero-foot p { max-width: 31ch; font-size: 16px; }
     .hero-foot .button { min-height: 48px; padding: 0 18px; }
     .scroll-cue { top: 168px; bottom: auto; left: var(--gutter); transform: none; }
@@ -166,7 +169,6 @@ figcaption { margin-top: 12px; max-width: 60ch; font-size: 14px; line-height: 1.
 @media (max-width: 370px) {
     .hero-foot { flex-direction: column; gap: 18px; }
     .hero-foot p { max-width: 29ch; }
-    .stage h1 { bottom: 270px; }
     .people-detail { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -177,16 +179,15 @@ figcaption { margin-top: 12px; max-width: 60ch; font-size: 14px; line-height: 1.
 }
 @media (max-height: 560px) and (min-width: 761px) {
     .hero-location { top: 98px; }
-    .stage h1 { font-size: min(11vw,24svh); }
-    .hero-foot { bottom: 84px; }
+    .stage h1 { font-size: min(8.5vw,14svh); }
+    .hero-foot { bottom: 32px; }
     .experience .scene-frame { padding-top: 110px; padding-bottom: 44px; }
     .experience figure img { max-height: 65svh; }
     .experience h2 { font-size: 44px; }
 }
 @media (max-height: 650px) and (max-width: 760px) {
     .hero-location { top: 90px; font-size: 12px; }
-    .stage h1 { bottom: 140px; font-size: 13vw; }
-    .hero-foot { bottom: 70px; flex-direction: row; }
+    .hero-foot { gap: 10px; }
     .hero-foot p { max-width: 20ch; font-size: 14px; }
     .hero-foot .button { min-height: 44px; padding: 0 14px; font-size: 14px; }
     .scroll-cue { display: none; }
@@ -195,12 +196,12 @@ figcaption { margin-top: 12px; max-width: 60ch; font-size: 14px; line-height: 1.
    The art is fitted to its row after fonts settle, so a short browser viewport
    or a wrapped line cannot put text over the knight's dark base. */
 @media (max-aspect-ratio: 1/1) {
-    .stage { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto auto; gap: 14px; padding: max(100px,calc(env(safe-area-inset-top,0px) + 88px)) var(--gutter) max(24px,env(safe-area-inset-bottom,0px)); }
-    .hero-media { --art-top: var(--portrait-art-top,156px); --art-height: var(--portrait-art-height,min(calc(100svh - 420px),calc((100vw - var(--gutter) * 2) * 1.068))); }
+    .stage { --hero-title-size: clamp(40px,12.8vw,96px); display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto auto; gap: 14px; padding: max(100px,calc(env(safe-area-inset-top,0px) + 88px)) var(--gutter) max(24px,env(safe-area-inset-bottom,0px)); }
+    .hero-media { --art-top: var(--portrait-art-top,156px); --art-height: var(--portrait-art-height,min(max(0px,calc(100svh - var(--hero-title-size) * 3.06 - 310px)),calc((100vw - var(--gutter) * 2) * 1.068))); }
     .hero-location { position: relative; top: auto; left: auto; grid-row: 1; z-index: 1; }
-    .stage h1 { position: relative; inset: auto; grid-row: 3; z-index: 1; font-size: clamp(44px,14vw,110px); }
-    .stage h1 span { position: static; display: inline-block; transform: none; }
-    .hero-foot { position: relative; inset: auto; grid-row: 4; z-index: 1; align-items: start; gap: 14px; }
+    .stage h1 { position: relative; inset: auto; width: auto; grid-row: 3; z-index: 1; font-size: var(--hero-title-size); line-height: 1.02; }
+    .stage h1 span { transform: none; }
+    .hero-foot { position: relative; inset: auto; max-width: none; grid-row: 4; z-index: 1; align-items: start; gap: 14px; }
     .hero-foot p { max-width: 31ch; }
     .scroll-cue { display: none; }
     .land { background: #191b15; }
@@ -211,9 +212,8 @@ figcaption { margin-top: 12px; max-width: 60ch; font-size: 14px; line-height: 1.
 @media (max-height: 500px) and (min-aspect-ratio: 1001/1000) {
     .hero-media { --art-top: 84px; --art-height: calc(100svh - 100px); }
     .hero-location { top: 94px; max-width: 32ch; font-size: 12px; }
-    .stage h1 { font-size: min(10vw,16svh); }
-    .stage h1 span { top: 52%; }
-    .hero-foot { bottom: 70px; }
+    .stage h1 { top: 148px; font-size: min(7.6vw,12svh); }
+    .hero-foot { bottom: 22px; gap: 8px; }
     .hero-foot p { max-width: 26ch; font-size: 14px; }
-    .hero-foot .button { min-height: 44px; font-size: 14px; }
+    .hero-foot .button { min-height: 40px; font-size: 14px; }
 }
