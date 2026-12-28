@@ -10,6 +10,7 @@
 import { writeFileSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { NEWS } from "./news.mjs";
+import { COMPANIES, CATEGORIES } from "./careers.mjs";
 
 /* Cache busting. GitHub Pages serves stylesheets with a long cache life, so a
    returning visitor can get yesterday's CSS against today's HTML. Each asset
@@ -40,164 +41,7 @@ const SUBNAV = {
     ],
 };
 
-/* Chapter-supplied company list. Add names here as more alumni stories arrive.
-   A name is not a partnership claim or an individual placement record. */
-const COMPANIES = [
-    {
-        "name": "Tesla",
-        "logo": "tesla.svg",
-        "width": 279,
-        "height": 360,
-        "tone": "tall",
-        "categories": [
-            "Engineering"
-        ]
-    },
-    {
-        "name": "SpaceX",
-        "logo": "spacex.svg",
-        "width": 400,
-        "height": 50,
-        "tone": "wide",
-        "categories": [
-            "Engineering"
-        ]
-    },
-    {
-        "name": "Google",
-        "logo": "google.svg",
-        "width": 74,
-        "height": 24,
-        "tone": "wide",
-        "categories": [
-            "Tech"
-        ]
-    },
-    {
-        "name": "Jane Street",
-        "logo": "jane-street.svg",
-        "width": 181,
-        "height": 49,
-        "tone": "",
-        "categories": [
-            "Quant"
-        ]
-    },
-    {
-        "name": "Walleye",
-        "logo": "walleye.svg",
-        "width": 317,
-        "height": 83,
-        "tone": "",
-        "categories": [
-            "Quant",
-            "Business"
-        ]
-    },
-    {
-        "name": "Bank of America",
-        "logo": "bank-of-america.png",
-        "width": 360,
-        "height": 36,
-        "tone": "wide",
-        "categories": [
-            "Business"
-        ]
-    },
-    {
-        "name": "BlackRock",
-        "logo": "blackrock.svg",
-        "width": 155,
-        "height": 23,
-        "tone": "",
-        "categories": [
-            "Business"
-        ]
-    },
-    {
-        "name": "BCG",
-        "logo": "../optimized/bcg-640.png",
-        "width": 640,
-        "height": 259,
-        "tone": "",
-        "categories": [
-            "Business"
-        ]
-    },
-    {
-        "name": "Ford",
-        "logo": "ford.svg",
-        "width": 1000,
-        "height": 360,
-        "tone": "",
-        "categories": [
-            "Engineering"
-        ]
-    },
-    {
-        "name": "TikTok",
-        "logo": "tiktok.svg",
-        "width": 500,
-        "height": 146,
-        "tone": "",
-        "categories": [
-            "Tech"
-        ]
-    },
-    {
-        "name": "Accenture",
-        "logo": "accenture.png",
-        "width": 200,
-        "height": 53,
-        "tone": "",
-        "categories": [
-            "Business",
-            "Tech"
-        ]
-    },
-    {
-        "name": "Voleon",
-        "logo": "voleon.png",
-        "width": 300,
-        "height": 140,
-        "tone": "",
-        "categories": [
-            "Quant"
-        ]
-    },
-    {
-        "name": "One Robot",
-        "logo": "../optimized/one-robot-320.png",
-        "width": 320,
-        "height": 320,
-        "tone": "symbol",
-        "categories": [
-            "Tech",
-            "Engineering"
-        ]
-    },
-    {
-        "name": "CMU Robotics Institute",
-        "logo": "cmu-ri.png",
-        "width": 220,
-        "height": 220,
-        "tone": "symbol",
-        "categories": [
-            "Engineering",
-            "Tech"
-        ]
-    },
-    {
-        "name": "CMU LTI",
-        "logo": "cmu-lti.png",
-        "width": 792,
-        "height": 223,
-        "tone": "reverse",
-        "categories": [
-            "Tech"
-        ]
-    }
-];
+/* Placement data is maintained separately in careers.mjs. */
 const imagePath = (name) => `images/${/\.[a-z0-9]+$/i.test(name) ? name : `${name}.webp`}`;
 const INSTAGRAM = "https://www.instagram.com/sigmanucmu/";
 
@@ -619,17 +463,21 @@ const PAGES = [
     {
         file: "career.html", title: "Careers",
         kicker: "Careers", h1: "Careers",
-        standfirst: "Our brothers work in technology, finance, consulting and robotics, and pursue research at Carnegie Mellon.",
+        standfirst: "Brothers and alumni work across technology, finance, engineering, research and more.",
         sub: null,
         body: `            <section class="companies" aria-labelledby="companies-title">
-                <div class="companies-intro"><h2 id="companies-title">Where brothers have gone</h2><p>Selected companies and research institutes where brothers have worked:</p></div>
+                <div class="companies-intro"><h2 id="companies-title">Where brothers have gone</h2><p>Companies, labs, universities and public-service organizations where brothers and alumni have worked, served and studied.</p></div>
                 <div class="company-filter-bar" id="company-filter-bar" hidden>
                     <div class="company-filters" role="group" aria-label="Filter placements by category">
-                        ${["All", "Tech", "Engineering", "Business", "Quant"].map(category => `<button type="button" data-company-filter="${category}" aria-pressed="${category === "All"}" aria-controls="company-results">${category}</button>`).join("\n                        ")}
+                        ${CATEGORIES.map(category => `<button type="button" data-company-filter="${category}" aria-pressed="${category === "All"}" aria-controls="company-results">${category}</button>`).join("\n                        ")}
                     </div>
+                    <label class="company-category-mobile" for="company-category">Category<select id="company-category" aria-controls="company-results">${CATEGORIES.map(category => `<option value="${category}">${category}</option>`).join("")}</select></label>
+                    <label class="company-search" for="company-search">Search organizations<input type="search" id="company-search" placeholder="Search by name" autocomplete="off" aria-controls="company-results"></label>
                     <p class="company-filter-count" id="company-filter-count" role="status" aria-live="polite" aria-atomic="true">${COMPANIES.length} organizations</p>
                 </div>
-                <ul class="company-names" id="company-results">${COMPANIES.map(c => `<li data-company-categories="${c.categories.join(" ")}"><div class="company-logo${c.tone ? ` company-logo--${c.tone}` : ""}"><img src="images/companies/${c.logo}" alt="${esc(c.name)}" width="${c.width}" height="${c.height}" loading="lazy" decoding="async"></div></li>`).join("\n") }</ul>
+                <ul class="company-names" id="company-results">${COMPANIES.map(c => `<li data-company-categories="${c.categories.join("|")}" data-company-name="${esc(c.name)}"><div class="company-logo${c.tone ? ` company-logo--${c.tone}` : ""}"><img src="images/companies/${c.logo}" alt="${esc(c.name)}" width="${c.width}" height="${c.height}" loading="lazy" decoding="async"></div></li>`).join("\n") }</ul>
+                <p class="company-empty" id="company-empty" hidden>No organizations match. Try another name or category.</p>
+                <div class="company-more" id="company-more" hidden><button type="button" class="button" aria-controls="company-results">Show more organizations</button></div>
                 <p class="company-note">More alumni stories coming soon.</p>
             </section>
             <section class="prose">

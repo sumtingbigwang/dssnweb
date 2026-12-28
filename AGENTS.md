@@ -23,7 +23,8 @@ Then open `http://localhost:8765/`.
     js/sound.js         optional home-page sound experiment
     audio/reveal.wav    one generated nonmusical fabric cue
     images/ fonts/      chapter photographs, knight artwork and local fonts
-    images/companies/   fifteen locally stored company/institute logos
+    careers.mjs         chapter-supplied placement data and filter categories
+    images/companies/   locally stored organization logos and provenance
     images/props/       chapter-letter and neon cutouts from supplied photographs
     images/optimized/   responsive variants and manifest.json
     scripts/prepare-images.py  reproducible image preparation (requires Pillow)
@@ -45,12 +46,17 @@ content remain hand-written, so mirror navigation changes in `index.html`.
 
 Inner-page copy lives in the generator's `PAGES` templates, including the
 chapter-authored December 2026 roster and photo updates. Edit those templates
-rather than generated HTML. Add career entries to `COMPANIES` in the generator,
+rather than generated HTML. Add career entries to `COMPANIES` in `careers.mjs`,
 including the name, local logo file, dimensions, categories and any sizing variant. Keep
 Careers clearly named in the main navigation. Preserve original logo colors
 and proportions; do not replace real marks with typeset approximations.
 Show logos without visible name captions; keep full names in image alt text.
 The category buttons filter locally and allow an organization in multiple categories.
+Search matches organization names, punctuation-insensitively. On phones use a
+native category select; desktop uses pressed-state buttons. Show 24 results at
+a time with a native expansion button; without JavaScript the full list remains
+visible. Deduplicate organizations. Hold explicitly unconfirmed entries and
+ambiguous identities rather than selecting a logo for an assumed employer.
 Add verified, dated news to `news.mjs`, then run the generator; it updates both
 `news.html` and the home-page news excerpt. News is manual; there is no agent
 or automatic publication workflow.
@@ -108,8 +114,11 @@ nonessential to understanding or navigation.
   such as the next rush schedule, stays visible in plain language.
 - Use real chapter photographs with accurate alt text and dates. Remaining
   archive `.holder` elements identify missing historical photographs.
-- Deployed by GitHub Pages from `main`, served from the `/dssnweb/` subpath —
-  keep all links relative.
+- The development repository's GitHub Pages site is served from the `/dssnweb/`
+  subpath. The original public site is `https://sigmanuds.github.io/`, served
+  from `SigmaNuDS/sigmanuds.github.io` main `/`. Keep links relative so both work.
+  Updating the public site requires write access or a maintainer-merged PR;
+  a push to `sumtingbigwang/dssnweb` alone updates only its separate Pages site.
 
 <!-- pinegrow:start - managed by Pinegrow; edit the brief in Pinegrow AI settings -->
 ## Pinegrow

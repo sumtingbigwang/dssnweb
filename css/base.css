@@ -119,6 +119,11 @@ footer a { text-underline-offset: .25em; }
 @media (max-width: 760px) {
     .mark { font-size: clamp(16px, 4.9vw, 19px); white-space: nowrap; }
 }
+@media (max-width: 360px) {
+    .top { gap: 12px; }
+    .mark { min-width: 0; max-width: calc(100% - 72px); white-space: normal; text-wrap: balance; }
+    .menu-button { flex-shrink: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }

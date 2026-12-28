@@ -56,10 +56,12 @@ and at most two scene cues. Muting or hiding the page stops playback.
 ## Content maintenance
 
 - `index.html` holds the home story. `build-pages.mjs` holds thirteen inner
-  page templates and the extendable `COMPANIES` list supplied by the chapter.
-  Careers stays explicitly named in the navigation and page title. Its fifteen
-  company/institute entries use real locally stored logos with accessible names.
-  The logo-only grid filters by All, Tech, Engineering, Business and Quant.
+  page templates. `careers.mjs` holds the extendable placement list supplied by
+  the chapter. Careers stays explicitly named in navigation and the page title.
+  Entries use real locally stored logos with accessible names. The logo-only
+  grid supports category filters, name search and expansion in groups of 24.
+  Research, Healthcare, Public Service and Arts supplement the original Tech,
+  Engineering, Business and Quant categories. No-JS visitors see the full list.
 - `news.mjs` holds verified news entries, newest first. Run
   `node build-pages.mjs` to refresh inner pages, home news and asset hashes.
   News and stories are maintained manually; no automation is installed.

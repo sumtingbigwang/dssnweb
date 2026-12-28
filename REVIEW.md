@@ -64,3 +64,36 @@ no Lighthouse score or Core Web Vitals result was measured.
 
 Final flag containment was also checked from the rendered cutout bounds at 320×720, 390×844, 768×1024, 1024×768, 1440×900, 1920×1080 and 844×390. The complete subject fits horizontally and clears the fixed header in each pinned hero composition.
 
+## Expanded Careers list and hosting cross-check
+
+The chapter supplied an additional placement list. Careers now contains 92
+distinct organizations, combining the original 15 with 77 additions. Explicitly
+unconfirmed names, unnamed employers and seven unresolved identities are held
+in `Resources/chapter/CAREERS.md`. Current and historical work, service and study
+are described together without inventing individual roles or placement rates.
+
+Three agents independently collected and reviewed real logos, provenance,
+categories, dimensions and responsive behavior. All 92 marks rendered in the
+combined visual review. Improvements included legible reverse tiles, balanced
+symbol sizes, a current Carlyle wordmark, a vector Boeing mark and larger
+Envestnet artwork. No visible company-name captions were added.
+
+Category filters now include Research, Healthcare, Public Service and Arts.
+Name search, punctuation-insensitive matching, readable empty states and groups
+of 24 keep the longer wall manageable. Desktop buttons and the phone's native
+select share the same state. All 92 entries remain present without JavaScript.
+
+Functional checks covered expansion 24 → 48 → 72 → 92, preserved button focus,
+filters, combined search/category behavior, former-name search and no matches.
+Responsive checks covered 1440, 1024, 768, 390 and 320 pixels, reduced motion
+and enlarged root text. The 320px check led to a wrapping header mark and
+stacked search controls. Local links, image alternatives, unique IDs, syntax
+and repeated generation passed across all fourteen pages.
+
+Hosting was cross-checked against GitHub settings and the older public site.
+`sumtingbigwang/dssnweb` publishes separately at
+`https://sumtingbigwang.github.io/dssnweb/`. The original public site is
+`https://sigmanuds.github.io/`, deployed from `SigmaNuDS/sigmanuds.github.io`
+main `/`. The authenticated account has read-only access to that repository;
+publication there requires a maintainer-merged release PR or write access.
+
