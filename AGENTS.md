@@ -112,6 +112,12 @@ The existing Rush route is the Spring 2027 campaign, using cold colors,
 until supplied. `css/rush.css` is loaded only for that page. The generated
 snake artwork was removed at the chapter's request; keep the placeholder
 until replacement artwork is supplied.
+The Rush page includes the chapter-supplied CMU IFC interest form. Its exact
+public share URL is `IFC_FORM_URL` in the generator. Desktop/tablet displays
+the unchanged ChapterBuilder form in an iframe; narrow screens use the direct
+new-tab link so the provider's form stays readable. Chapter-exploration links
+also open new tabs to preserve a registration in progress. There is no local
+form backend or duplicate data collection.
 The Careers award photograph uses a CSS viewport onto the original document,
 excluding the hand without reconstructing the certificate or its seal.
 

@@ -142,3 +142,18 @@ show brothers together at Greek Sing, buggy practice and the Spring Greek Sing
 performance. The site uses 480px, 960px and 1440px WebP variants. The practice
 frame is labeled as practice rather than a Carnival race.
 
+## IFC interest form
+
+The chapter-supplied ChapterBuilder form renders successfully inside the Rush
+page. Its visible title is “Fraternity Recruitment Interest Form” and Sigma Nu
+is an available chapter choice. The provider's form and agreements remain
+unchanged. No personal data was entered, no agreement was accepted and no
+form was submitted during review.
+
+The hero and closing invitation link directly to the registration section.
+Chapter life, Experiences and Careers links open in new tabs beside the form,
+so exploring the chapter preserves an in-progress registration. A direct form
+link is always visible. Narrow screens use that full-page form link in a new
+tab rather than squeezing the provider's layout into a small iframe. The
+desktop/tablet iframe has an accessible title and loads lazily.
+

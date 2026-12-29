@@ -25,6 +25,19 @@
 .rush-visit figure { margin: 0; }
 .rush-visit figcaption { margin-top: 14px; font-size: 15px; color: #4c5b61; }
 .rush-questions { background: #fff; }
+.rush-registration { display: grid; grid-template-columns: minmax(220px,.65fr) minmax(0,1.35fr); align-items: start; gap: clamp(32px,6vw,90px); padding: var(--section-y) var(--gutter); background: #fff; scroll-margin-top: 104px; }
+.rush-form-intro { position: sticky; top: 112px; }
+.rush-form-intro h2 { max-width: 12ch; font-size: clamp(34px,3.8vw,56px); }
+.rush-form-intro > p { max-width: 36ch; margin-top: 22px; }
+.rush-form-provider { color: #4c5b61; font-size: 15px; }
+.rush-explore { display: grid; justify-items: start; gap: 14px; margin-top: 34px; }
+.rush-explore p { font-weight: 700; }
+.rush-explore a { text-underline-offset: .25em; }
+.rush-form-content { min-width: 0; }
+.rush-form-fallback { margin-bottom: 22px; }
+.rush-form-fallback a { font-size: 16px; }
+.rush-form-mobile-note { display: none; }
+.rush-form-frame { display: block; width: 100%; height: 1650px; border: 1px solid #d9e1e4; background: #fff; }
 .page-rush .questions details { border-color: #cdd8dc; }
 .page-rush .cta { background: #dce9ed; color: #071118; }
 html:not(.js) .rush-campaign { padding-top: 56px; }
@@ -32,6 +45,8 @@ html:not(.js) .rush-campaign { padding-top: 56px; }
     .rush-campaign { padding-top: 132px; }
     .rush-campaign h1 { font-size: clamp(72px,10.2vw,122px); }
     .rush-actions { gap: 18px; }
+    .rush-registration { grid-template-columns: minmax(0,1fr); gap: 30px; }
+    .rush-form-intro { position: static; }
 }
 @media (max-width: 760px) {
     .rush-campaign { grid-template-columns: minmax(0,1fr); min-height: auto; padding-top: 122px; padding-bottom: 28px; }
@@ -46,7 +61,19 @@ html:not(.js) .rush-campaign { padding-top: 56px; }
     .rush-art { margin-top: 28px; }
     .rush-visit { grid-template-columns: minmax(0,1fr); gap: 36px; }
     .rush-visit h2 { max-width: 14ch; }
+    .rush-form-frame { height: 1850px; }
 }
+/* Use the provider's full-page view where its embedded layout becomes cramped. */
+@media (max-width: 600px) {
+    .rush-form-content { display: none; }
+    .rush-form-fallback { margin-bottom: 14px; }
+    .rush-form-fallback a { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; min-height: 54px; padding: 12px 20px; background: #071118; color: #fff; font-weight: 650; line-height: 1.4; text-decoration: none; }
+    .rush-form-fallback a:hover { background: #223d4c; }
+    .rush-form-fallback a:focus-visible { outline-color: #071118; }
+    .rush-form-mobile-note { display: block; max-width: 36ch; font-size: 15px; color: #4c5b61; }
+    .rush-form-intro > .rush-form-mobile-note { margin-top: 0; }
+}
+@media (max-height: 680px) { .rush-form-intro { position: static; } }
 @media (max-width: 360px) {
     .rush-campaign { padding-top: 124px; }
     .rush-actions { align-items: flex-start; flex-direction: column; }

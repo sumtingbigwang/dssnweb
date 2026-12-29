@@ -44,6 +44,8 @@ const SUBNAV = {
 /* Placement data is maintained separately in careers.mjs. */
 const imagePath = (name) => `images/${/\.[a-z0-9]+$/i.test(name) ? name : `${name}.webp`}`;
 const INSTAGRAM = "https://www.instagram.com/sigmanucmu/";
+/* Public council form link supplied by the chapter. Preserve it exactly. */
+const IFC_FORM_URL = "https://app.chapterbuilder.com/forms/16519/view/?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc4Mzk1NDY5OCwianRpIjoiYmI2ZjU3ZmItZjJiMi00OWIwLWJjNDEtOGYzMTg0MWQxODBkIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6MTY1MTksIm5iZiI6MTc4Mzk1NDY5OCwiY2xhaW1zX3R5cGUiOiJmb3JtIn0.hYyWl16aFBJ8OizaS0a4BytJXi6PACSSl9Rxi0NAaAc";
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const cur = (a, b) => (a === b ? ' aria-current="page"' : "");
@@ -545,8 +547,8 @@ const PAGES = [
                     <p class="rush-chapter">Sigma Nu at Carnegie Mellon</p>
                     <h1 id="rush-title"><span>Rush</span><span>Spring 2027</span></h1>
                     <p class="rush-status">More info TBD.</p>
-                    <p class="rush-lead">Dates and events will be posted here. In the meantime, come meet the brothers.</p>
-                    <div class="rush-actions"><a class="button" href="#visit">Visit the house</a><a class="text-link" href="https://www.instagram.com/sigmanucmu/">Follow @sigmanucmu</a></div>
+                    <p class="rush-lead">Fill out the IFC interest form and come meet the brothers. We’ll post spring rush dates and events here.</p>
+                    <div class="rush-actions"><a class="button" href="#rush-form">IFC interest form</a><a class="text-link" href="#visit">Visit the house</a></div>
                     <p class="rush-location"><a href="https://www.google.com/maps/search/?api=1&amp;query=1085+Morewood+Avenue+Pittsburgh+PA">1085 Morewood Ave &middot; Greek Quad</a></p>
                 </div>
                 <div class="rush-art"><p>Placeholder art</p></div>
@@ -559,6 +561,26 @@ const PAGES = [
                     <div class="rush-actions"><a class="button" href="mailto:sigmanucmu@gmail.com?subject=Spring%202027%20Rush">Email us</a><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=1085+Morewood+Avenue+Pittsburgh+PA">Get directions</a></div>
                 </div>
                 <figure><img class="shot" src="images/chapter-2026-greek-sing-brothers.jpg" alt="Brothers smiling together at Greek Sing, March 2026" width="2880" height="2160" loading="lazy"><figcaption>At Greek Sing, March 2026.</figcaption></figure>
+            </section>
+
+            <section class="rush-registration" id="rush-form" aria-labelledby="rush-form-title">
+                <div class="rush-form-intro">
+                    <h2 id="rush-form-title">Interested in rushing?</h2>
+                    <p>Fill out CMU’s fraternity interest form. Select Sigma Nu in the chapter list if you’d like to hear from us.</p>
+                    <p class="rush-form-provider">This is the IFC form, hosted by ChapterBuilder.</p>
+                    <p class="rush-form-fallback"><a class="text-link" href="${esc(IFC_FORM_URL)}" target="_blank" rel="noopener noreferrer">Open the form in a new tab</a></p>
+                    <p class="rush-form-mobile-note">This page will stay open while you fill out the form.</p>
+                    <nav class="rush-explore" aria-label="Get to know Sigma Nu">
+                        <p>Get to know us</p>
+                        <span class="rush-form-provider">Links open in a new tab.</span>
+                        <a href="brotherhood.html" target="_blank" rel="noopener">Chapter life</a>
+                        <a href="traditions.html" target="_blank" rel="noopener">Buggy, Greek Sing and more</a>
+                        <a href="career.html" target="_blank" rel="noopener">Careers</a>
+                    </nav>
+                </div>
+                <div class="rush-form-content">
+                    <iframe class="rush-form-frame" src="${esc(IFC_FORM_URL)}" title="CMU IFC fraternity recruitment interest form" width="100%" height="1650" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
             </section>
 
             <section class="prose rush-questions" aria-labelledby="rush-questions">
@@ -574,8 +596,8 @@ const PAGES = [
             <section class="cta">
                 <h2>Meet the brothers.</h2>
                 <div>
-                    <p>1085 Morewood Avenue, on the Greek Quad.</p>
-                    <a class="button" href="mailto:sigmanucmu@gmail.com?subject=Spring%202027%20Rush">Get in touch</a>
+                    <p>Fill out the IFC interest form, or email us to arrange a visit to 1085 Morewood.</p>
+                    <div class="rush-actions"><a class="button" href="#rush-form">IFC interest form</a><a class="text-link" href="mailto:sigmanucmu@gmail.com?subject=Spring%202027%20Rush">Email us</a></div>
                 </div>
             </section>
 `,
